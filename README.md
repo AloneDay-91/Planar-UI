@@ -6,7 +6,7 @@ Copy-paste design system for React 19 and Vue 3. Base UI & Reka UI for behavior.
 
 ![Version](https://img.shields.io/github/v/tag/AloneDay-91/Planar-UI?label=version&color=171717&style=flat-square)![Stars](https://img.shields.io/github/stars/AloneDay-91/Planar-UI?style=flat-square&color=171717)![Last commit](https://img.shields.io/github/last-commit/AloneDay-91/Planar-UI?style=flat-square&color=555)![Next.js 16](https://img.shields.io/badge/Next.js-16-171717?style=flat-square)![React 19](https://img.shields.io/badge/React-19-171717?style=flat-square)![Vue 3](https://img.shields.io/badge/Vue-3-171717?style=flat-square)![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-v4-171717?style=flat-square)![Base UI](https://img.shields.io/badge/Base_UI-1.8-171717?style=flat-square)
 
-[Documentation](https://ui.elouanb.fr/docs) · [Components](https://ui.elouanb.fr/docs/components) · [Blocks](https://ui.elouanb.fr/blocks) · [Shaders](https://ui.elouanb.fr/shaders) · [Customize](https://ui.elouanb.fr/customize) · [Changelog](https://ui.elouanb.fr/docs/changelog)
+[Documentation](https://planarui.dev/docs) · [Components](https://planarui.dev/docs/components) · [Blocks](https://planarui.dev/blocks) · [Shaders](https://planarui.dev/shaders) · [Customize](https://planarui.dev/customize) · [Changelog](https://planarui.dev/docs/changelog)
 
 ---
 
@@ -45,7 +45,7 @@ npx @aloneday/planarui@latest init        # planar.json, cn(), globals.css, Tail
 npx @aloneday/planarui@latest add button  # copies components/ui/Button.tsx and its files
 ```
 
-Then import `globals.css` in the root layout, load the fonts, and wrap the app in `<div className="root">`. The full walkthrough is at [`/docs/installation`](https://ui.elouanb.fr/docs/installation); per-stack guides are at [`/docs/frameworks`](https://ui.elouanb.fr/docs/frameworks).
+Then import `globals.css` in the root layout, load the fonts, and wrap the app in `<div className="root">`. The full walkthrough is at [`/docs/installation`](https://planarui.dev/docs/installation); per-stack guides are at [`/docs/frameworks`](https://planarui.dev/docs/frameworks).
 
 ### Vue 3
 
@@ -56,7 +56,7 @@ npx @aloneday/planarui@latest init --framework vue
 npx @aloneday/planarui@latest add button dialog
 ```
 
-The Vue sources and playground live in [`vue/`](vue/) (`npm install --prefix vue`, then `npm run dev --prefix vue`). Setup and framework guides (Vite, Nuxt, Laravel + Inertia, Astro) are at [`/docs/vue`](https://ui.elouanb.fr/docs/vue).
+The Vue sources and playground live in [`vue/`](vue/) (`npm install --prefix vue`, then `npm run dev --prefix vue`). Setup and framework guides (Vite, Nuxt, Laravel + Inertia, Astro) are at [`/docs/vue`](https://planarui.dev/docs/vue).
 
 ### Blocks & MCP
 
@@ -67,7 +67,7 @@ npx @aloneday/planarui@latest add pro/pricing-section # install a Pro block
 npx @aloneday/planarui@latest mcp                     # start the local stdio MCP server
 ```
 
-A file you edited is never overwritten unless you pass `--overwrite`. See the [CLI reference](https://ui.elouanb.fr/docs/installation#cli) and [MCP guide](https://ui.elouanb.fr/docs/mcp).
+A file you edited is never overwritten unless you pass `--overwrite`. See the [CLI reference](https://planarui.dev/docs/installation#cli) and [MCP guide](https://planarui.dev/docs/mcp).
 
 ## Work on this repo
 

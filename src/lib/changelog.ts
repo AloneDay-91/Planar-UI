@@ -269,6 +269,10 @@ export const changelog: ChangelogRelease[] = [
         kind: "fixed",
         text: "Fixed the header and footer showing twice on a 404 raised inside a layout.",
       },
+      {
+        kind: "changed",
+        text: "Moved the site to planarui.dev; the CLI now defaults to https://planarui.dev.",
+      },
     ],
   },
   {

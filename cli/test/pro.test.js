@@ -19,13 +19,13 @@ test("login --skip-verify saves credentials and logout removes them", async () =
       "PLANAR-TEST-KEY-1234",
       "--skip-verify",
       "--registry",
-      "https://ui.elouanb.fr/",
+      "https://planarui.dev/",
     ])
 
     assert.equal(existsSync(credsFile), true)
     assert.deepEqual(readCredentials(), {
       licenseKey: "PLANAR-TEST-KEY-1234",
-      registryUrl: "https://ui.elouanb.fr",
+      registryUrl: "https://planarui.dev",
     })
 
     await run(["logout"])

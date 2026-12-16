@@ -3,7 +3,7 @@ import os from "node:os"
 import path from "node:path"
 import { createInterface } from "node:readline/promises"
 
-const DEFAULT_REGISTRY_URL = "https://ui.elouanb.fr"
+const DEFAULT_REGISTRY_URL = "https://planarui.dev"
 
 export function credentialsPath() {
   const custom = process.env.PLANARUI_CREDENTIALS_PATH?.trim()
@@ -154,7 +154,7 @@ export async function fetchProItem(slug, flags) {
   const token = getProToken(flags.token)
   if (!token) {
     throw new Error(
-      `Pro block "pro/${slug}" requires a Planar UI Pro license key.\nRun "planarui login" or set PLANARUI_TOKEN (find your key at https://ui.elouanb.fr/account).`
+      `Pro block "pro/${slug}" requires a Planar UI Pro license key.\nRun "planarui login" or set PLANARUI_TOKEN (find your key at https://planarui.dev/account).`
     )
   }
 

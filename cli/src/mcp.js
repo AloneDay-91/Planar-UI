@@ -7,7 +7,7 @@ const cliRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 const pkg = JSON.parse(readFileSync(path.join(cliRoot, "package.json"), "utf8"))
 
 const PROTOCOL_VERSION = "2025-03-26"
-const SITE_URL = "https://ui.elouanb.fr"
+const SITE_URL = "https://planarui.dev"
 
 const registryCache = new Map()
 

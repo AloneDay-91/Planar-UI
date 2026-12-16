@@ -33,7 +33,7 @@ Options
   --dry-run       Print the files and packages without writing
   --token <key>   Planar UI Pro license key (or set PLANARUI_TOKEN)
   --registry <url>
-                  Override the Pro registry URL (default: https://ui.elouanb.fr)
+                  Override the Pro registry URL (default: https://planarui.dev)
 
 init writes planar.json, cn(), the Planar stylesheet, and the Tailwind PostCSS config.
 add copies the component and writes that stylesheet when it is not there yet.

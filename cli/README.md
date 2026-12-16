@@ -1,6 +1,6 @@
 # planarui
 
-Copy [Planar UI](https://ui.elouanb.fr/) components into your project. The CLI writes the source. It does not install a component package.
+Copy [Planar UI](https://planarui.dev/) components into your project. The CLI writes the source. It does not install a component package.
 
 ## Use
 

@@ -17,6 +17,11 @@
 
 * **404:** a `notFound()` inside a layout no longer draws the header and footer twice
 
+
+### Changed
+
+* **site:** moved the site to planarui.dev; the CLI now defaults to https://planarui.dev
+
 ## [1.6.0](https://github.com/AloneDay-91/LumenUI/compare/v1.5.0...v1.6.0) (2026-12-16)
 
 
