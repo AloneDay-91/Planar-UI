@@ -330,12 +330,13 @@
 }
 
 /* Heading scale: h1 2xl, h2 base, h3 sm. Body copy stays sm and muted, so a
-   section title reads one step above the text it introduces. */
-.docs-article :where(h2):not([data-slot="typography"] *) {
+   section title reads one step above the text it introduces. A component's own
+   heading (Accordion header, …) carries a data-slot and keeps its spacing. */
+.docs-article :where(h2):not([data-slot="typography"] *):not([data-slot]) {
   @apply mt-10 mb-2 scroll-mt-36 text-base leading-6 font-medium tracking-tight text-foreground;
 }
 
-.docs-article :where(h3):not([data-slot="typography"] *) {
+.docs-article :where(h3):not([data-slot="typography"] *):not([data-slot]) {
   @apply mt-6 mb-1.5 scroll-mt-36 text-sm font-medium tracking-tight text-foreground;
 }
 

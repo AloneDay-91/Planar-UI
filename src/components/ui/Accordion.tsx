@@ -30,8 +30,10 @@ function AccordionTrigger({
   children,
   ...props
 }: AccordionPrimitive.Trigger.Props) {
+  // The header is an h3: reset its margins so prose styles (docs, Markdown)
+  // do not add space above the title and between the title and the panel.
   return (
-    <AccordionPrimitive.Header className="flex">
+    <AccordionPrimitive.Header data-slot="accordion-header" className="m-0 flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(

@@ -14,7 +14,8 @@ const delegated = computed(() => {
 </script>
 
 <template>
-  <AccordionHeader class="flex">
+  <!-- The header is an h3: reset its margins so prose styles do not push the panel away. -->
+  <AccordionHeader data-slot="accordion-header" class="m-0 flex">
     <AccordionTrigger
       data-slot="accordion-trigger"
       v-bind="delegated"
