@@ -11,6 +11,14 @@ import {
 
 import { Badge } from "@/components/ui/Badge"
 import { Button } from "@/components/ui/Button"
+import {
+  createVoiceOrb,
+  readVoiceLevels,
+  simulateVoiceLevels,
+  VOICE_ORB_COLORS,
+  type VoiceOrb,
+  type VoiceOrbLevels,
+} from "@/components/ui/voice-orb"
 import { cn } from "@/lib/utils"
 
 type VoiceInputState = "idle" | "recording" | "paused" | "recorded"
@@ -24,7 +32,11 @@ type VoiceInputResult = {
 type VoiceInputProps = {
   /** Force simulated waveform preview without requesting microphone permissions. */
   demo?: boolean
-  /** Number of waveform bars rendered. */
+  /** "orb" draws a WebGL shader that reacts to the voice; "bars" draws the waveform. */
+  visual?: "orb" | "bars"
+  /** Five orb colors (hex): left, top, right, bottom-right, bottom. */
+  colors?: readonly string[]
+  /** Number of waveform bars rendered when `visual` is "bars". */
   bars?: number
   /** Optional maximum recording length in seconds. */
   maxDuration?: number
@@ -48,13 +60,97 @@ function idleLevels(count: number): number[] {
   })
 }
 
+/** Orb as soft CSS gradients, for browsers without WebGL. */
+function orbFallback(colors: readonly string[]): React.CSSProperties {
+  const [c0, c1, c2, c3, c4] = colors
+  return {
+    background: [
+      `radial-gradient(circle at 20% 50%, ${c0}, transparent 55%)`,
+      `radial-gradient(circle at 38% 12%, ${c1}, transparent 50%)`,
+      `radial-gradient(circle at 72% 40%, ${c2}, transparent 60%)`,
+      `radial-gradient(circle at 78% 85%, ${c3}, transparent 50%)`,
+      `radial-gradient(circle at 45% 95%, ${c4}, transparent 55%)`,
+      c2,
+    ].join(", "),
+  }
+}
+
 /**
- * Microphone voice recorder with live animated waveform bars (Web Audio API
+ * Grainy shader orb that breathes, warps and speeds up with the voice. Pass
+ * a ref whose `current` holds the latest levels; the orb smooths them itself.
+ */
+function VoiceOrbCanvas({
+  levelsRef,
+  mode,
+  colors = VOICE_ORB_COLORS,
+  className,
+}: {
+  levelsRef: React.RefObject<VoiceOrbLevels>
+  mode: "idle" | "active" | "paused"
+  colors?: readonly string[]
+  className?: string
+}) {
+  const canvasRef = React.useRef<HTMLCanvasElement | null>(null)
+  const orbRef = React.useRef<VoiceOrb | null>(null)
+  const [supported, setSupported] = React.useState(true)
+
+  React.useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const orb = createVoiceOrb(canvas, colors)
+    if (!orb) {
+      setSupported(false)
+      return
+    }
+    orbRef.current = orb
+    let raf = 0
+    const pump = () => {
+      orb.setLevels(levelsRef.current)
+      raf = window.requestAnimationFrame(pump)
+    }
+    raf = window.requestAnimationFrame(pump)
+    return () => {
+      window.cancelAnimationFrame(raf)
+      orb.destroy()
+      orbRef.current = null
+    }
+    // The orb is created once; colors and mode are pushed below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [levelsRef])
+
+  React.useEffect(() => {
+    orbRef.current?.setMode(mode)
+  }, [mode])
+
+  React.useEffect(() => {
+    orbRef.current?.setColors(colors)
+  }, [colors])
+
+  return supported ? (
+    <canvas ref={canvasRef} aria-hidden data-slot="voice-input-orb" className={cn("size-48", className)} />
+  ) : (
+    <div
+      aria-hidden
+      data-slot="voice-input-orb"
+      className={cn(
+        "size-44 rounded-full transition-transform duration-300 data-[mode=active]:scale-105 data-[mode=active]:animate-pulse",
+        className
+      )}
+      data-mode={mode}
+      style={orbFallback(colors)}
+    />
+  )
+}
+
+/**
+ * Microphone voice recorder with a shader orb (or waveform bars) (Web Audio API
  * AnalyserNode with a simulated preview fallback), elapsed timer, and
  * record/pause/stop/reset controls.
  */
 function VoiceInput({
   demo = false,
+  visual = "orb",
+  colors = VOICE_ORB_COLORS,
   bars = 28,
   maxDuration,
   onStateChange,
@@ -78,6 +174,7 @@ function VoiceInput({
   const recorderRef = React.useRef<MediaRecorder | null>(null)
   const chunksRef = React.useRef<BlobPart[]>([])
   const phaseRef = React.useRef(0)
+  const orbLevelsRef = React.useRef<VoiceOrbLevels>({ level: 0, low: 0, mid: 0, high: 0 })
 
   const setRecorderState = React.useCallback(
     (next: VoiceInputState) => {
@@ -106,6 +203,7 @@ function VoiceInput({
       audioCtxRef.current = null
     }
     analyserRef.current = null
+    orbLevelsRef.current = { level: 0, low: 0, mid: 0, high: 0 }
   }, [])
 
   const startWaveformLoop = React.useCallback(() => {
@@ -113,11 +211,23 @@ function VoiceInput({
       window.cancelAnimationFrame(rafRef.current)
     }
 
+    const analyserNode = analyserRef.current
+    const timeData = new Uint8Array(analyserNode?.fftSize ?? 0)
+    const freqData = new Uint8Array(analyserNode?.frequencyBinCount ?? 0)
+    const startedAt = performance.now() - phaseRef.current * 1000
+
     const tick = () => {
       if (stateRef.current !== "recording") return
 
       const analyser = analyserRef.current
-      if (analyser && !simulatedRef.current) {
+      if (visual === "orb") {
+        const seconds = (performance.now() - startedAt) / 1000
+        phaseRef.current = seconds
+        orbLevelsRef.current =
+          analyser && !simulatedRef.current
+            ? readVoiceLevels(analyser, timeData, freqData)
+            : simulateVoiceLevels(seconds)
+      } else if (analyser && !simulatedRef.current) {
         const data = new Uint8Array(analyser.frequencyBinCount)
         analyser.getByteFrequencyData(data)
         const step = Math.max(1, Math.floor(data.length / bars))
@@ -145,7 +255,7 @@ function VoiceInput({
     }
 
     rafRef.current = window.requestAnimationFrame(tick)
-  }, [bars])
+  }, [bars, visual])
 
   const finishRecording = React.useCallback(() => {
     const duration = elapsedRef.current
@@ -210,7 +320,7 @@ function VoiceInput({
           const ctx = new AudioContextCtor()
           const source = ctx.createMediaStreamSource(stream)
           const analyser = ctx.createAnalyser()
-          analyser.fftSize = 128
+          analyser.fftSize = visual === "orb" ? 512 : 128
           source.connect(analyser)
           audioCtxRef.current = ctx
           analyserRef.current = analyser
@@ -251,6 +361,7 @@ function VoiceInput({
     if (recorderRef.current && recorderRef.current.state === "recording") {
       recorderRef.current.pause()
     }
+    orbLevelsRef.current = { level: 0, low: 0, mid: 0, high: 0 }
     setRecorderState("paused")
   }
 
@@ -314,89 +425,100 @@ function VoiceInput({
             </Badge>
           ) : null}
         </div>
-        <span className="font-mono text-xs text-muted-foreground tabular-nums">
+        <span className="text-xs text-muted-foreground tabular-nums">
           {formatDuration(elapsed)}
           {maxDuration ? ` / ${formatDuration(maxDuration)}` : ""}
         </span>
       </div>
 
-      <div
-        data-slot="voice-input-waveform"
-        role="img"
-        aria-label={`Audio waveform (${statusMeta.label})`}
-        className="flex h-12 items-center justify-between gap-1 rounded-xl bg-muted/40 px-3"
-      >
-        {levels.map((level, index) => (
-          <span
-            key={index}
-            className={cn(
-              "w-1 flex-1 rounded-full transition-[height,background-color] duration-100",
-              state === "recording"
-                ? "bg-primary"
-                : state === "paused"
-                  ? "bg-orange-solid/70"
-                  : state === "recorded"
-                    ? "bg-jade-solid/75"
-                    : "bg-muted-foreground/30"
-            )}
-            style={{ height: `${Math.round(level * 100)}%` }}
+      {visual === "orb" ? (
+        <div className="relative grid place-items-center py-2">
+          <VoiceOrbCanvas
+            levelsRef={orbLevelsRef}
+            colors={colors}
+            mode={state === "recording" ? "active" : state === "paused" ? "paused" : "idle"}
+            className="col-start-1 row-start-1"
           />
-        ))}
-      </div>
-
-      <div
-        data-slot="voice-input-controls"
-        className="flex items-center justify-between gap-2"
-      >
-        {state === "idle" ? (
           <Button
             type="button"
-            size="sm"
+            variant="secondary"
+            size="icon-lg"
             disabled={disabled}
-            onClick={() => void handleStart()}
+            aria-label={
+              state === "recording" ? "Pause" : state === "paused" ? "Resume" : "Start recording"
+            }
+            className="col-start-1 row-start-1"
+            onClick={() => {
+              if (state === "recording") handlePause()
+              else if (state === "paused") handleResume()
+              else void handleStart()
+            }}
           >
-            <MicIcon data-icon="inline-start" />
-            Start recording
+            {state === "recording" ? (
+              <PauseIcon />
+            ) : state === "paused" ? (
+              <PlayIcon />
+            ) : (
+              <MicIcon />
+            )}
           </Button>
-        ) : state === "recording" ? (
-          <div className="flex items-center gap-1.5">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handlePause}
-            >
-              <PauseIcon data-icon="inline-start" />
-              Pause
-            </Button>
-            <Button
-              type="button"
-              variant="destructive"
-              size="sm"
-              onClick={finishRecording}
-            >
+          <span className="sr-only" role="status">
+            {statusMeta.label}
+          </span>
+        </div>
+      ) : (
+        <div
+          data-slot="voice-input-waveform"
+          role="img"
+          aria-label={`Audio waveform (${statusMeta.label})`}
+          className="flex h-12 items-center justify-between gap-1 rounded-xl bg-muted/40 px-3"
+        >
+          {levels.map((level, index) => (
+            <span
+              key={index}
+              className={cn(
+                "w-1 flex-1 rounded-full transition-[height,background-color] duration-100",
+                state === "recording"
+                  ? "bg-primary"
+                  : state === "paused"
+                    ? "bg-orange-solid/70"
+                    : state === "recorded"
+                      ? "bg-jade-solid/75"
+                      : "bg-muted-foreground/30"
+              )}
+              style={{ height: `${Math.round(level * 100)}%` }}
+            />
+          ))}
+        </div>
+      )}
+
+      {visual === "orb" ? (
+        <div data-slot="voice-input-controls" className="flex h-7 items-center justify-center gap-2">
+          {state === "idle" ? (
+            <span className="text-xs text-muted-foreground">Press the mic to start recording</span>
+          ) : state === "recorded" ? (
+            <>
+              <span className="text-xs text-muted-foreground tabular-nums">
+                Captured {formatDuration(elapsed)}
+              </span>
+              <Button type="button" variant="outline" size="sm" onClick={handleReset}>
+                <RotateCcwIcon data-icon="inline-start" />
+                Reset
+              </Button>
+            </>
+          ) : (
+            <Button type="button" variant="destructive" size="sm" onClick={finishRecording}>
               <SquareIcon data-icon="inline-start" />
               Stop
             </Button>
-          </div>
-        ) : state === "paused" ? (
-          <div className="flex items-center gap-1.5">
-            <Button type="button" size="sm" onClick={handleResume}>
-              <PlayIcon data-icon="inline-start" />
-              Resume
-            </Button>
-            <Button
-              type="button"
-              variant="destructive"
-              size="sm"
-              onClick={finishRecording}
-            >
-              <SquareIcon data-icon="inline-start" />
-              Stop
-            </Button>
-          </div>
-        ) : (
-          <div className="flex items-center gap-1.5">
+          )}
+        </div>
+      ) : (
+        <div
+          data-slot="voice-input-controls"
+          className="flex items-center justify-between gap-2"
+        >
+          {state === "idle" ? (
             <Button
               type="button"
               size="sm"
@@ -404,29 +526,78 @@ function VoiceInput({
               onClick={() => void handleStart()}
             >
               <MicIcon data-icon="inline-start" />
-              Record again
+              Start recording
             </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handleReset}
-            >
-              <RotateCcwIcon data-icon="inline-start" />
-              Reset
-            </Button>
-          </div>
-        )}
+          ) : state === "recording" ? (
+            <div className="flex items-center gap-1.5">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handlePause}
+              >
+                <PauseIcon data-icon="inline-start" />
+                Pause
+              </Button>
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                onClick={finishRecording}
+              >
+                <SquareIcon data-icon="inline-start" />
+                Stop
+              </Button>
+            </div>
+          ) : state === "paused" ? (
+            <div className="flex items-center gap-1.5">
+              <Button type="button" size="sm" onClick={handleResume}>
+                <PlayIcon data-icon="inline-start" />
+                Resume
+              </Button>
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                onClick={finishRecording}
+              >
+                <SquareIcon data-icon="inline-start" />
+                Stop
+              </Button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-1.5">
+              <Button
+                type="button"
+                size="sm"
+                disabled={disabled}
+                onClick={() => void handleStart()}
+              >
+                <MicIcon data-icon="inline-start" />
+                Record again
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleReset}
+              >
+                <RotateCcwIcon data-icon="inline-start" />
+                Reset
+              </Button>
+            </div>
+          )}
 
-        {state === "recorded" ? (
-          <span className="text-[11px] text-muted-foreground tabular-nums">
-            Captured {formatDuration(elapsed)}
-          </span>
-        ) : null}
-      </div>
+          {state === "recorded" ? (
+            <span className="text-[11px] text-muted-foreground tabular-nums">
+              Captured {formatDuration(elapsed)}
+            </span>
+          ) : null}
+        </div>
+      )}
     </div>
   )
 }
 
-export { VoiceInput }
+export { VoiceInput, VoiceOrbCanvas }
 export type { VoiceInputState, VoiceInputResult, VoiceInputProps }

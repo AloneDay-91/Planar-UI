@@ -172,6 +172,19 @@ export function CreditCardInputDemo() {
 
 /* Voice Input -------------------------------------------------------------- */
 
+export function VoiceInputColorsDemo() {
+  return (
+    <VoiceInput
+      demo
+      colors={["#9db8f8", "#c59af2", "#f2a6d6", "#f7b5a3", "#dff1ff"]}
+    />
+  )
+}
+
+export function VoiceInputBarsDemo() {
+  return <VoiceInput demo visual="bars" />
+}
+
 export function VoiceInputDemo() {
   const [state, setState] = React.useState<VoiceInputState>("idle")
   const [lastDuration, setLastDuration] = React.useState<number | null>(null)
@@ -179,11 +192,13 @@ export function VoiceInputDemo() {
   return (
     <div className="flex w-full max-w-md flex-col gap-2">
       <VoiceInput
-        demo
         maxDuration={60}
         onStateChange={setState}
         onRecordingComplete={(res) => setLastDuration(res.duration)}
       />
+      <p className="text-xs text-muted-foreground">
+        Press the mic and allow microphone access, then talk: the orb follows your voice. The audio stays in your browser.
+      </p>
       <p className="text-xs text-muted-foreground tabular-nums">
         State: <code className="text-foreground">{state}</code>
         {lastDuration !== null ? ` · Last clip: ${lastDuration}s` : ""}

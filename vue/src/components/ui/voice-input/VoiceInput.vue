@@ -6,14 +6,18 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { VoiceInputProps, VoiceInputResult, VoiceInputState } from "."
+import VoiceOrbCanvas from "./VoiceOrbCanvas.vue"
+import { readVoiceLevels, simulateVoiceLevels, VOICE_ORB_COLORS, type VoiceOrbLevels } from "./voice-orb"
 
 /**
- * Microphone voice recorder with live animated waveform bars (Web Audio API
+ * Microphone voice recorder with a shader orb (or waveform bars) (Web Audio API
  * AnalyserNode with a simulated preview fallback), elapsed timer, and
  * record/pause/stop/reset controls.
  */
 const props = withDefaults(defineProps<VoiceInputProps>(), {
   demo: false,
+  visual: "orb",
+  colors: () => VOICE_ORB_COLORS,
   bars: 28,
   disabled: false,
 })
@@ -50,6 +54,9 @@ let analyser: AnalyserNode | null = null
 let recorder: MediaRecorder | null = null
 let chunks: BlobPart[] = []
 let phase = 0
+const silent: VoiceOrbLevels = { level: 0, low: 0, mid: 0, high: 0 }
+let orbLevels: VoiceOrbLevels = silent
+const getOrbLevels = () => orbLevels
 
 function setRecorderState(next: VoiceInputState) {
   state.value = next
@@ -74,16 +81,25 @@ function stopAudioPipeline() {
     audioCtx = null
   }
   analyser = null
+  orbLevels = silent
 }
 
 function startWaveformLoop() {
   if (rafId !== null) window.cancelAnimationFrame(rafId)
   const bars = props.bars
+  const timeData = new Uint8Array(analyser?.fftSize ?? 0)
+  const freqData = new Uint8Array(analyser?.frequencyBinCount ?? 0)
+  const startedAt = performance.now() - phase * 1000
 
   const tick = () => {
     if (state.value !== "recording") return
 
-    if (analyser && !simulated.value) {
+    if (props.visual === "orb") {
+      const seconds = (performance.now() - startedAt) / 1000
+      phase = seconds
+      orbLevels =
+        analyser && !simulated.value ? readVoiceLevels(analyser, timeData, freqData) : simulateVoiceLevels(seconds)
+    } else if (analyser && !simulated.value) {
       const data = new Uint8Array(analyser.frequencyBinCount)
       analyser.getByteFrequencyData(data)
       const step = Math.max(1, Math.floor(data.length / bars))
@@ -160,7 +176,7 @@ async function handleStart() {
         const ctx = new AudioContextCtor()
         const source = ctx.createMediaStreamSource(media)
         const node = ctx.createAnalyser()
-        node.fftSize = 128
+        node.fftSize = props.visual === "orb" ? 512 : 128
         source.connect(node)
         audioCtx = ctx
         analyser = node
@@ -198,6 +214,7 @@ function handlePause() {
     timerId = null
   }
   if (recorder && recorder.state === "recording") recorder.pause()
+  orbLevels = silent
   setRecorderState("paused")
 }
 
@@ -258,12 +275,35 @@ const barClass = computed(() =>
           {{ simulated ? "Preview" : "Live mic" }}
         </Badge>
       </div>
-      <span class="font-mono text-xs text-muted-foreground tabular-nums">
+      <span class="text-xs text-muted-foreground tabular-nums">
         {{ formatDuration(elapsed) }}{{ maxDuration ? ` / ${formatDuration(maxDuration)}` : "" }}
       </span>
     </div>
 
+    <div v-if="visual === 'orb'" class="relative grid place-items-center py-2">
+      <VoiceOrbCanvas
+        :get-levels="getOrbLevels"
+        :colors="colors"
+        :mode="state === 'recording' ? 'active' : state === 'paused' ? 'paused' : 'idle'"
+        class="col-start-1 row-start-1"
+      />
+      <Button
+        type="button"
+        variant="secondary"
+        size="icon-lg"
+        :disabled="disabled"
+        :aria-label="state === 'recording' ? 'Pause' : state === 'paused' ? 'Resume' : 'Start recording'"
+        class="col-start-1 row-start-1"
+        @click="state === 'recording' ? handlePause() : state === 'paused' ? handleResume() : handleStart()"
+      >
+        <Pause v-if="state === 'recording'" />
+        <Play v-else-if="state === 'paused'" />
+        <Mic v-else />
+      </Button>
+      <span class="sr-only" role="status">{{ statusMeta.label }}</span>
+    </div>
     <div
+      v-else
       data-slot="voice-input-waveform"
       role="img"
       :aria-label="`Audio waveform (${statusMeta.label})`"
@@ -277,7 +317,21 @@ const barClass = computed(() =>
       />
     </div>
 
-    <div data-slot="voice-input-controls" class="flex items-center justify-between gap-2">
+    <div v-if="visual === 'orb'" data-slot="voice-input-controls" class="flex h-7 items-center justify-center gap-2">
+      <span v-if="state === 'idle'" class="text-xs text-muted-foreground">Press the mic to start recording</span>
+      <template v-else-if="state === 'recorded'">
+        <span class="text-xs text-muted-foreground tabular-nums">Captured {{ formatDuration(elapsed) }}</span>
+        <Button type="button" variant="outline" size="sm" @click="handleReset">
+          <RotateCcw data-icon="inline-start" />
+          Reset
+        </Button>
+      </template>
+      <Button v-else type="button" variant="destructive" size="sm" @click="finishRecording">
+        <Square data-icon="inline-start" />
+        Stop
+      </Button>
+    </div>
+    <div v-else data-slot="voice-input-controls" class="flex items-center justify-between gap-2">
       <Button v-if="state === 'idle'" type="button" size="sm" :disabled="disabled" @click="handleStart">
         <Mic data-icon="inline-start" />
         Start recording

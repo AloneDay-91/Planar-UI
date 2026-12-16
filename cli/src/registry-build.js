@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 
-const INTERNAL = new Set(["utils", "styles", "button-variants", "dropdown-menu"])
+const INTERNAL = new Set(["utils", "styles", "button-variants", "dropdown-menu", "voice-orb"])
 const SKIP_PACKAGES = new Set(["react", "react-dom", "vue"])
 const VUE_INTERNAL = new Set(["utils", "styles"])
 

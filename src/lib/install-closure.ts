@@ -25,6 +25,7 @@ const internalLabel: Record<string, string> = {
   styles: "styles.ts",
   "button-variants": "button variants",
   "dropdown-menu": "DropdownMenu.tsx",
+  "voice-orb": "voice-orb.ts",
 }
 
 export function installPlan(slug: string): InstallPlan | undefined {
