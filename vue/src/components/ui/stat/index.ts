@@ -3,6 +3,8 @@ export { default as StatLabel } from "./StatLabel.vue"
 export { default as StatValue } from "./StatValue.vue"
 export { default as StatDelta } from "./StatDelta.vue"
 export { default as StatDescription } from "./StatDescription.vue"
+export { default as StatBar } from "./StatBar.vue"
 
 export type StatTrend = "up" | "down" | "neutral"
 export type StatIntent = "positive" | "negative" | "neutral"
+export type StatBarColor = "primary" | "indigo" | "cyan" | "jade" | "orange" | "crimson"

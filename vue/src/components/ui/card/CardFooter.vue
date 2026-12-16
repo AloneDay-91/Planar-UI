@@ -7,7 +7,16 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>()
 </script>
 
 <template>
-  <div data-slot="card-footer" :class="cn('flex items-center px-5', props.class)">
+  <div
+    data-slot="card-footer"
+    :class="
+      cn(
+        'flex items-center px-5',
+        'group-data-[variant=inset]/card:px-4 group-data-[variant=inset]/card:py-2.5 group-data-[variant=inset]/card:text-xs group-data-[variant=inset]/card:text-muted-foreground',
+        props.class,
+      )
+    "
+  >
     <slot />
   </div>
 </template>
