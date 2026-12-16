@@ -7,6 +7,7 @@ import { useState } from "react"
 import { useDocsSearch } from "@/components/docs/DocsSearchContext"
 import { Tabs, TabsIndicator, TabsList, TabsTab } from "@/components/ui/Tabs"
 import { isNewDocsPage } from "@/lib/changelog"
+import { isUpdatedDocsPage } from "@/lib/doc-versions"
 import {
   allDocsSections,
   docsSections,
@@ -46,7 +47,9 @@ export function DocsSidebarTabs({
   bordered?: boolean
 }) {
   const hasNewExtended = extendedDocsSections.some((section) =>
-    section.items.some((item) => isNewDocsPage(item.href))
+    section.items.some(
+      (item) => isNewDocsPage(item.href) || isUpdatedDocsPage(item.href)
+    )
   )
 
   return (
@@ -146,6 +149,7 @@ export function DocsContents({
               {section.items.map((item) => {
                 const active = isNavActive(pathname, item.href)
                 const isNew = isNewDocsPage(item.href)
+                const isUpdated = !isNew && isUpdatedDocsPage(item.href)
                 return (
                   <li key={item.href}>
                     <Link
@@ -159,11 +163,20 @@ export function DocsContents({
                     >
                       <span className="truncate">
                         {isNew ? <span className="sr-only">New: </span> : null}
+                        {isUpdated ? (
+                          <span className="sr-only">Updated: </span>
+                        ) : null}
                         {item.name}
                       </span>
                       {isNew ? (
                         <span
                           className="size-1.5 shrink-0 rounded-full bg-primary"
+                          aria-hidden
+                        />
+                      ) : isUpdated ? (
+                        <span
+                          className="size-1.5 shrink-0 rounded-full bg-indigo-solid"
+                          title="Updated in this release"
                           aria-hidden
                         />
                       ) : null}

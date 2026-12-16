@@ -1,4 +1,4 @@
-import { changelog, type ChangelogRelease } from "@/lib/changelog"
+import { changelog, isNewDocsPage, type ChangelogRelease } from "@/lib/changelog"
 import { GITHUB_URL, SITE_URL } from "@/lib/site"
 
 /* ---------------------------------------------------------------------------
@@ -34,6 +34,32 @@ const pageVersions: Map<string, PageVersions> = (() => {
   }
   return map
 })()
+
+/**
+ * Docs pages changed or fixed by the latest release (every release of its
+ * day, like the "new" dots), minus the pages that release adds: those keep
+ * their "new" dot.
+ */
+const latestUpdatedHrefs: Set<string> = (() => {
+  const hrefs = new Set<string>()
+  const [latest] = changelog
+  if (!latest) return hrefs
+  for (const release of changelog) {
+    if (release.date !== latest.date) continue
+    for (const item of release.items) {
+      if (item.kind === "added") continue
+      for (const href of hrefsOf(item)) {
+        if (href.startsWith("/docs/") && !isNewDocsPage(href)) hrefs.add(href)
+      }
+    }
+  }
+  return hrefs
+})()
+
+/** True when the latest release changed this docs page without adding it. */
+export function isUpdatedDocsPage(href: string) {
+  return latestUpdatedHrefs.has(href)
+}
 
 /** "1.2" from "1.2.0": badges name the minor, patches are noise. */
 export function minorOf(version: string) {

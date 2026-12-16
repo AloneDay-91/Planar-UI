@@ -4,7 +4,7 @@ import HeadingsSetter from "@/components/docs/HeadingsSetter"
 import { CodeBlock } from "@/components/docs/CodeBlock"
 import { PageIntro } from "@/components/docs/Preview"
 import { getLatestChangelog, isNewDocsPage } from "@/lib/changelog"
-import { getPageVersions, minorOf } from "@/lib/doc-versions"
+import { isUpdatedDocsPage, minorOf } from "@/lib/doc-versions"
 import { componentGroups, componentItems } from "@/lib/docs-nav"
 
 const latest = getLatestChangelog().version
@@ -12,8 +12,7 @@ const latest = getLatestChangelog().version
 /** New in the latest release, or changed by it. Same source as the sidebar dots and page badges. */
 function statusOf(href: string): "new" | "updated" | null {
   if (isNewDocsPage(href)) return "new"
-  const { updated } = getPageVersions(href)
-  return updated === latest ? "updated" : null
+  return isUpdatedDocsPage(href) ? "updated" : null
 }
 
 function groupId(title: string) {
