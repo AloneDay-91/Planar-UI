@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { redirect } from "next/navigation"
 import type { ReactNode } from "react"
 
 import { FeatureBento } from "@/components/pro/FeatureBento"
@@ -8,7 +9,7 @@ import { getServerSession } from "@/lib/auth"
 import { hasProAccess } from "@/lib/polar"
 import { getProBlockPayload, PRO_BLOCKS } from "@/lib/pro-registry"
 import { SITE_NAME } from "@/lib/site"
-import { IS_DEV_MODE } from "@/lib/site-mode"
+import { IS_DEV_MODE, IS_SOON_MODE } from "@/lib/site-mode"
 
 export const dynamic = "force-dynamic"
 
@@ -23,6 +24,8 @@ const BLOCK_PREVIEWS: Record<string, ReactNode> = {
 }
 
 export default async function BlocksPage() {
+  if (IS_SOON_MODE) redirect("/soon?page=blocks")
+
   const session = IS_DEV_MODE ? null : await getServerSession()
   const isAuthenticated = Boolean(session?.user)
   const hasPro =

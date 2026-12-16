@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { redirect } from "next/navigation"
 import { ArrowRightIcon, CheckCircle2Icon, LockIcon } from "lucide-react"
 
+import { IS_SOON_MODE } from "@/lib/site-mode"
 import { LoginDialog } from "@/components/auth/LoginDialog"
 import { CodeBlock } from "@/components/docs/CodeBlock"
 import HeadingsSetter from "@/components/docs/HeadingsSetter"
@@ -76,6 +78,8 @@ const CLAUDE_CODE_CMD = `claude mcp add --transport http planarui ${REMOTE_ENDPO
   --header "Authorization: Bearer <YOUR_POLAR_LICENSE_KEY>"`
 
 export default async function McpDocsPage() {
+  if (IS_SOON_MODE) redirect("/soon?page=mcp")
+
   const session = await getServerSession()
   const isAuthenticated = Boolean(session?.user)
   const hasPro = session?.user ? await hasProAccess(session.user.id) : false

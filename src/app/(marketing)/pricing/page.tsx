@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { ArrowRightIcon } from "lucide-react"
 
 import { PricingCards } from "@/components/pricing/PricingCards"
@@ -9,7 +9,7 @@ import { buttonVariants } from "@/components/ui/button-variants"
 import { Separator } from "@/components/ui/Separator"
 import { getPricingState } from "@/lib/pricing-state"
 import { LANDING_MAX_WIDTH } from "@/lib/site"
-import { IS_DEV_MODE } from "@/lib/site-mode"
+import { IS_DEV_MODE, IS_SOON_MODE } from "@/lib/site-mode"
 import { cn } from "@/lib/utils"
 
 export const dynamic = "force-dynamic"
@@ -23,6 +23,8 @@ export const metadata: Metadata = {
 const container = cn("mx-auto w-full px-6 md:px-12", LANDING_MAX_WIDTH)
 
 export default async function PricingPage() {
+  if (IS_SOON_MODE) redirect("/soon?page=pricing")
+
   if (IS_DEV_MODE) {
     notFound()
   }
