@@ -220,6 +220,58 @@ const expandedReactComponents: ChangelogLink[] = [
 
 export const changelog: ChangelogRelease[] = [
   {
+    version: "1.7.0",
+    title: "A rebuilt landing",
+    date: "2026-12-16",
+    summary:
+      "The landing page is rebuilt with real Planar components: a dashboard hero, cropped product shots, an animated AI dashboard and a picture of Customize. The mega menu, FAQ and pricing follow, and a Soon mode can hide unfinished pages.",
+    highlights: [
+      {
+        icon: "layers",
+        title: "Real components, cropped",
+        description:
+          "Every feature section is made of the components you copy, cut by its frame and faded into the page.",
+      },
+      {
+        icon: "sparkles",
+        title: "Animated AI dashboard",
+        description:
+          "An inset-panel sidebar with the history, reasoning, task and tool calls streaming in, and the model selector in the prompt.",
+      },
+      {
+        icon: "shield",
+        title: "Soon mode",
+        description:
+          "NEXT_PUBLIC_SOON_MODE sends Blocks, Pricing and MCP to a /soon page and turns sign-in off.",
+      },
+    ],
+    items: [
+      {
+        kind: "added",
+        text: "Added a dashboard hero, an animated AI dashboard and a picture of the Customize page to the landing.",
+        href: "/",
+        new: true,
+      },
+      {
+        kind: "added",
+        text: "Added one vertical card with animated figures to each mega menu tab.",
+      },
+      {
+        kind: "added",
+        text: "Added a FAQ with a sticky title column to the pricing page; the landing pricing links to it.",
+        href: "/pricing",
+      },
+      {
+        kind: "added",
+        text: "Added NEXT_PUBLIC_SOON_MODE and a /soon page for pages that are not ready.",
+      },
+      {
+        kind: "fixed",
+        text: "Fixed the header and footer showing twice on a 404 raised inside a layout.",
+      },
+    ],
+  },
+  {
     version: "1.6.0",
     title: "Richer cards, charts & voice",
     date: "2026-12-16",

@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.7.0](https://github.com/AloneDay-91/LumenUI/compare/v1.6.0...v1.7.0) (2026-12-16)
+
+
+### Added
+
+* **landing:** rebuild the feature sections with real components cropped by their frame: pillar figures, a product stage, an animated AI dashboard (inset-panel sidebar, reasoning, task and tool calls, model selector) and a picture of the real Customize page
+* **landing:** new hero with the Analytics Dashboard block on the painting, a Tabs workspace for installation, calmer section rhythm and dividers between acts
+* **landing:** AI marks for Claude Code, Cursor, Codex and Copilot in the MCP section
+* **pricing:** FAQ with a sticky title column and grouped accordions; the landing pricing shows only the plans and links to `/pricing`
+* **navigation:** one vertical card per mega menu tab, with animated SVG figures
+* **site:** `NEXT_PUBLIC_SOON_MODE` sends Blocks, Pricing and MCP to a `/soon` page and turns sign-in off
+
+
+### Fixed
+
+* **404:** a `notFound()` inside a layout no longer draws the header and footer twice
+
 ## [1.6.0](https://github.com/AloneDay-91/LumenUI/compare/v1.5.0...v1.6.0) (2026-12-16)
 
 
