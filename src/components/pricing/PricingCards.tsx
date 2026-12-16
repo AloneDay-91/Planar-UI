@@ -36,6 +36,8 @@ interface PricingCardsProps {
   activePlan: "subscription" | "lifetime" | null
   /** Which Polar products have a configured product ID. */
   checkoutReady: { subscription: boolean; lifetime: boolean }
+  /** Show the compare-plans table under the cards. */
+  showCompare?: boolean
 }
 
 // Original "Dreamy Fabrica" preset from src/lib/shaders.ts
@@ -159,6 +161,7 @@ export function PricingCards({
   isAuthenticated,
   activePlan,
   checkoutReady,
+  showCompare = true,
 }: PricingCardsProps) {
   const [loginOpen, setLoginOpen] = React.useState(false)
   const [loadingSlug, setLoadingSlug] = React.useState<ProPlanSlug | null>(null)
@@ -416,6 +419,7 @@ export function PricingCards({
       </div>
 
       {/* Compare plans table — built with Planar UI Table */}
+      {showCompare ? (
       <div className="flex flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-heading text-2xl leading-tight font-normal tracking-[-0.02em]">
@@ -539,6 +543,7 @@ export function PricingCards({
           </TableBody>
         </Table>
       </div>
+      ) : null}
     </div>
   )
 }

@@ -33,16 +33,26 @@ export function MegaMenuPanel({
   const compact = dense || variant === "panel";
 
   if (variant === "panel") {
-    const links = [menu.featured, ...menu.sections].flatMap((group) => group.items);
+    // The most used links, then the first of each group: the full list is one click away.
+    const links = [
+      ...menu.featured.items,
+      ...menu.sections.flatMap((section, index) => section.items.slice(0, index < 2 ? 2 : 1)),
+    ];
     if (menu.more) links.push(menu.more);
     return (
-      <ul className="grid w-[36rem] max-w-[calc(100vw-2rem)] grid-cols-2 gap-0.5 p-1">
-        {links.map((item) => (
-          <li key={item.href + item.label}>
-            <PanelLink item={item} detail />
-          </li>
-        ))}
-      </ul>
+      <div className="grid w-[48rem] max-w-[calc(100vw-2rem)] grid-cols-[minmax(0,1fr)_16rem] gap-2 p-2">
+        <ul className="grid grid-cols-2 content-start gap-0.5">
+          {links.map((item) => (
+            <li key={item.href + item.label}>
+              <PanelLink item={item} detail className="py-3.5" />
+            </li>
+          ))}
+        </ul>
+        {/* The card never sets the height: it fills whatever the link list takes. */}
+        <div className="relative">
+          <PanelCard card={menu.card} always fill />
+        </div>
+      </div>
     );
   }
 
@@ -100,25 +110,45 @@ export function MegaMenuPanel({
 }
 
 /** The last column: copy over a line drawing, the same card as scandar.dev. */
-function PanelCard({ card }: { card: NavMenuCard }) {
+function PanelCard({
+  card,
+  always = false,
+  fill = false,
+}: {
+  card: NavMenuCard;
+  always?: boolean;
+  fill?: boolean;
+}) {
   return (
-    <div className="relative hidden flex-col gap-3 self-stretch overflow-hidden rounded-md border border-border p-6 lg:flex">
-      <div
-        aria-hidden
-        className="pointer-events-none -mx-2 h-24 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
-      >
-        <div
-          className={cn(
-            "flex h-full items-start",
-            card.figure === "compare" ? "justify-start" : "justify-center",
-          )}
-        >
-          <MenuFigure
-            name={card.figure}
-            className={card.figure === "compare" ? "h-20 w-full max-w-xs" : "h-20 w-20"}
-          />
+    <div
+      className={cn(
+        "relative flex-col gap-3 self-stretch overflow-hidden rounded-md border border-border p-6",
+        fill && "absolute inset-0 gap-2 p-5",
+        always ? "flex" : "hidden lg:flex",
+      )}
+    >
+      {card.figure === "fan" || card.figure === "stack" ? (
+        <div aria-hidden className="pointer-events-none -mx-2 -mt-1 mb-1 flex min-h-0 flex-1 items-center justify-center">
+          <MenuFigure name={card.figure} className="mx-auto h-full max-h-32 w-auto max-w-56" />
         </div>
-      </div>
+      ) : (
+        <div
+          aria-hidden
+          className="pointer-events-none -mx-2 h-24 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
+        >
+          <div
+            className={cn(
+              "flex h-full items-start",
+              card.figure === "compare" ? "justify-start" : "justify-center",
+            )}
+          >
+            <MenuFigure
+              name={card.figure}
+              className={card.figure === "compare" ? "h-20 w-full max-w-xs" : "h-20 w-20"}
+            />
+          </div>
+        </div>
+      )}
       <p className="relative text-xs text-muted-foreground">{card.eyebrow}</p>
       <p className="relative font-heading text-lg leading-tight">{card.title}</p>
       <p className="relative text-sm leading-relaxed text-pretty text-muted-foreground">
@@ -142,8 +172,10 @@ function PanelLink({
   item,
   featured,
   detail,
+  className,
 }: {
   item: NavMenuLink;
+  className?: string;
   featured?: boolean;
   /** Title and description, the same row as the docs panel. */
   detail?: boolean;
@@ -172,6 +204,7 @@ function PanelLink({
         target="_blank"
         rel="noreferrer"
         variant={detail ? "item" : featured ? "featured" : "default"}
+        className={className}
       >
         {label}
       </NavigationMenuLink>
@@ -182,6 +215,7 @@ function PanelLink({
     <NavigationMenuLink
       variant={detail ? "item" : featured ? "featured" : "default"}
       render={<Link href={item.href} />}
+      className={className}
     >
       {label}
     </NavigationMenuLink>

@@ -1,47 +1,44 @@
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { preload } from "react-dom";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 import { CopyCommand } from "@/components/marketing/CopyCommand";
-import { FeatureAlso } from "@/components/marketing/FeatureAlso";
-import { FeatureCarousel } from "@/components/marketing/FeatureCarousel";
-import { FeatureCli } from "@/components/marketing/FeatureCli";
 import { FrameworkMark } from "@/components/marketing/FrameworkMarks";
-import { PaintBackdrop } from "@/components/marketing/PaintBackdrop";
-import { ShowcasePlayer } from "@/components/marketing/ShowcasePlayer";
 import { HeroProduct } from "@/components/marketing/HeroProduct";
+import { PaintBackdrop } from "@/components/marketing/PaintBackdrop";
 import { StackMark } from "@/components/marketing/StackMarks";
+import { AgentWindows } from "@/components/marketing/landing/AgentWindows";
+import {
+  Chapter,
+  ChapterLinks,
+  chapterTitleClassName,
+} from "@/components/marketing/landing/Chapter";
+import { BlocksStage } from "@/components/marketing/landing/BlocksStage";
+import { InstallSwitcher } from "@/components/marketing/landing/InstallSwitcher";
+import { LandingPricing } from "@/components/marketing/landing/LandingPricing";
+import { LandingStats } from "@/components/marketing/landing/LandingStats";
+import { PillarFigures } from "@/components/marketing/landing/PillarFigures";
+import { SectionDivider } from "@/components/marketing/landing/SectionDivider";
+import { ProductStage } from "@/components/marketing/landing/ProductStage";
+import { ThemePlayground } from "@/components/marketing/landing/ThemePlayground";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { changelog } from "@/lib/changelog";
-import { componentItems } from "@/lib/docs-nav";
-import { getHeroRows } from "@/lib/hero-registry";
+import {
+  componentGroups,
+  componentItems,
+  extendedComponentGroups,
+} from "@/lib/docs-nav";
+import { MCP_TOOLS } from "@/lib/mcp-server";
 import {
   FRAMEWORKS,
   HERO_BACKGROUND,
   LANDING_MAX_WIDTH,
   STACK,
 } from "@/lib/site";
+import { IS_DEV_MODE } from "@/lib/site-mode";
 import { cn } from "@/lib/utils";
 
 const container = cn("mx-auto w-full px-6 md:px-12", LANDING_MAX_WIDTH);
-
-const shortDate = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  timeZone: "UTC",
-});
-
-/** The three latest releases, oldest first, straight from the changelog. */
-const releases = changelog
-  .slice(0, 3)
-  .reverse()
-  .map((release, index, list) => ({
-    version: `v${release.version}`,
-    date: release.date,
-    label: shortDate.format(new Date(release.date)),
-    latest: index === list.length - 1,
-  }));
 
 const marks: { key: string; label: string; icon: ReactNode }[] = [
   ...STACK.map((item) => ({
@@ -57,10 +54,39 @@ const marks: { key: string; label: string; icon: ReactNode }[] = [
   { key: "vue", label: "Vue", icon: <FrameworkMark id="vue" className="size-7" /> },
 ];
 
+const allGroups = [...componentGroups, ...extendedComponentGroups];
+
+/** One link per family, counted from the docs nav so it cannot drift. */
+function family(label: string, titles: string[]) {
+  const groups = allGroups.filter((group) => titles.includes(group.title));
+  return {
+    label,
+    meta: String(groups.reduce((sum, group) => sum + group.items.length, 0)),
+    href: groups.find((group) => group.href)?.href ?? "/docs/components",
+  };
+}
+
+const families = [
+  family("Forms and inputs", ["Forms", "Forms & Inputs"]),
+  family("Overlays", ["Overlays"]),
+  family("Data and charts", ["Data", "Data & Visualization"]),
+  family("AI and agents", ["AI"]),
+];
+
+const mcpTools = MCP_TOOLS.filter((tool) =>
+  [
+    "list_components",
+    "get_component",
+    "get_install_guide",
+    "get_theme_preset",
+  ].includes(tool.name),
+).map((tool) => ({ label: tool.name, meta: "Tool", href: "/docs/mcp" }));
+
+/** Between two groups of chapters: a drawing-sheet rule with room on both sides. */
 function Hairline() {
   return (
-    <div className={container}>
-      <div className="h-px bg-border" />
+    <div className={cn(container, "py-12 md:py-16")}>
+      <SectionDivider />
     </div>
   );
 }
@@ -68,41 +94,38 @@ function Hairline() {
 export default function Home() {
   preload(HERO_BACKGROUND, { as: "image", fetchPriority: "low" });
 
-  const tableRows = getHeroRows().filter((row) =>
-    ["button", "card", "tabs"].includes(row.slug),
-  );
-
   return (
     <main id="content" className="w-full flex-1">
       <section className="pt-12 md:pt-20">
         <div className={container}>
-          <div className="mx-auto flex w-full max-w-5xl flex-col items-start text-left">
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16">
             <h1 className="max-w-4xl font-heading text-[1.75rem] leading-[1.15] font-normal tracking-[-0.02em] text-balance md:text-[2.125rem] lg:text-[2.5rem]">
-              A React design system that copies into your repo.
+              The design system your repo owns.
             </h1>
-            <p className="mt-5 max-w-4xl text-base text-pretty text-muted-foreground md:text-lg">
-              Planar UI is {componentItems.length} components for forms, data,
-              overlays, and AI apps. The CLI writes the source into your
-              project, on Base UI and Tailwind, so you edit the file instead of
-              waiting on a package.
-            </p>
-            <div className="mt-7 flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:items-center">
-              <CopyCommand />
-              <Link
-                href="/docs/components"
-                className={cn(
-                  buttonVariants({ variant: "secondary", size: "lg" }),
-                  "w-full sm:w-auto",
-                )}
-              >
-                Browse components
-                <ArrowRightIcon data-icon="inline-end" />
-              </Link>
+            <div className="flex flex-col gap-6">
+              <p className="text-base text-pretty text-muted-foreground md:text-lg">
+                {componentItems.length} React and Vue components on Base UI and
+                Tailwind 4. The CLI copies the source into your project, so a
+                change is a commit, not a dependency bump.
+              </p>
+              <div className="flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:items-center">
+                <CopyCommand />
+                <Link
+                  href="/docs/components"
+                  className={cn(
+                    buttonVariants({ variant: "secondary", size: "lg" }),
+                    "w-full sm:w-auto",
+                  )}
+                >
+                  Browse components
+                  <ArrowRightIcon data-icon="inline-end" />
+                </Link>
+              </div>
             </div>
           </div>
 
           <div
-            className="mx-auto mt-12 w-full max-w-5xl max-h-[34rem] overflow-hidden md:mt-16 md:max-h-[40rem]"
+            className="mt-12 w-full max-h-[34rem] overflow-hidden md:mt-16 md:max-h-[40rem]"
             style={{
               WebkitMaskImage:
                 "linear-gradient(180deg, #000 40%, transparent 92%)",
@@ -137,7 +160,7 @@ export default function Home() {
                 className="flex items-center gap-2.5 pr-14 text-muted-foreground"
               >
                 {mark.icon}
-                <span className="font-mono text-base font-medium tracking-tight">
+                <span className="font-mono text-base font-medium tracking-tight whitespace-nowrap">
                   {mark.label}
                 </span>
               </li>
@@ -146,67 +169,113 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={cn(container, "py-16 md:py-24")}>
-        <p className="reveal max-w-3xl font-heading text-xl leading-snug font-normal tracking-[-0.015em] text-balance md:text-[1.75rem] md:leading-[1.38]">
-          Init sets up the project. Add copies one component when a screen needs
-          it, and the file stays in your repo.
+      <section className={cn(container, "py-12 md:py-16")}>
+        <p className="reveal font-heading text-xl leading-snug font-normal tracking-[-0.015em] text-balance md:text-[1.75rem] md:leading-[1.38]">
+          A component library you copy, not install.{" "}
+          <span className="text-muted-foreground">
+            Planar writes plain TypeScript into your repo, styled by one token
+            sheet, so the system bends to the product instead of the other way
+            round.
+          </span>
         </p>
+        <PillarFigures />
       </section>
+
+      <section className={cn(container, "scroll-mt-28 py-12 md:py-16")}>
+        <Chapter
+          id="components"
+          title="Built for product screens"
+          link={{ href: "/docs/components", label: "Browse the catalog" }}
+        >
+          Tables that sort, menus that trap focus, callouts for every status,
+          empty states that explain. Every component ships with its loading,
+          error and disabled states already designed.
+        </Chapter>
+        <ProductStage />
+        <ChapterLinks items={families} />
+      </section>
+
+      <section className={cn(container, "py-12 md:py-16")}>
+        <Chapter
+          title="Whole screens, ready to copy"
+          link={{ href: "/blocks", label: "Browse the blocks" }}
+        >
+          Blocks stack the catalog into pages: dashboards, settings, sign-in,
+          billing. The free ones are MIT; the Pro blocks install through the
+          same CLI.
+        </Chapter>
+        <BlocksStage />
+      </section>
+
       <Hairline />
+
+      <section className={cn(container, "py-12 md:py-16")}>
+        <Chapter
+          title="Your agent already knows Planar"
+          link={{ href: "/docs/mcp", label: "Set up MCP" }}
+        >
+          Connect the remote MCP server once. Claude Code, Cursor and Codex
+          read the real source and props, then run the same CLI you would. No
+          hallucinated APIs.
+        </Chapter>
+        <AgentWindows />
+        <ChapterLinks items={mcpTools} />
+      </section>
 
       <section
-        id="copy"
-        className={cn(container, "scroll-mt-28 py-16 md:py-24")}
+        id="install"
+        className={cn(container, "scroll-mt-28 py-12 md:py-16")}
       >
-        <FeatureCli />
+        <Chapter
+          title="Running in your app this morning"
+          link={{ href: "/docs/installation", label: "Installation guide" }}
+        >
+          Pick the stack. Init writes planar.json, the tokens and cn(); add
+          copies the component and its dependencies.
+        </Chapter>
+        <InstallSwitcher />
       </section>
+
       <Hairline />
 
-      <section className={cn(container, "py-16 md:py-24")}>
-        <FeatureCarousel tableRows={tableRows} releases={releases} />
+      <section className={cn(container, "py-12 md:py-16")}>
+        <Chapter
+          title="One sheet, every screen"
+          link={{ href: "/customize", label: "Open Customize" }}
+        >
+          Colours, radius and type live in one token sheet. Change a value and
+          Button, Dialog and Data Table follow, in light and dark.
+        </Chapter>
+        <ThemePlayground />
       </section>
+
+      <section className={cn(container, "py-8 md:py-10")}>
+        <LandingStats />
+      </section>
+
       <Hairline />
 
-      <section className={cn(container, "py-16 md:py-24")}>
-        <FeatureAlso />
-      </section>
-      <Hairline />
+      {IS_DEV_MODE ? null : (
+        <section
+          id="pricing"
+          className={cn(container, "scroll-mt-28 py-12 md:py-16")}
+        >
+          <div className="mx-auto mb-12 flex max-w-2xl flex-col items-center text-center md:mb-16">
+            <h2 className={chapterTitleClassName}>
+              Simple plans for every project
+            </h2>
+            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-pretty text-muted-foreground">
+              Free under MIT for the core library. Upgrade to Pro for
+              commercial blocks and private CLI access.
+            </p>
+          </div>
+          <Suspense fallback={<div className="min-h-[36rem]" />}>
+            <LandingPricing />
+          </Suspense>
+        </section>
+      )}
 
-      <section className={cn(container, "py-16 md:py-24")}>
-        <div className="mb-3 flex items-baseline justify-between gap-4">
-          <h2
-            id="components"
-            className="font-heading text-2xl leading-tight font-normal tracking-[-0.02em]"
-          >
-            The catalog
-          </h2>
-          <p className="font-mono text-xs text-muted-foreground">
-            {String(componentItems.length).padStart(2, "0")}
-          </p>
-        </div>
-        <p className="mb-8 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-          Each name is a page with a preview, the props, and the command that
-          copies its source.
-        </p>
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 md:grid-cols-4">
-          {componentItems.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {item.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
       <Hairline />
-
-      <section className={cn(container, "py-16 md:py-24")}>
-        {/* The showcase film, silent and looping, in the site's own theme. */}
-        <ShowcasePlayer ambient className="mt-6 w-full max-w-5xl md:mt-10" />
-      </section>
 
       <section
         className={cn(
@@ -224,7 +293,7 @@ export default function Home() {
         <div className="flex flex-wrap justify-center gap-2">
           <Link
             href="/docs/installation"
-            className={cn(buttonVariants({ size: "lg", variant: "secondary" }))}
+            className={cn(buttonVariants({ size: "lg" }))}
           >
             Installation
             <ArrowRightIcon data-icon="inline-end" />

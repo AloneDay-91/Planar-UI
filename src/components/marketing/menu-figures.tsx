@@ -2,6 +2,7 @@
 
 import { useRef } from "react"
 
+import { FanFigure, StackFigure } from "@/components/marketing/menu-planes"
 import { StrokeLine, StrokePath, useStrokeClock } from "@/components/marketing/stroke-clock"
 import { cn } from "@/lib/utils"
 
@@ -97,7 +98,7 @@ export function PaletteFigure({ className }: { className?: string }) {
   )
 }
 
-export type MenuFigureName = "palette" | "scan" | "compare"
+export type MenuFigureName = "palette" | "scan" | "compare" | "fan" | "stack"
 
 export function MenuFigure({ name, className }: { name: MenuFigureName; className?: string }) {
   switch (name) {
@@ -107,6 +108,10 @@ export function MenuFigure({ name, className }: { name: MenuFigureName; classNam
       return <ScanFigure className={className} />
     case "compare":
       return <CompareFigure className={className} />
+    case "fan":
+      return <FanFigure className={className} />
+    case "stack":
+      return <StackFigure className={className} />
     default: {
       const unreachable: never = name
       return unreachable

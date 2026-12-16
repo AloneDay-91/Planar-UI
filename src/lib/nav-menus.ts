@@ -14,7 +14,7 @@ export type NavMenuSection = {
 }
 
 /** Which stroke canvas sits at the top of the mega menu card. */
-export type NavMenuFigure = "palette" | "scan" | "compare"
+export type NavMenuFigure = "palette" | "scan" | "compare" | "fan" | "stack"
 
 /** The card in the last column of a mega menu panel. */
 export type NavMenuCard = {
@@ -84,7 +84,7 @@ export const navMenus: NavMenu[] = [
       title: "Customize",
       description: "Pick the ink, the radius, and the type. Copy the CSS.",
       tag: "Open Customize",
-      figure: "palette",
+      figure: "fan",
     },
   },
   {
@@ -142,7 +142,7 @@ export const navMenus: NavMenu[] = [
       title: "Command",
       description: "A palette with groups, shortcuts, and a footer.",
       tag: "See Command",
-      figure: "scan",
+      figure: "stack",
     },
   },
 ]
