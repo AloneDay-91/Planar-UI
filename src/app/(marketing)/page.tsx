@@ -5,8 +5,7 @@ import { Suspense, type ReactNode } from "react";
 
 import { CopyCommand } from "@/components/marketing/CopyCommand";
 import { FrameworkMark } from "@/components/marketing/FrameworkMarks";
-import { HeroProduct } from "@/components/marketing/HeroProduct";
-import { PaintBackdrop } from "@/components/marketing/PaintBackdrop";
+import { HeroStage } from "@/components/marketing/landing/HeroStage";
 import { StackMark } from "@/components/marketing/StackMarks";
 import { AgentWindows } from "@/components/marketing/landing/AgentWindows";
 import {
@@ -124,21 +123,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div
-            className="mt-12 w-full max-h-[34rem] overflow-hidden md:mt-16 md:max-h-[40rem]"
-            style={{
-              WebkitMaskImage:
-                "linear-gradient(180deg, #000 40%, transparent 92%)",
-              maskImage: "linear-gradient(180deg, #000 40%, transparent 92%)",
-            }}
-          >
-            <div className="relative overflow-hidden rounded-t-2xl border border-b-0 border-border px-3 pt-4 sm:px-6 sm:pt-8 lg:px-10 lg:pt-10">
-              <PaintBackdrop />
-              <div className="relative">
-                <HeroProduct fade={false} />
-              </div>
-            </div>
-          </div>
+          <HeroStage />
         </div>
       </section>
 
