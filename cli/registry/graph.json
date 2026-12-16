@@ -378,8 +378,12 @@
     "files": [
       "CodeBlock.tsx"
     ],
-    "dependencies": [],
+    "dependencies": [
+      "lucide-react",
+      "sugar-high"
+    ],
     "registryDependencies": [
+      "button",
       "copy-button",
       "utils"
     ]
@@ -1748,6 +1752,7 @@
       "lucide-react"
     ],
     "registryDependencies": [
+      "tooltip",
       "utils"
     ]
   },
@@ -2205,7 +2210,8 @@
     "registryDependencies": [
       "badge",
       "button",
-      "utils"
+      "utils",
+      "voice-orb"
     ]
   },
   "button-variants": {
@@ -2224,6 +2230,15 @@
     "internal": true,
     "files": [
       "styles.ts"
+    ],
+    "dependencies": [],
+    "registryDependencies": []
+  },
+  "voice-orb": {
+    "title": "Voice Orb",
+    "internal": true,
+    "files": [
+      "voice-orb.ts"
     ],
     "dependencies": [],
     "registryDependencies": []

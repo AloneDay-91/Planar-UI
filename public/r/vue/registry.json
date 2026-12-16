@@ -297,8 +297,12 @@
     {
       "name": "code-block",
       "title": "Code Block",
-      "dependencies": [],
+      "dependencies": [
+        "@lucide/vue",
+        "sugar-high"
+      ],
       "registryDependencies": [
+        "button",
         "copy-button",
         "utils"
       ]
@@ -1390,6 +1394,7 @@
         "@lucide/vue"
       ],
       "registryDependencies": [
+        "tooltip",
         "utils"
       ]
     },

@@ -295,8 +295,12 @@
     {
       "name": "code-block",
       "title": "Code Block",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react",
+        "sugar-high"
+      ],
       "registryDependencies": [
+        "button",
         "copy-button",
         "utils"
       ]
@@ -1362,6 +1366,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "tooltip",
         "utils"
       ]
     },
@@ -1718,7 +1723,8 @@
       "registryDependencies": [
         "badge",
         "button",
-        "utils"
+        "utils",
+        "voice-orb"
       ]
     }
   ]
