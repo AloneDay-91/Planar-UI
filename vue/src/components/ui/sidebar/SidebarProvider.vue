@@ -83,8 +83,8 @@ const style = { "--sidebar-width": SIDEBAR_WIDTH, "--sidebar-width-icon": SIDEBA
     :style="style"
     :class="
       cn(
-        'flex h-svh w-full overflow-hidden',
-        'has-data-[variant=floating]:bg-muted/40 has-data-[variant=inset]:bg-muted/40',
+        'group/sidebar-wrapper flex h-svh w-full overflow-hidden',
+        'has-data-[variant=floating]:bg-muted/40 has-data-[variant=inset]:bg-muted/40 has-data-[variant=inset-panel]:bg-muted/40',
         props.class,
       )
     "

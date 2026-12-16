@@ -8,7 +8,7 @@ export const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 export const MOBILE_QUERY = "(max-width: 767px)"
 
 export type SidebarSide = "left" | "right"
-export type SidebarVariant = "sidebar" | "floating" | "inset"
+export type SidebarVariant = "sidebar" | "floating" | "inset" | "inset-panel"
 export type SidebarCollapsible = "offcanvas" | "icon" | "none"
 export type SidebarState = "expanded" | "collapsed"
 

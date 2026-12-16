@@ -78,7 +78,7 @@ function innerClass(mobile: boolean) {
       props.variant === "sidebar" &&
       "border-border bg-background group-data-[side=left]/sidebar:border-r group-data-[side=right]/sidebar:border-l",
     !mobile && props.variant === "floating" && "rounded-[min(var(--radius-4xl),24px)] border border-border bg-card",
-    !mobile && props.variant === "inset" && "bg-transparent",
+    !mobile && (props.variant === "inset" || props.variant === "inset-panel") && "bg-transparent",
   )
 }
 </script>

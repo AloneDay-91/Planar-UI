@@ -27,7 +27,7 @@ const SIDEBAR_WIDTH_ICON = "3.5rem"
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 
 type SidebarSide = "left" | "right"
-type SidebarVariant = "sidebar" | "floating" | "inset"
+type SidebarVariant = "sidebar" | "floating" | "inset" | "inset-panel"
 type SidebarCollapsible = "offcanvas" | "icon" | "none"
 type SidebarState = "expanded" | "collapsed"
 
@@ -168,8 +168,8 @@ function SidebarProvider({
           } as React.CSSProperties
         }
         className={cn(
-          "flex h-svh w-full overflow-hidden",
-          "has-data-[variant=floating]:bg-muted/40 has-data-[variant=inset]:bg-muted/40",
+          "group/sidebar-wrapper flex h-svh w-full overflow-hidden",
+          "has-data-[variant=floating]:bg-muted/40 has-data-[variant=inset]:bg-muted/40 has-data-[variant=inset-panel]:bg-muted/40",
           className
         )}
         {...props}
@@ -278,7 +278,7 @@ function Sidebar({
         !mobile &&
           variant === "floating" &&
           "rounded-[min(var(--radius-4xl),24px)] border border-border bg-card",
-        !mobile && variant === "inset" && "bg-transparent"
+        !mobile && (variant === "inset" || variant === "inset-panel") && "bg-transparent"
       )}
     >
       {children}
@@ -392,6 +392,34 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
         "md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:rounded-[min(var(--radius-4xl),24px)] md:peer-data-[variant=inset]:border md:peer-data-[variant=inset]:border-border md:peer-data-[variant=inset]:bg-background",
         "md:peer-data-[variant=inset]:peer-data-[side=left]:ml-0 md:peer-data-[variant=inset]:peer-data-[side=right]:mr-0",
         "md:peer-data-[variant=inset]:peer-data-[state=collapsed]:peer-data-[side=left]:ml-2 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:peer-data-[side=right]:mr-2",
+        // inset-panel: the column stays on the wash, so a header sits on it; SidebarPanel is the card.
+        "md:peer-data-[variant=inset-panel]:bg-transparent",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/**
+ * The page body under a header in SidebarInset. With variant="inset-panel" it
+ * becomes the paper card and the header stays on the wash; otherwise it is a
+ * plain scrolling column.
+ */
+function SidebarPanel({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="sidebar-panel"
+      className={cn(
+        // Children keep their height and the panel scrolls, instead of squeezing them.
+        "flex min-h-0 flex-1 flex-col overflow-y-auto *:shrink-0",
+        // Matched on the wrapper, since the panel is not a sibling of the sidebar.
+        "md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:mb-2 md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:rounded-[min(var(--radius-4xl),24px)] md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:bg-background md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:ring-1 md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:ring-border",
+        // Gap on the outer edge; on the sidebar edge only once it slides away.
+        "md:group-has-[[data-slot=sidebar][data-variant=inset-panel][data-side=left]]/sidebar-wrapper:me-2",
+        "md:group-has-[[data-slot=sidebar][data-variant=inset-panel][data-side=right]]/sidebar-wrapper:ms-2",
+        "md:group-has-[[data-slot=sidebar][data-variant=inset-panel][data-side=left][data-collapsible=offcanvas]]/sidebar-wrapper:ms-2",
+        "md:group-has-[[data-slot=sidebar][data-variant=inset-panel][data-side=right][data-collapsible=offcanvas]]/sidebar-wrapper:me-2",
         className
       )}
       {...props}
@@ -469,6 +497,7 @@ function SidebarGroupLabel({
         className: cn(
           // Keeps its height and fades, so the rows below do not move.
           "flex h-8 shrink-0 items-center gap-2 rounded-4xl px-3 text-xs font-medium whitespace-nowrap text-muted-foreground outline-none transition-opacity duration-200 focus-visible:ring-3 focus-visible:ring-ring/30 group-data-[collapsible=icon]/sidebar:pointer-events-none group-data-[collapsible=icon]/sidebar:opacity-0 [&_svg]:size-4",
+          "group-data-[variant=inset-panel]/sidebar:text-[11px] group-data-[variant=inset-panel]/sidebar:tracking-wide group-data-[variant=inset-panel]/sidebar:uppercase",
           className
         ),
       },
@@ -531,7 +560,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 const sidebarMenuButtonVariants = cva(
   // Collapsed to icons, the row keeps its box: only the first child (icon or
   // avatar) stays visible, the rest fades while the rail narrows.
-  "peer/menu-button flex w-full items-center justify-start gap-2 overflow-hidden rounded-4xl text-left font-normal text-muted-foreground outline-none hover:text-foreground data-active:bg-muted data-active:font-medium data-active:text-foreground [&>:not(:first-child)]:transition-opacity [&>:not(:first-child)]:duration-200 group-data-[collapsible=icon]/sidebar:[&>:not(:first-child)]:opacity-0 group-has-[[data-slot=sidebar-menu-badge]]/menu-item:pr-9 [&>span:last-child]:truncate",
+  "peer/menu-button flex w-full items-center justify-start gap-2 overflow-hidden rounded-4xl text-left font-normal text-muted-foreground outline-none hover:text-foreground data-active:bg-muted data-active:font-medium data-active:text-foreground group-data-[variant=inset-panel]/sidebar:data-active:bg-background group-data-[variant=inset-panel]/sidebar:data-active:ring-1 group-data-[variant=inset-panel]/sidebar:data-active:ring-border [&>:not(:first-child)]:transition-opacity [&>:not(:first-child)]:duration-200 group-data-[collapsible=icon]/sidebar:[&>:not(:first-child)]:opacity-0 group-has-[[data-slot=sidebar-menu-badge]]/menu-item:pr-9 [&>span:last-child]:truncate",
   {
     variants: {
       size: {
@@ -761,6 +790,7 @@ export {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  SidebarPanel,
   SidebarProvider,
   SidebarRail,
   SidebarSeparator,

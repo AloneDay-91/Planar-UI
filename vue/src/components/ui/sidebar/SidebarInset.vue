@@ -15,6 +15,8 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>()
         'md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:rounded-[min(var(--radius-4xl),24px)] md:peer-data-[variant=inset]:border md:peer-data-[variant=inset]:border-border md:peer-data-[variant=inset]:bg-background',
         'md:peer-data-[variant=inset]:peer-data-[side=left]:ml-0 md:peer-data-[variant=inset]:peer-data-[side=right]:mr-0',
         'md:peer-data-[variant=inset]:peer-data-[state=collapsed]:peer-data-[side=left]:ml-2 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:peer-data-[side=right]:mr-2',
+        // inset-panel: the column stays on the wash, so a header sits on it; SidebarPanel is the card.
+        'md:peer-data-[variant=inset-panel]:bg-transparent',
         props.class,
       )
     "

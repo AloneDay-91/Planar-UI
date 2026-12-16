@@ -59,6 +59,7 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarInset,
+  SidebarPanel,
   SidebarMenu,
   SidebarMenuAction,
   SidebarMenuBadge,
@@ -105,7 +106,7 @@ const projects = ["Website redesign", "Mobile app", "Analytics v2"]
 
 /* Variant picker: one per preview, the code below follows it. */
 
-const VARIANTS = ["sidebar", "floating", "inset"] as const
+const VARIANTS = ["sidebar", "floating", "inset", "inset-panel"] as const
 type DemoVariant = (typeof VARIANTS)[number]
 
 const VariantContext = React.createContext<DemoVariant>("inset")
@@ -143,8 +144,8 @@ function VariantPicker({
 
 /** Sets `variant` on the snippet's <Sidebar>, or adds it. */
 function withVariant(code: string, variant: DemoVariant) {
-  if (/variant="(sidebar|floating|inset)"/.test(code)) {
-    return code.replace(/variant="(sidebar|floating|inset)"/g, `variant="${variant}"`)
+  if (/variant="(sidebar|floating|inset-panel|inset)"/.test(code)) {
+    return code.replace(/variant="(sidebar|floating|inset-panel|inset)"/g, `variant="${variant}"`)
   }
   return code.replace(/<Sidebar(?=[\s/>])/g, `<Sidebar variant="${variant}"`)
 }
@@ -393,13 +394,22 @@ function DemoFooter({ card = false, menu = false }: { card?: boolean; menu?: boo
 }
 
 function Canvas({ title, children }: { title: string; children?: React.ReactNode }) {
+  const variant = useDemoVariant()
+
   return (
     <SidebarInset>
-      <header className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3">
+      <header
+        className={cn(
+          "flex h-12 shrink-0 items-center gap-2 px-3",
+          // inset-panel keeps the header on the wash, above the SidebarPanel card.
+          variant !== "inset-panel" && "border-b border-border"
+        )}
+      >
         <SidebarTrigger />
         <Separator orientation="vertical" className="h-4 self-center" />
         <p className="text-sm font-medium">{title}</p>
       </header>
+      <SidebarPanel>
       {children ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-3 p-4 text-sm text-muted-foreground">
           {children}
@@ -415,6 +425,7 @@ function Canvas({ title, children }: { title: string; children?: React.ReactNode
           <div className="flex-1 rounded-2xl bg-muted" />
         </div>
       )}
+      </SidebarPanel>
     </SidebarInset>
   )
 }
@@ -517,7 +528,9 @@ export function SidebarExamples() {
         <p>
           <code>sidebar</code> is a flat column. <code>floating</code> and{" "}
           <code>inset</code> sit on a muted wash. Pair <code>inset</code> with{" "}
-          <code>SidebarInset</code> so the page becomes the paper card.
+          <code>SidebarInset</code> so the page becomes the paper card.{" "}
+          <code>inset-panel</code> keeps the header on the wash too: put the
+          page under it in <code>SidebarPanel</code>, which becomes the card.
         </p>
         <VariantPreview
           defaultVariant="sidebar"
@@ -527,7 +540,10 @@ export function SidebarExamples() {
     <SidebarContent />
     <SidebarFooter />
   </Sidebar>
-  <SidebarInset />
+  <SidebarInset>
+    <header>…</header>
+    <SidebarPanel>…</SidebarPanel>
+  </SidebarInset>
 </SidebarProvider>`}
         >
           <AppDemo title="Overview" />
