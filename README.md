@@ -1,12 +1,12 @@
-<img src="src/app/icon.svg" alt="Planar UI" width="48" height="48">
+![Planar UI](src/app/opengraph-image.png)
 
 # Planar UI
 
-Copy-paste design system for React 19 and Vue 3. Base UI & Reka UI for behavior. Warm paper chrome in your repo.
+A copy-paste design system for React 19 and Vue 3, built on Base UI, Reka UI and Tailwind CSS 4. You own the source: the CLI copies each component into your repo.
 
 ![Version](https://img.shields.io/github/v/tag/AloneDay-91/Planar-UI?label=version&color=171717&style=flat-square)![Stars](https://img.shields.io/github/stars/AloneDay-91/Planar-UI?style=flat-square&color=171717)![Last commit](https://img.shields.io/github/last-commit/AloneDay-91/Planar-UI?style=flat-square&color=555)![Next.js 16](https://img.shields.io/badge/Next.js-16-171717?style=flat-square)![React 19](https://img.shields.io/badge/React-19-171717?style=flat-square)![Vue 3](https://img.shields.io/badge/Vue-3-171717?style=flat-square)![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-v4-171717?style=flat-square)![Base UI](https://img.shields.io/badge/Base_UI-1.8-171717?style=flat-square)
 
-[Documentation](https://planarui.dev/docs) · [Components](https://planarui.dev/docs/components) · [Blocks](https://planarui.dev/blocks) · [Shaders](https://planarui.dev/shaders) · [Customize](https://planarui.dev/customize) · [Changelog](https://planarui.dev/docs/changelog)
+[Website](https://planarui.dev) · [Documentation](https://planarui.dev/docs) · [Components](https://planarui.dev/docs/components) · [Blocks](https://planarui.dev/blocks) · [Shaders](https://planarui.dev/shaders) · [Customize](https://planarui.dev/customize) · [MCP](https://planarui.dev/docs/mcp) · [Changelog](https://planarui.dev/docs/changelog)
 
 ---
 
@@ -19,10 +19,11 @@ Architecture follows the [shadcn/ui](https://ui.shadcn.com/docs/installation) mo
 - **157 React & 158 Vue 3 components** — primitives, extended forms, data visualizations, SaaS flows, and AI patterns
 - **Copy-paste ownership** — every component lives in your repository (`src/components/ui/`)
 - **Blocks catalog (`/blocks`)** — production-ready free MIT blocks and commercial Pro sections with live previews
-- **WebGL Shaders (`/shaders`)** — 53 real-time presets across 25 GLSL engines with a live studio
-- **Theme Customizer (`/customize`)** — interactive OKLCH palette, radius, typography, and presets (Planar, Medusa, Cobalt, Polar)
+- **WebGL Shaders (`/shaders`)** — 54 real-time presets across 25 GLSL engines with a live studio
+- **Theme Customizer (`/customize`)** — interactive OKLCH palette, radius, typography, and presets (Planar, Cobalt, Paper, Medusa, Polar)
 - **MCP Server (`/docs/mcp`)** — local CLI MCP (`planarui mcp`) and remote `/api/mcp` for AI coding assistants
 - **Free-only dev mode** — toggle `NEXT_PUBLIC_DEV_MODE="true"` to disable login, hide pricing, and expose only free MIT blocks
+- **Soon mode** — toggle `NEXT_PUBLIC_SOON_MODE="true"` to send Blocks, Pricing and MCP to a `/soon` page and turn sign-in off
 
 ## Stack
 
@@ -132,7 +133,7 @@ Releases are handled by [release-please](https://github.com/googleapis/release-p
 
 ## Changelog
 
-Current version: **v1.5.0** — Planar UI rebrand, full Vue 3 component parity, `/blocks` catalog, Better Auth + Polar.sh billing, remote MCP server, legal/analytics compliance, and `NEXT_PUBLIC_DEV_MODE`.
+Current version: **v1.6.1** — a rebuilt landing (dashboard hero, animated AI dashboard, Customize shot), new mega menu cards and pricing FAQ, the `NEXT_PUBLIC_SOON_MODE` switch and the move to [planarui.dev](https://planarui.dev). v1.6.0 added the inset Card and Sidebar variants, StatBar, a highlighted CodeBlock, richer charts and a reactive voice orb.
 
 See [`CHANGELOG.md`](CHANGELOG.md) and [`src/lib/changelog.ts`](src/lib/changelog.ts).
 
