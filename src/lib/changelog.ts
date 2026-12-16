@@ -220,6 +220,79 @@ const expandedReactComponents: ChangelogLink[] = [
 
 export const changelog: ChangelogRelease[] = [
   {
+    version: "1.6.0",
+    title: "Richer cards, charts & voice",
+    date: "2026-12-16",
+    summary:
+      "New Card, Sidebar and Slider variants, a CodeBlock with built-in highlighting used across the docs, a reactive WebGL orb for VoiceInput, and a more complete Chart with status palette and loading states.",
+    highlights: [
+      {
+        icon: "layers",
+        title: "New layout variants",
+        description:
+          "Inset cards with CardAction and CardPanel, StatBar metrics, the inset-panel Sidebar, and a block Slider with value tooltip.",
+      },
+      {
+        icon: "palette",
+        title: "Highlighted code & richer charts",
+        description:
+          "CodeBlock highlights itself with status inks; Chart gains a status palette, gradients, totals and loading/empty states.",
+      },
+      {
+        icon: "sparkles",
+        title: "Reactive voice orb",
+        description:
+          "VoiceInput now shows a WebGL orb that morphs organically with your microphone.",
+      },
+    ],
+    items: [
+      {
+        kind: "added",
+        text: "Added the Card inset variant with CardAction and CardPanel for metric cards.",
+        href: "/docs/components/card",
+        new: true,
+      },
+      {
+        kind: "added",
+        text: "Added StatBar, a tick meter with a hover tooltip, and StatDelta variant=\"text\".",
+        href: "/docs/components/stat",
+        new: true,
+      },
+      {
+        kind: "added",
+        text: "Added the Sidebar inset-panel variant and SidebarPanel.",
+        href: "/docs/components/sidebar",
+        new: true,
+      },
+      {
+        kind: "added",
+        text: "Added a value tooltip and a block variant to Slider.",
+        href: "/docs/components/slider",
+        new: true,
+      },
+      {
+        kind: "changed",
+        text: "CodeBlock now highlights syntax itself, supports highlightLines, collapseAfter and actions, and renders every snippet in the docs.",
+        href: "/docs/components/code-block",
+      },
+      {
+        kind: "changed",
+        text: "VoiceInput shows a reactive WebGL orb by default, with custom colors; the waveform stays available as visual=\"bars\".",
+        href: "/docs/components/voice-input",
+      },
+      {
+        kind: "changed",
+        text: "Chart gains a status palette, loading and empty states, tooltip totals and formatting, legend alignment and ChartGradient.",
+        href: "/docs/components/chart",
+      },
+      {
+        kind: "fixed",
+        text: "Fixed the gap between the Accordion title and its description in the docs.",
+        href: "/docs/components/accordion",
+      },
+    ],
+  },
+  {
     version: "1.5.0",
     title: "Planar UI, Blocks, Pro & MCP",
     date: "2026-12-01",

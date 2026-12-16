@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.6.0](https://github.com/AloneDay-91/LumenUI/compare/v1.5.0...v1.6.0) (2026-12-16)
+
+
+### Added
+
+* **card:** add the `inset` variant with `CardAction` and `CardPanel`, plus `StatBar` (tick meter with hover tooltip) and `StatDelta variant="text"` for metric cards
+* **sidebar:** add the `inset-panel` variant and `SidebarPanel` (header on the page wash, body as a card)
+* **slider:** add a `tooltip` option that shows the value while dragging, and a `block` variant with a filled range track
+* **code-block:** built-in syntax highlighting (sugar-high, mapped to the status inks), `highlightLines`, `collapseAfter` and an `actions` slot; the docs now render every snippet with this component
+* **voice-input:** reactive WebGL orb (`visual="orb"`, default) that morphs with the microphone level, custom `colors`, and the previous waveform kept as `visual="bars"`
+* **chart:** `palette="status"`, `loading` and `empty` states, tooltip indicators with totals and value formatting, legend alignment, compact Y axis ticks, and `ChartGradient`
+
+
+### Fixed
+
+* **accordion:** remove the extra gap between the trigger title and its description inside the docs
+* **card:** align card text sizes with the design system type scale
+
 ## [1.5.0](https://github.com/AloneDay-91/LumenUI/compare/v1.4.2...v1.5.0) (2026-12-01)
 
 
