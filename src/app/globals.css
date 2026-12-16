@@ -179,15 +179,15 @@
   --jade-on-solid: #fff;
   --jade-line: oklch(43.2% 0.095 166.913 / 0.45);
 
-  --sh-identifier: oklch(0.28 0.02 90);
-  --sh-keyword: oklch(0.48 0.2 42);
-  --sh-string: oklch(0.4 0.18 148);
-  --sh-class: oklch(0.5 0.19 75);
-  --sh-property: oklch(0.45 0.18 28);
-  --sh-entity: oklch(0.4 0.16 100);
-  --sh-jsxliterals: oklch(0.38 0.16 168);
-  --sh-sign: oklch(0.4 0.08 80);
-  --sh-comment: oklch(0.52 0.03 90);
+  --sh-identifier: var(--foreground);
+  --sh-keyword: var(--crimson-ink);
+  --sh-string: var(--jade-ink);
+  --sh-class: var(--orange-ink);
+  --sh-property: var(--cyan-ink);
+  --sh-entity: var(--indigo-ink);
+  --sh-jsxliterals: var(--foreground);
+  --sh-sign: var(--muted-foreground);
+  --sh-comment: var(--muted-foreground);
 }
 
 .dark {
@@ -267,14 +267,14 @@
   --jade-line: oklch(76.5% 0.177 163.223 / 0.55);
 
   --sh-identifier: var(--foreground);
-  --sh-keyword: oklch(0.8 0.08 55);
-  --sh-string: oklch(0.82 0.08 145);
-  --sh-class: oklch(0.84 0.07 80);
-  --sh-property: oklch(0.82 0.06 42);
-  --sh-entity: oklch(0.86 0.05 95);
-  --sh-jsxliterals: oklch(0.82 0.07 150);
-  --sh-sign: oklch(0.68 0.02 90);
-  --sh-comment: oklch(0.708 0 0);
+  --sh-keyword: var(--crimson-ink);
+  --sh-string: var(--jade-ink);
+  --sh-class: var(--orange-ink);
+  --sh-property: var(--cyan-ink);
+  --sh-entity: var(--indigo-ink);
+  --sh-jsxliterals: var(--foreground);
+  --sh-sign: var(--muted-foreground);
+  --sh-comment: var(--muted-foreground);
 }
 
 @layer base {
@@ -372,7 +372,7 @@
   [data-docs-panel]
   section
   > div:not([data-slot]):not([class*="border"]):not([class*="ring-"]):not(:has(h2, h3)):has(
-    + [data-slot="card"]:not([data-docs-preview])
+    + [data-slot="code-block"]:not([data-docs-preview])
   ) {
   @apply mb-0! rounded-t-[min(var(--radius-4xl),24px)] border border-b-0 border-border bg-card p-6;
 }
@@ -381,16 +381,16 @@
   [data-docs-panel]
   section
   > div:not([data-slot]):not([class*="border"]):not([class*="ring-"]):not(:has(h2, h3))
-  + [data-slot="card"]:not([data-docs-preview]) {
+  + [data-slot="code-block"]:not([data-docs-preview]) {
   @apply mt-0 rounded-t-none;
 }
 
 /* Same unit for a Preview card followed by its code. */
-.docs-article [data-docs-panel] section > [data-docs-preview]:has(+ [data-slot="card"]) {
+.docs-article [data-docs-panel] section > [data-docs-preview]:has(+ [data-slot="code-block"]) {
   @apply mb-0! rounded-b-none border-b-0;
 }
 
-.docs-article [data-docs-panel] section > [data-docs-preview] + [data-slot="card"] {
+.docs-article [data-docs-panel] section > [data-docs-preview] + [data-slot="code-block"] {
   @apply mt-0 rounded-t-none;
 }
 
@@ -462,6 +462,10 @@
 
 .docs-code {
   tab-size: 2;
+}
+
+.docs-code .sh__token--comment {
+  font-style: italic;
 }
 
 [data-slot="toast"] {

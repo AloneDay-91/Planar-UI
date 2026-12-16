@@ -84,17 +84,42 @@ export function TraceDemo() {
 export function CodeBlockDemo() {
   return (
     <CodeBlock
-      className="w-full max-w-md"
-      title="planar.json"
+      className="w-full max-w-lg"
+      title="theme-toggle.tsx"
       lineNumbers
-      code={`{
+      highlightLines={[6, 7]}
+      code={`"use client"
+
+import { Button } from "@/components/ui/Button"
+
+export function ThemeToggle({ theme, onChange }: Props) {
+  // Flip between the two themes.
+  const next = theme === "dark" ? "light" : "dark"
+  return (
+    <Button variant="outline" size="sm" onClick={() => onChange(next)}>
+      Switch to {next}
+    </Button>
+  )
+}`}
+    />
+  )
+}
+
+export function CodeBlockLanguagesDemo() {
+  return (
+    <div className="flex w-full max-w-lg flex-col gap-4">
+      <CodeBlock title="Terminal" language="bash" code={`npx @aloneday/planarui@latest add code-block`} />
+      <CodeBlock
+        title="planar.json"
+        code={`{
   "style": "planar",
   "aliases": {
     "components": "@/components/ui",
     "utils": "@/lib/utils"
   }
 }`}
-    />
+      />
+    </div>
   )
 }
 
