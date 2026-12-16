@@ -12,7 +12,11 @@ export {
   chartTones,
   chartVars,
   formatChartValue,
+  formatCompact,
+  statusTones,
   type ChartConfig,
+  type ChartPalette,
+  type ChartTooltipOptions,
   type ChartLegendPayload,
   type ChartTooltipPayload,
 } from "./context"

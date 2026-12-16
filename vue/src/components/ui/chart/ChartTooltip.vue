@@ -4,18 +4,20 @@ import VisCrosshair from "@unovis/vue/components/crosshair"
 import VisTooltip from "@unovis/vue/components/tooltip"
 
 import ChartTooltipContent from "./ChartTooltipContent.vue"
-import { chartColor, useChart, type ChartTooltipPayload } from "./context"
+import { chartColor, useChart, type ChartTooltipOptions, type ChartTooltipPayload } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
-const props = defineProps<{
+const props = defineProps<
+  ChartTooltipOptions & {
   /** Field of the datum shown as the tooltip heading, like the category on the x axis. */
   labelKey?: keyof Datum & string
   /** Turns the datum into the heading. Wins over labelKey. */
   labelFormatter?: (datum: Datum) => string
   /** Series to list. Defaults to every key of the Chart config. */
   keys?: (keyof Datum & string)[]
-}>()
+}
+>()
 
 const { config } = useChart()
 
@@ -35,7 +37,21 @@ function template(datum: Datum) {
       ? String(datum[props.labelKey] ?? "")
       : undefined
   const el = document.createElement("div")
-  render(h(ChartTooltipContent, { active: true, payload: payloadOf(datum), label, config: config.value }), el)
+  render(
+    h(ChartTooltipContent, {
+      active: true,
+      payload: payloadOf(datum),
+      label,
+      config: config.value,
+      indicator: props.indicator,
+      hideLabel: props.hideLabel,
+      hideIndicator: props.hideIndicator,
+      showTotal: props.showTotal,
+      totalLabel: props.totalLabel,
+      formatValue: props.formatValue,
+    }),
+    el,
+  )
   const html = el.innerHTML
   render(null, el)
   return html

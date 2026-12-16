@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import VisAxis from "@unovis/vue/components/axis"
 
-import { formatChartValue, useChart } from "./context"
+import { formatCompact, useChart } from "./context"
 
 defineOptions({ inheritAttrs: false })
 
@@ -26,7 +26,7 @@ const empty = () => ""
     :tick-padding="hide ? 0 : 8"
     tick-text-color="var(--muted-foreground)"
     tick-text-font-size="12px"
-    :tick-format="hide ? empty : (props.tickFormat ?? formatChartValue)"
+    :tick-format="hide ? empty : (props.tickFormat ?? formatCompact)"
     v-bind="$attrs"
   />
 </template>

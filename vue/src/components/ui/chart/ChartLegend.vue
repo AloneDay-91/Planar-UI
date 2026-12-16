@@ -10,6 +10,8 @@ const props = defineProps<{
   keys?: string[]
   /** Entries to show instead of the config's. */
   payload?: ChartLegendPayload[]
+  hideIcon?: boolean
+  align?: "left" | "center" | "right"
 }>()
 
 const { config } = useChart()
@@ -22,5 +24,5 @@ const entries = computed<ChartLegendPayload[]>(
 </script>
 
 <template>
-  <ChartLegendContent :payload="entries" />
+  <ChartLegendContent :payload="entries" :hide-icon="hideIcon" :align="align" />
 </template>
