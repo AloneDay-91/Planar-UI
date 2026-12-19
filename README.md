@@ -106,14 +106,13 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/): `ty
 | `feat!:` or a `BREAKING CHANGE:` footer | `feat(cli)!: rename planar.json` | 1.5.0 → 2.0.0 |
 | `docs`, `chore`, `refactor`, `style`, `test`, `build`, `ci` | `docs: rewrite installation` | no release |
 
-Releases are handled by [release-please](https://github.com/googleapis/release-please-action) (`.github/workflows/release-please.yml`):
+Releases are automatic once the version changes on `main` (`.github/workflows/release.yml`):
 
-1. Merge `develop` into `main`. release-please opens or updates a **release PR** that bumps `package.json`, `cli/package.json` and `CHANGELOG.md`.
-2. Merge the release PR when you want to ship. release-please tags `vX.Y.Z` and publishes the GitHub Release.
-3. The release starts `cli.yml`, which publishes `@aloneday/planarui` at the same version.
-4. Merge `main` back into `develop`, so the version bump is not lost.
+1. In a `chore(release): X.Y.Z` commit, raise `version` in `package.json` (`npm run version` copies it to `cli/package.json`), add the `## [X.Y.Z]` section to `CHANGELOG.md` and the entry to `src/lib/changelog.ts` (the site changelog and update banner).
+2. Push it to `main`. When CI passes on that commit, the Release workflow tags `vX.Y.Z` and publishes the GitHub Release, with the `CHANGELOG.md` section as its notes.
+3. It then starts `cli.yml`, which publishes `@aloneday/planarui` at the same version on npm.
 
-`src/lib/changelog.ts` (the site changelog and update banner) stays hand-written: add the entry in the release PR before merging it.
+A version that is already tagged is skipped, so other pushes to `main` release nothing. The workflow fails, without tagging, if `cli/package.json` disagrees with `package.json` or `CHANGELOG.md` has no section for the version. To retry a failed release, run **Release** by hand from the Actions tab.
 
 ## Documentation
 
