@@ -12,6 +12,7 @@ import Script from "next/script"
 import { LogoSprite } from "@/components/LogoSprite"
 import { Analytics } from "@/components/Analytics"
 import { ThemeProvider } from "@/components/ThemeProvider"
+import { BackToTop } from "@/components/ui/BackToTop"
 import { SITE_URL } from "@/lib/site"
 import { getUpdateBannerBootstrap } from "@/lib/update-banner"
 import { cn } from "@/lib/utils"
@@ -86,6 +87,7 @@ export default function RootLayout({
           <div className="root min-h-dvh">
             {children}
           </div>
+          <BackToTop />
         </ThemeProvider>
         <Analytics />
       </body>

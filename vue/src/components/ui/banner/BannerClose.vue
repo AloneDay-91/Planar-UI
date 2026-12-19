@@ -17,7 +17,7 @@ function onClick(event: MouseEvent) {
 }
 
 const barClassName =
-  "group-data-[appearance=bar]/banner:absolute group-data-[appearance=bar]/banner:end-2 group-data-[appearance=bar]/banner:top-1/2 group-data-[appearance=bar]/banner:-translate-y-1/2"
+  "group-data-[appearance=bar]/banner:absolute group-data-[appearance=bar]/banner:end-2 group-data-[appearance=bar]/banner:inset-y-0 group-data-[appearance=bar]/banner:my-auto"
 </script>
 
 <template>

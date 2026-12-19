@@ -3304,6 +3304,22 @@ export const componentApis: Record<string, ComponentApi> = {
       ]),
     ],
   },
+  "back-to-top": {
+    slug: "back-to-top",
+    source: "src/components/ui/BackToTop.tsx",
+    primitive: "@base-ui/react/button",
+    parts: [
+      part("BackToTop", "Floating button that shows after a scroll and returns to the top. Accepts Button props.", [
+        className,
+        { name: "threshold", type: "number", default: "400", description: "Scroll distance, in px, after which it shows. 0 keeps it shown." },
+        { name: "label", type: "string", default: '"Back to top"', description: "Accessible name of the icon button." },
+        { name: "smooth", type: "boolean", default: "true", description: "Animates the scroll. Instant with reduced motion." },
+        { name: "variant", type: "Button variant", default: '"outline"', description: "Same variants as Button." },
+        { name: "size", type: "Button size", description: "icon-lg without children, default with them." },
+        children,
+      ]),
+    ],
+  },
   "copy-button": {
     slug: "copy-button",
     source: "src/components/ui/CopyButton.tsx",

@@ -1,0 +1,23 @@
+{
+  "name": "back-to-top",
+  "title": "Back To Top",
+  "type": "registry:ui",
+  "internal": false,
+  "dependencies": [
+    "@lucide/vue"
+  ],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "back-to-top/BackToTop.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, onBeforeUnmount, onMounted, ref, useSlots, watch, type HTMLAttributes } from \"vue\"\nimport { ArrowUp } from \"@lucide/vue\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button, type ButtonVariantProps } from \"@/components/ui/button\"\n\ndefineOptions({ inheritAttrs: false })\n\n/**\n * A floating button that fades in once the page has scrolled past `threshold`\n * pixels, and scrolls back to the top on click. Without slot content it is an\n * icon button; with slot content it shows a label.\n */\nconst props = withDefaults(\n  defineProps<{\n    /** Scroll distance, in px, after which the button shows. 0 keeps it shown. */\n    threshold?: number\n    /** Accessible name of the icon button. */\n    label?: string\n    /** Animates the scroll. Always instant when the user prefers reduced motion. */\n    smooth?: boolean\n    variant?: ButtonVariantProps[\"variant\"]\n    size?: ButtonVariantProps[\"size\"]\n    class?: HTMLAttributes[\"class\"]\n  }>(),\n  { threshold: 400, label: \"Back to top\", smooth: true, variant: \"outline\" }\n)\n\nconst emit = defineEmits<{\n  /** Runs before the scroll; call event.preventDefault() to cancel it. */\n  click: [event: MouseEvent]\n}>()\n\nconst slots = useSlots()\nconst iconOnly = computed(() => !slots.default)\n\nconst visible = ref(false)\nfunction update() {\n  visible.value = window.scrollY >= props.threshold\n}\n\nonMounted(() => {\n  update()\n  window.addEventListener(\"scroll\", update, { passive: true })\n})\nonBeforeUnmount(() => window.removeEventListener(\"scroll\", update))\nwatch(() => props.threshold, update)\n\nfunction scrollToTop(event: MouseEvent) {\n  emit(\"click\", event)\n  if (event.defaultPrevented) return\n  const reduce = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches\n  window.scrollTo({ top: 0, behavior: props.smooth && !reduce ? \"smooth\" : \"instant\" })\n}\n</script>\n\n<template>\n  <!-- Hidden, it leaves the tab order and the accessibility tree (inert). -->\n  <Button\n    data-slot=\"back-to-top\"\n    :data-visible=\"visible ? '' : undefined\"\n    :variant=\"variant\"\n    :size=\"size ?? (iconOnly ? 'icon-lg' : 'default')\"\n    :aria-label=\"iconOnly ? label : undefined\"\n    :inert=\"!visible || undefined\"\n    v-bind=\"$attrs\"\n    :class=\"\n      cn(\n        'fixed end-4 bottom-4 z-40 shadow-md transition-[opacity,translate,color,background-color,border-color,box-shadow] duration-200 ease-out sm:end-6 sm:bottom-6 motion-reduce:transition-none',\n        variant === 'outline' && 'bg-background hover:bg-muted dark:bg-background dark:hover:bg-muted',\n        visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0',\n        props.class\n      )\n    \"\n    @click=\"scrollToTop\"\n  >\n    <ArrowUp aria-hidden=\"true\" :data-icon=\"iconOnly ? undefined : 'inline-start'\" />\n    <slot />\n  </Button>\n</template>\n"
+    },
+    {
+      "name": "back-to-top/index.ts",
+      "content": "export { default as BackToTop } from \"./BackToTop.vue\"\n"
+    }
+  ]
+}

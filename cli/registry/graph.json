@@ -150,6 +150,21 @@
       "utils"
     ]
   },
+  "back-to-top": {
+    "title": "Back To Top",
+    "internal": false,
+    "files": [
+      "BackToTop.tsx"
+    ],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "button",
+      "button-variants",
+      "utils"
+    ]
+  },
   "badge": {
     "title": "Badge",
     "internal": false,

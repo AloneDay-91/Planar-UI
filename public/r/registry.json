@@ -120,6 +120,18 @@
       ]
     },
     {
+      "name": "back-to-top",
+      "title": "Back To Top",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "button-variants",
+        "utils"
+      ]
+    },
+    {
       "name": "badge",
       "title": "Badge",
       "dependencies": [

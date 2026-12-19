@@ -45,6 +45,10 @@ export const VUE_EXAMPLES: Record<string, { item: string; code: string }> = {
     "item": "avatar",
     "code": "<script setup lang=\"ts\">\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/ui/avatar\"\n</script>\n\n<template>\n  <Avatar>\n    <AvatarImage src=\"/avatar.png\" alt=\"Alex Martin\" />\n    <AvatarFallback>AM</AvatarFallback>\n  </Avatar>\n</template>"
   },
+  "back-to-top": {
+    "item": "back-to-top",
+    "code": "<script setup lang=\"ts\">\nimport { BackToTop } from \"@/components/ui/back-to-top\"\n</script>\n\n<template>\n  <!-- Once per page, usually in the root layout. Shows after 400px of scroll. -->\n  <BackToTop />\n</template>"
+  },
   "badge": {
     "item": "badge",
     "code": "<script setup lang=\"ts\">\nimport { Badge } from \"@/components/ui/badge\"\n</script>\n\n<template>\n  <Badge variant=\"secondary\">Draft</Badge>\n  <Badge color=\"indigo\" high-contrast>New</Badge>\n</template>"

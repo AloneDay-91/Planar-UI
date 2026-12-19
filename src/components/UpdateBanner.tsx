@@ -46,7 +46,10 @@ export function UpdateBanner() {
         <Button
           variant="ghost"
           size="icon-xs"
-          className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground"
+          // Centered with inset-y + my-auto, not -translate-y-1/2: the Button's active
+          // translate-y-px replaced that transform, so on press the button dropped
+          // half its height and the release missed it (no click).
+          className="absolute inset-y-0 right-2 my-auto text-muted-foreground"
           aria-label="Dismiss update banner"
           onClick={() => dismissUpdateBanner(release.version)}
         >

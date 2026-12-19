@@ -1,0 +1,20 @@
+{
+  "name": "back-to-top",
+  "title": "Back To Top",
+  "type": "registry:ui",
+  "internal": false,
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "button-variants",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "BackToTop.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ArrowUpIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/Button\"\nimport type { ButtonVariantProps } from \"@/components/ui/button-variants\"\nimport { cn } from \"@/lib/utils\"\n\ntype ButtonProps = React.ComponentProps<typeof Button>\n\n/**\n * A floating button that fades in once the page has scrolled past `threshold`\n * pixels, and scrolls back to the top on click. Without children it is an icon\n * button; with children it shows a label.\n */\nfunction BackToTop({\n  threshold = 400,\n  label = \"Back to top\",\n  smooth = true,\n  variant = \"outline\",\n  size,\n  className,\n  children,\n  onClick,\n  ...props\n}: ButtonProps &\n  ButtonVariantProps & {\n    /** Scroll distance, in px, after which the button shows. 0 keeps it shown. */\n    threshold?: number\n    /** Accessible name of the icon button. */\n    label?: string\n    /** Animates the scroll. Always instant when the user prefers reduced motion. */\n    smooth?: boolean\n  }) {\n  const [visible, setVisible] = React.useState(false)\n\n  React.useEffect(() => {\n    // Same value means no re-render, so reading scrollY on each event is cheap.\n    const update = () => setVisible(window.scrollY >= threshold)\n    update()\n    window.addEventListener(\"scroll\", update, { passive: true })\n    return () => window.removeEventListener(\"scroll\", update)\n  }, [threshold])\n\n  function scrollToTop(event: Parameters<NonNullable<ButtonProps[\"onClick\"]>>[0]) {\n    onClick?.(event)\n    if (event.defaultPrevented) return\n    const reduce = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches\n    window.scrollTo({ top: 0, behavior: smooth && !reduce ? \"smooth\" : \"instant\" })\n  }\n\n  const iconOnly = children === undefined\n\n  return (\n    <Button\n      data-slot=\"back-to-top\"\n      data-visible={visible ? \"\" : undefined}\n      variant={variant}\n      size={size ?? (iconOnly ? \"icon-lg\" : \"default\")}\n      aria-label={iconOnly ? label : undefined}\n      // Hidden, it leaves the tab order and the accessibility tree.\n      inert={!visible}\n      onClick={scrollToTop}\n      className={cn(\n        \"fixed end-4 bottom-4 z-40 shadow-md transition-[opacity,translate,color,background-color,border-color,box-shadow] duration-200 ease-out sm:end-6 sm:bottom-6 motion-reduce:transition-none\",\n        // Outline is translucent; over page content a floating button needs a solid surface.\n        variant === \"outline\" &&\n          \"bg-background hover:bg-muted dark:bg-background dark:hover:bg-muted\",\n        visible ? \"translate-y-0 opacity-100\" : \"pointer-events-none translate-y-2 opacity-0\",\n        className\n      )}\n      {...props}\n    >\n      <ArrowUpIcon aria-hidden data-icon={iconOnly ? undefined : \"inline-start\"} />\n      {children}\n    </Button>\n  )\n}\n\nexport { BackToTop }\n"
+    }
+  ]
+}

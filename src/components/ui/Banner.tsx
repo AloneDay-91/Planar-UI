@@ -198,7 +198,8 @@ function BannerClose({
       className={cn(
         buttonVariants({ variant: "ghost", size: "icon-xs" }),
         "shrink-0 text-muted-foreground hover:text-foreground",
-        "group-data-[appearance=bar]/banner:absolute group-data-[appearance=bar]/banner:end-2 group-data-[appearance=bar]/banner:top-1/2 group-data-[appearance=bar]/banner:-translate-y-1/2",
+        // Centered without a transform: the active translate-y-px would replace it and the press would miss.
+        "group-data-[appearance=bar]/banner:absolute group-data-[appearance=bar]/banner:end-2 group-data-[appearance=bar]/banner:inset-y-0 group-data-[appearance=bar]/banner:my-auto",
         className
       )}
       {...props}

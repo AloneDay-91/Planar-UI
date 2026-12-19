@@ -20,6 +20,7 @@ export const componentGroups: DocsNavSection[] = [
     title: "Actions",
     href: "/docs/components#actions",
     items: [
+      component("Back To Top", "back-to-top"),
       component("Button", "button"),
       component("Button Group", "button-group"),
       component("Copy Button", "copy-button"),

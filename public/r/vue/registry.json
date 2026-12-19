@@ -121,6 +121,17 @@
       ]
     },
     {
+      "name": "back-to-top",
+      "title": "Back To Top",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ]
+    },
+    {
       "name": "badge",
       "title": "Badge",
       "dependencies": [
