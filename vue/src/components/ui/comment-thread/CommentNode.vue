@@ -81,7 +81,7 @@ function cancelReply() {
       <div class="flex min-w-0 flex-1 flex-col gap-1.5">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span class="text-xs font-medium text-foreground">{{ item.author.name }}</span>
-          <Badge v-if="item.author.role" variant="secondary" class="h-4 px-1.5 text-[10px]">
+          <Badge v-if="item.author.role" variant="secondary" class="h-4 px-1.5 text-xs">
             {{ item.author.role }}
           </Badge>
           <span class="text-xs text-muted-foreground tabular-nums">{{ item.timestamp }}</span>

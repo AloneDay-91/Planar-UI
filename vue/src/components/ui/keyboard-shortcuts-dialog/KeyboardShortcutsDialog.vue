@@ -155,7 +155,7 @@ const totalCount = computed(() => filteredGroups.value.reduce((acc, g) => acc + 
           class="flex flex-col gap-2"
         >
           <Separator v-if="groupIndex > 0" class="mb-1" />
-          <h3 class="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+          <h3 class="text-xs font-medium tracking-wide text-muted-foreground uppercase">
             {{ group.title }}
           </h3>
           <ul class="flex flex-col gap-1">
@@ -167,13 +167,13 @@ const totalCount = computed(() => filteredGroups.value.reduce((acc, g) => acc + 
             >
               <div class="flex min-w-0 flex-col">
                 <span class="text-xs font-medium text-foreground">{{ shortcut.label }}</span>
-                <span v-if="shortcut.description" class="text-[11px] text-muted-foreground">
+                <span v-if="shortcut.description" class="text-xs text-muted-foreground">
                   {{ shortcut.description }}
                 </span>
               </div>
               <KbdGroup size="sm" class="shrink-0">
                 <template v-for="(key, keyIndex) in shortcut.keys" :key="`${key}-${keyIndex}`">
-                  <span v-if="keyIndex > 0 && shortcut.separator" class="text-[10px] text-muted-foreground">
+                  <span v-if="keyIndex > 0 && shortcut.separator" class="text-xs text-muted-foreground">
                     {{ shortcut.separator }}
                   </span>
                   <Kbd variant="outline">{{ key }}</Kbd>
@@ -188,7 +188,7 @@ const totalCount = computed(() => filteredGroups.value.reduce((acc, g) => acc + 
       <div
         v-if="enableHotkey"
         data-slot="keyboard-shortcuts-footer"
-        class="flex items-center justify-between border-t border-border pt-2.5 text-[11px] text-muted-foreground"
+        class="flex items-center justify-between border-t border-border pt-2.5 text-xs text-muted-foreground"
       >
         <span class="inline-flex items-center gap-1.5">Press <Kbd size="sm">?</Kbd> anytime to toggle</span>
         <span class="tabular-nums">{{ totalCount }} shortcuts</span>

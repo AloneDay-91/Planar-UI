@@ -62,7 +62,7 @@ function NotificationCenter({
         {unread > 0 ? (
           <span
             aria-hidden
-            className="absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-crimson-solid px-1 font-mono text-[10px] leading-none font-medium text-crimson-on-solid tabular-nums ring-2 ring-background"
+            className="absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-crimson-solid px-1 font-mono text-xs leading-none font-medium text-crimson-on-solid tabular-nums ring-2 ring-background"
           >
             {unread > 9 ? "9+" : unread}
           </span>
@@ -106,7 +106,7 @@ function NotificationCenter({
                       </span>
                     ) : null}
                     {item.date !== undefined ? (
-                      <RelativeTime date={item.date} className="text-[11px] text-muted-foreground" />
+                      <RelativeTime date={item.date} className="text-xs text-muted-foreground" />
                     ) : null}
                   </span>
                   {item.read ? null : (

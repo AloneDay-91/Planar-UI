@@ -101,7 +101,7 @@ function Gauge({
           {figure}
         </span>
         {label ? (
-          <span className="text-muted-foreground" style={{ fontSize: Math.max(11, size * 0.075) }}>
+          <span className="text-muted-foreground" style={{ fontSize: Math.max(12, size * 0.075) }}>
             {label}
           </span>
         ) : null}

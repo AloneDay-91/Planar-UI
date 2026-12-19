@@ -46,7 +46,7 @@ const total = computed(() => tests.value.length || 1)
       <template #icon><FlaskConical /></template>
       <slot name="title">{{ title }}</slot>
       <template #meta>
-        <span class="flex items-center gap-2 font-mono text-[11px]">
+        <span class="flex items-center gap-2 font-mono text-xs">
           <span class="text-jade-ink">{{ passed }} passed</span>
           <span v-if="failed > 0" class="text-crimson-ink">{{ failed }} failed</span>
           <span v-if="skipped > 0">{{ skipped }} skipped</span>

@@ -251,7 +251,7 @@ const readoutStyle = computed(() => ({
       v-if="interactive && activePoint && formattedActive !== null"
       data-slot="sparkline-readout"
       aria-live="polite"
-      class="pointer-events-none absolute -top-8 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-md border border-border bg-popover px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-popover-foreground shadow-sm tabular-nums"
+      class="pointer-events-none absolute -top-8 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-md border border-border bg-popover px-2 py-0.5 text-xs font-medium whitespace-nowrap text-popover-foreground shadow-sm tabular-nums"
       :style="readoutStyle"
     >
       <span :class="cn('size-1.5 shrink-0 rounded-full', token.dot)" />

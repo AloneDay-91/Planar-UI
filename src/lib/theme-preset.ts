@@ -25,6 +25,9 @@ export type ThemeColors = Record<ColorToken, string>
 
 export type ThemeSystem = "medusa"
 
+/** Overrides the radius of controls: "pill" makes buttons and badges fully round. */
+export type ControlShape = "pill"
+
 export type ThemePreset = {
   light: ThemeColors
   dark: ThemeColors
@@ -36,6 +39,8 @@ export type ThemePreset = {
   shadow: ShadowPreset
   /** Pulls in the rest of a design system: surfaces, tags, and button shadows. */
   system?: ThemeSystem
+  /** Rounds buttons and badges into pills, whatever the base radius. */
+  shape?: ControlShape
 }
 
 /** The Planar theme: white paper, black/white monochrome primary, and a tight radius. */
@@ -249,9 +254,16 @@ export const polarPreset: ThemePreset = {
   shadow: "none",
 }
 
+/** Planar with pill buttons and pill badges, like polar.sh. Everything else is Planar. */
+export const pillPreset: ThemePreset = {
+  ...defaultPreset,
+  shape: "pill",
+}
+
 /** The presets Customize offers as starting points. */
 export const themePresets = [
   { id: "planar", name: "Planar", preset: defaultPreset },
+  { id: "pill", name: "Planar Pill", preset: pillPreset },
   { id: "cobalt", name: "Cobalt", preset: cobaltPreset },
   { id: "paper", name: "Paper", preset: paperPreset },
   { id: "medusa", name: "Medusa", preset: medusaPreset },
@@ -270,7 +282,8 @@ export function isSamePreset(a: ThemePreset, b: ThemePreset) {
     a.heading === b.heading &&
     a.mono === b.mono &&
     a.shadow === b.shadow &&
-    a.system === b.system
+    a.system === b.system &&
+    a.shape === b.shape
   )
 }
 
@@ -678,6 +691,30 @@ function medusaSystemRules() {
 `
 }
 
+function pillShapeRules() {
+  // Buttons are matched by their buttonVariants class, not data-slot="button": a Button
+  // rendered by a Dialog close, a trigger, or a menu takes that part's data-slot instead.
+  // Sidebar rows, calendar days, and grouped buttons keep their own shape.
+  return `
+
+.group\\/button:not(.peer\\/menu-button):not([data-slot="calendar"] *):not([data-slot="button-group"] > *),
+[data-slot="badge"],
+.group\\/badge {
+  border-radius: 9999px;
+}
+
+[data-slot="button-group"][data-orientation="horizontal"] > .group\\/button:first-child {
+  border-start-start-radius: 9999px;
+  border-end-start-radius: 9999px;
+}
+
+[data-slot="button-group"][data-orientation="horizontal"] > .group\\/button:last-child {
+  border-start-end-radius: 9999px;
+  border-end-end-radius: 9999px;
+}
+`
+}
+
 function radiusBlock(radius: number) {
   const value = `${radius}rem`
   return [
@@ -698,7 +735,8 @@ export function buildPresetCss(preset: ThemePreset) {
   const mono = fontMono(preset.mono)
   const lightSystem = preset.system === "medusa" ? medusaSystem("light") : ""
   const darkSystem = preset.system === "medusa" ? medusaSystem("dark") : ""
-  const systemRules = preset.system === "medusa" ? medusaSystemRules() : ""
+  const systemRules =
+    (preset.system === "medusa" ? medusaSystemRules() : "") + (preset.shape === "pill" ? pillShapeRules() : "")
 
   return `${PRESET_START}
 @theme inline {
@@ -802,5 +840,6 @@ function sanitizePreset(value: unknown): ThemePreset | undefined {
     mono: record.mono,
     shadow: record.shadow,
     ...(record.system === "medusa" ? { system: "medusa" as const } : {}),
+    ...(record.shape === "pill" ? { shape: "pill" as const } : {}),
   }
 }

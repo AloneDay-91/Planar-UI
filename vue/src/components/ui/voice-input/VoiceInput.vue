@@ -367,7 +367,7 @@ const barClass = computed(() =>
         </Button>
       </div>
 
-      <span v-if="state === 'recorded'" class="text-[11px] text-muted-foreground tabular-nums">
+      <span v-if="state === 'recorded'" class="text-xs text-muted-foreground tabular-nums">
         Captured {{ formatDuration(elapsed) }}
       </span>
     </div>

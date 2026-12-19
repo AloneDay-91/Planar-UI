@@ -99,7 +99,7 @@ const showFilters = computed(() => props.filterable && categoryList.value.length
         @click="setCategory('all')"
       >
         All
-        <span class="text-[11px] opacity-75 tabular-nums">{{ events.length }}</span>
+        <span class="text-xs opacity-75 tabular-nums">{{ events.length }}</span>
       </button>
 
       <button
@@ -112,7 +112,7 @@ const showFilters = computed(() => props.filterable && categoryList.value.length
         @click="setCategory(category)"
       >
         {{ category }}
-        <span class="text-[11px] opacity-75 tabular-nums">{{ countFor(category) }}</span>
+        <span class="text-xs opacity-75 tabular-nums">{{ countFor(category) }}</span>
       </button>
     </div>
 
@@ -132,7 +132,7 @@ const showFilters = computed(() => props.filterable && categoryList.value.length
         class="flex flex-col gap-3"
       >
         <div class="flex items-center gap-3">
-          <h3 class="shrink-0 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+          <h3 class="shrink-0 text-xs font-medium tracking-wide text-muted-foreground uppercase">
             {{ dateGroup }}
           </h3>
           <div class="h-px flex-1 bg-border" aria-hidden="true" />
@@ -177,7 +177,7 @@ const showFilters = computed(() => props.filterable && categoryList.value.length
                   <Badge v-if="event.category" :color="TONE_BADGE_COLOR[event.tone ?? 'neutral']">
                     {{ event.category }}
                   </Badge>
-                  <span class="text-[11px] text-muted-foreground tabular-nums">{{ event.timestamp }}</span>
+                  <span class="text-xs text-muted-foreground tabular-nums">{{ event.timestamp }}</span>
                 </div>
               </div>
 

@@ -247,7 +247,7 @@ const statusLabel = computed(() => {
             data-slot="date-range-picker-presets"
             class="flex flex-row flex-wrap gap-1 border-b border-border p-2.5 sm:w-36 sm:flex-col sm:border-r sm:border-b-0"
           >
-            <span class="hidden px-2 pb-1 text-[11px] font-medium text-muted-foreground sm:block">
+            <span class="hidden px-2 pb-1 text-xs font-medium text-muted-foreground sm:block">
               Presets
             </span>
             <button
@@ -306,7 +306,7 @@ const statusLabel = computed(() => {
                   <span
                     v-for="day in WEEKDAYS"
                     :key="day"
-                    class="py-1 text-[11px] font-medium text-muted-foreground"
+                    class="py-1 text-xs font-medium text-muted-foreground"
                   >
                     {{ day }}
                   </span>

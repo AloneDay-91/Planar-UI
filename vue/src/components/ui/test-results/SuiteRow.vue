@@ -19,7 +19,7 @@ const summaryClassName =
     <summary :class="summaryClassName">
       <TraceStatusIcon :status="failed ? 'error' : 'done'" />
       <span class="min-w-0 flex-1 truncate font-mono">{{ suite.name }}</span>
-      <span class="font-mono text-[11px] text-muted-foreground">{{ suite.tests.length }}</span>
+      <span class="font-mono text-xs text-muted-foreground">{{ suite.tests.length }}</span>
     </summary>
     <ul class="m-0 flex list-none flex-col gap-1 px-3 pb-2.5 ps-8">
       <li v-for="test in suite.tests" :key="test.name" class="flex flex-col gap-1">
@@ -29,12 +29,12 @@ const summaryClassName =
           <span :class="cn('min-w-0 flex-1 truncate', test.status !== 'failed' && 'text-muted-foreground')">
             {{ test.name }}
           </span>
-          <span v-if="test.duration !== undefined" class="font-mono text-[11px] text-muted-foreground tabular-nums">{{ test.duration }}ms</span>
+          <span v-if="test.duration !== undefined" class="font-mono text-xs text-muted-foreground tabular-nums">{{ test.duration }}ms</span>
           <span class="sr-only">{{ test.status }}</span>
         </span>
         <pre
           v-if="test.error"
-          class="m-0 ms-5.5 overflow-x-auto rounded-lg bg-crimson-wash px-2.5 py-1.5 font-mono text-[11px] leading-4 whitespace-pre-wrap text-crimson-ink"
+          class="m-0 ms-5.5 overflow-x-auto rounded-lg bg-crimson-wash px-2.5 py-1.5 font-mono text-xs leading-4 whitespace-pre-wrap text-crimson-ink"
         >{{ test.error }}</pre>
       </li>
     </ul>

@@ -48,7 +48,7 @@ function TaskFile({ className, children, ...props }: React.ComponentProps<"span"
     <span
       data-slot="task-file"
       className={cn(
-        "inline-flex h-5 w-fit items-center gap-1 rounded-md bg-muted px-1.5 font-mono text-[11px] text-foreground",
+        "inline-flex h-5 w-fit items-center gap-1 rounded-md bg-muted px-1.5 font-mono text-xs text-foreground",
         className
       )}
       {...props}

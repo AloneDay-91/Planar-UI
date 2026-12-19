@@ -95,7 +95,7 @@ const stepTitleClassName =
       <div class="flex min-w-0 flex-1 flex-col gap-2.5">
         <div class="flex items-baseline justify-between gap-3">
           <h3 class="m-0 truncate text-sm font-medium"><slot name="title">{{ title }}</slot></h3>
-          <span class="shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums">{{ done }}/{{ steps.length }}</span>
+          <span class="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">{{ done }}/{{ steps.length }}</span>
         </div>
         <p v-if="description || slots.description" class="m-0 text-xs text-muted-foreground">
           <slot name="description">{{ description }}</slot>

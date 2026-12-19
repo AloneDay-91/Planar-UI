@@ -78,7 +78,7 @@ export function SparklineDemo() {
         >
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <div className="text-[11px] text-muted-foreground">{metric.label}</div>
+              <div className="text-xs text-muted-foreground">{metric.label}</div>
               <div className="text-base font-medium tracking-tight text-foreground tabular-nums">
                 {metric.value}
               </div>
@@ -174,7 +174,7 @@ export function BarListDemo() {
         data={trafficSources}
         color="indigo"
         sortOrder={sortOrder}
-        valueFormatter={(v) => `${v.toLocaleString()} visits`}
+        valueFormatter={(v) => `${v.toLocaleString("en-US")} visits`}
       />
     </div>
   )
@@ -573,7 +573,7 @@ export function VirtualListDemo() {
         onScrollChange={(_, nextRange) => setRange(nextRange)}
         renderItem={(item) => (
           <div className="flex h-full items-center gap-3 border-b border-border/60 px-3.5 text-xs hover:bg-muted/40">
-            <span className="w-14 shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums">
+            <span className="w-14 shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
               #{item.id}
             </span>
             <Badge
@@ -593,7 +593,7 @@ export function VirtualListDemo() {
             <span className="min-w-0 flex-1 truncate text-muted-foreground">
               {item.message}
             </span>
-            <span className="shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums">
+            <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
               {item.latencyMs} ms
             </span>
           </div>

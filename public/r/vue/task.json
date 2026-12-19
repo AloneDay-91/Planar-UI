@@ -18,7 +18,7 @@
     },
     {
       "name": "task/TaskFile.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\"\nimport { File } from \"@lucide/vue\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** A file the task read or wrote, as a small chip inside an item. */\nconst props = defineProps<{ class?: HTMLAttributes[\"class\"] }>()\n</script>\n\n<template>\n  <span\n    data-slot=\"task-file\"\n    :class=\"\n      cn(\n        'inline-flex h-5 w-fit items-center gap-1 rounded-md bg-muted px-1.5 font-mono text-[11px] text-foreground',\n        props.class,\n      )\n    \"\n  >\n    <File aria-hidden=\"true\" class=\"size-3 text-muted-foreground\" />\n    <slot />\n  </span>\n</template>\n"
+      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\"\nimport { File } from \"@lucide/vue\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** A file the task read or wrote, as a small chip inside an item. */\nconst props = defineProps<{ class?: HTMLAttributes[\"class\"] }>()\n</script>\n\n<template>\n  <span\n    data-slot=\"task-file\"\n    :class=\"\n      cn(\n        'inline-flex h-5 w-fit items-center gap-1 rounded-md bg-muted px-1.5 font-mono text-xs text-foreground',\n        props.class,\n      )\n    \"\n  >\n    <File aria-hidden=\"true\" class=\"size-3 text-muted-foreground\" />\n    <slot />\n  </span>\n</template>\n"
     },
     {
       "name": "task/index.ts",

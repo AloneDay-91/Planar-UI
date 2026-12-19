@@ -59,7 +59,7 @@ function ModelSelector({
               <span className="flex flex-col gap-0.5">
                 <span>{option.label}</span>
                 {option.description ? (
-                  <span className="text-[11px] whitespace-normal text-muted-foreground">{option.description}</span>
+                  <span className="text-xs whitespace-normal text-muted-foreground">{option.description}</span>
                 ) : null}
               </span>
             </SelectItem>

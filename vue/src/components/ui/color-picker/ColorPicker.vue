@@ -87,7 +87,7 @@ const swatchClassName = cn("block size-full overflow-hidden rounded-[inherit]", 
             <span class="block size-full" :style="{ backgroundColor: fill }" />
           </span>
         </span>
-        <span :class="cn('min-w-0 flex-1 truncate font-mono text-[11px]', !written && 'text-muted-foreground')">
+        <span :class="cn('min-w-0 flex-1 truncate font-mono text-xs', !written && 'text-muted-foreground')">
           {{ written || placeholder }}
         </span>
       </template>

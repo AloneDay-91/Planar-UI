@@ -12,7 +12,7 @@ const props = defineProps<{ label?: string; class?: HTMLAttributes["class"] }>()
     data-slot="trace-section"
     :class="cn('space-y-1.5 px-3 py-2.5 [&+&]:border-t [&+&]:border-border', props.class)"
   >
-    <div v-if="$slots.label || label" class="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+    <div v-if="$slots.label || label" class="text-xs font-medium tracking-wide text-muted-foreground uppercase">
       <slot name="label">{{ label }}</slot>
     </div>
     <slot />

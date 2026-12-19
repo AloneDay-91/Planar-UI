@@ -160,7 +160,7 @@ function CurrencyInput({
             >
               <SelectPrimitive.Trigger
                 aria-label={labels.currency ?? `Currency: ${names?.of(currency) ?? currency}`}
-                className="flex h-full shrink-0 items-center gap-1 rounded-e-2xl ps-2 pe-2.5 font-mono text-[11px] text-muted-foreground outline-none hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted"
+                className="flex h-full shrink-0 items-center gap-1 rounded-e-2xl ps-2 pe-2.5 font-mono text-xs text-muted-foreground outline-none hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted"
               >
                 {currency}
                 <ChevronDownIcon aria-hidden className="size-3.5" />
@@ -185,7 +185,7 @@ function CurrencyInput({
                           <SelectPrimitive.ItemText className="flex-1 truncate">
                             {names?.of(code) ?? code}
                           </SelectPrimitive.ItemText>
-                          <span className="font-mono text-[11px] text-muted-foreground">{code}</span>
+                          <span className="font-mono text-xs text-muted-foreground">{code}</span>
                           <SelectPrimitive.ItemIndicator className="absolute end-2 flex size-4 items-center justify-center">
                             <CheckIcon className="size-3.5" />
                           </SelectPrimitive.ItemIndicator>

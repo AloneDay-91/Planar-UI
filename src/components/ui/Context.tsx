@@ -75,7 +75,7 @@ function Context({
         data-slot="context"
         aria-label={`Context window, ${percent}% used`}
         className={cn(
-          "inline-flex h-7 items-center gap-1.5 rounded-full px-2 font-mono text-[11px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30",
+          "inline-flex h-7 items-center gap-1.5 rounded-full px-2 font-mono text-xs text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30",
           className
         )}
       >
@@ -98,7 +98,7 @@ function Context({
               style={{ width: `${Math.min(100, percent)}%` }}
             />
           </div>
-          <div className="font-mono text-[11px] text-muted-foreground">
+          <div className="font-mono text-xs text-muted-foreground">
             {compact.format(used)} / {compact.format(max)} tokens{model ? ` · ${model}` : ""}
           </div>
         </div>

@@ -114,7 +114,7 @@ function itemClass(checked: boolean, disabled?: boolean) {
               <span class="block truncate font-medium text-foreground">{{ item.label }}</span>
               <span
                 v-if="item.description"
-                class="block truncate text-[11px] text-muted-foreground"
+                class="block truncate text-xs text-muted-foreground"
               >
                 {{ item.description }}
               </span>

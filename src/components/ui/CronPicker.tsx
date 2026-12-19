@@ -589,7 +589,7 @@ function CronPicker({
               <span className="font-mono text-xs font-medium text-foreground">
                 {exprFields[idx] ?? "—"}
               </span>
-              <span className="text-[10px] text-muted-foreground">{label}</span>
+              <span className="text-xs text-muted-foreground">{label}</span>
             </div>
           ))}
         </div>

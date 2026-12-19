@@ -31,7 +31,7 @@ export function PageIntro({
           {versions.added ? (
             <Link
               href={`/docs/changelog#${versions.added}`}
-              className="inline-flex h-5 items-center rounded-full border border-border px-2 font-mono text-[11px] text-muted-foreground no-underline transition-colors hover:text-foreground"
+              className="inline-flex h-5 items-center rounded-full border border-border px-2 font-mono text-xs text-muted-foreground no-underline transition-colors hover:text-foreground"
             >
               Since v{minorOf(versions.added)}
             </Link>
@@ -39,7 +39,7 @@ export function PageIntro({
           {versions.updated ? (
             <Link
               href={`/docs/changelog#${versions.updated}`}
-              className="inline-flex h-5 items-center rounded-full bg-secondary px-2 font-mono text-[11px] text-secondary-foreground no-underline transition-colors hover:text-foreground"
+              className="inline-flex h-5 items-center rounded-full bg-secondary px-2 font-mono text-xs text-secondary-foreground no-underline transition-colors hover:text-foreground"
             >
               Updated in v{minorOf(versions.updated)}
             </Link>

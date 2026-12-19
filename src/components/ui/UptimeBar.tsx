@@ -165,7 +165,7 @@ function UptimeBar({
           <div className="flex items-center gap-2 text-muted-foreground tabular-nums">
             <span className="font-medium text-foreground">{formattedPct} uptime</span>
             {title ? (
-              <span className={cn("text-[11px]", latestMeta.text)}>
+              <span className={cn("text-xs", latestMeta.text)}>
                 {latestMeta.label}
               </span>
             ) : null}
@@ -206,7 +206,7 @@ function UptimeBar({
                       {dateStr}
                     </span>
                     {typeof day.uptime === "number" ? (
-                      <span className="text-[11px] text-muted-foreground tabular-nums">
+                      <span className="text-xs text-muted-foreground tabular-nums">
                         {day.uptime.toFixed(2)}%
                       </span>
                     ) : null}
@@ -221,7 +221,7 @@ function UptimeBar({
                   {day.note ? (
                     <p
                       data-slot="uptime-bar-note"
-                      className="max-w-[220px] text-[11px] leading-snug text-muted-foreground"
+                      className="max-w-[220px] text-xs leading-snug text-muted-foreground"
                     >
                       {day.note}
                     </p>
@@ -236,7 +236,7 @@ function UptimeBar({
       {showFooter ? (
         <div
           data-slot="uptime-bar-footer"
-          className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground"
+          className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground"
         >
           <span>{days.length > 0 ? `${days.length} days ago (${startLabel})` : ""}</span>
           {showLegend ? (

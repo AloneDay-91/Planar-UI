@@ -59,7 +59,7 @@ const percent = computed(() => (props.steps.length === 0 ? 0 : Math.round((done.
               :style="{ width: `${percent}%` }"
             />
           </span>
-          <span class="font-mono text-[11px]">{{ done }}/{{ steps.length }}</span>
+          <span class="font-mono text-xs">{{ done }}/{{ steps.length }}</span>
         </span>
       </template>
     </TraceTrigger>

@@ -197,7 +197,7 @@ function BarList({
               ) : null}
               {labelNode}
               {item.meta ? (
-                <span className="shrink-0 text-[11px] text-muted-foreground">
+                <span className="shrink-0 text-xs text-muted-foreground">
                   {item.meta}
                 </span>
               ) : null}

@@ -88,7 +88,7 @@ export function Footer() {
         >
           {columns.map((column) => (
             <div key={column.title} className="flex flex-col gap-3.5 text-sm">
-              <p className="mb-1 text-[13px] text-muted-foreground">{column.title}</p>
+              <p className="mb-1 text-sm text-muted-foreground">{column.title}</p>
               {column.links.map((link) => (
                 <Link key={link.href} href={link.href} className={linkClass}>
                   {link.label}

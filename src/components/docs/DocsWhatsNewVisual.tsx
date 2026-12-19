@@ -40,18 +40,18 @@ export function DocsWhatsNewVisual({ version }: { version: string }) {
       {/* Mini PlanarUI workspace window anchored flush to the bottom-right edge. */}
       <div className="relative z-[1] -mb-1 flex h-full w-full overflow-hidden rounded-tl-xl border-t border-l border-border/80 bg-background/95 shadow-2xl backdrop-blur-md transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
         <div className="flex w-32 shrink-0 flex-col gap-0.5 border-r border-border/70 p-2">
-          <div className="flex items-center gap-1.5 rounded-md bg-accent px-2 py-1 text-[10px] font-medium text-foreground">
+          <div className="flex items-center gap-1.5 rounded-md bg-accent px-2 py-1 text-xs font-medium text-foreground">
             <LayersIcon className="size-2.5 shrink-0 text-muted-foreground" />
             <span className="truncate">Extended</span>
           </div>
-          <div className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] text-muted-foreground">
+          <div className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground">
             <BoxIcon className="size-2.5 shrink-0" />
             <span className="truncate">Primitives</span>
           </div>
-          <span className="mt-1.5 px-2 text-[9px] font-medium text-muted-foreground/70">
+          <span className="mt-1.5 px-2 text-xs font-medium text-muted-foreground/70">
             planarui/ui
           </span>
-          <div className="flex items-center gap-1.5 px-2 py-0.5 text-[10px] text-foreground/85">
+          <div className="flex items-center gap-1.5 px-2 py-0.5 text-xs text-foreground/85">
             <span className="size-1.5 shrink-0 rounded-full bg-primary" />
             <span className="truncate">Multi Select</span>
           </div>
@@ -59,17 +59,17 @@ export function DocsWhatsNewVisual({ version }: { version: string }) {
 
         <div className="flex min-w-0 flex-1 flex-col gap-2 p-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-[10px] font-medium text-muted-foreground">
+            <span className="truncate text-xs font-medium text-muted-foreground">
               Extended Library
             </span>
             <Badge
               color="indigo"
-              className="h-4 shrink-0 px-1.5 font-mono text-[9px]"
+              className="h-4 shrink-0 px-1.5 font-mono text-xs"
             >
               v{version}
             </Badge>
           </div>
-          <div className="flex-1 rounded-lg border border-border/70 bg-muted/40 p-2 font-mono text-[10px] leading-relaxed text-muted-foreground">
+          <div className="flex-1 rounded-lg border border-border/70 bg-muted/40 p-2 font-mono text-xs leading-relaxed text-muted-foreground">
             <div className="truncate text-foreground/90">npx planarui add</div>
             <div className="truncate">
               <span className="text-primary">multi-select</span> --vue

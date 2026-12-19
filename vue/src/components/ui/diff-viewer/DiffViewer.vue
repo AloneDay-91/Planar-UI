@@ -161,8 +161,8 @@ const regionLabel = computed(() => (props.title ? `Diff of ${props.title}` : "Di
     :class="cn('overflow-hidden rounded-2xl border border-border bg-muted/40 text-xs', props.class)"
   >
     <div class="flex h-9 items-center gap-3 border-b border-border ps-3 pe-1.5">
-      <span class="min-w-0 flex-1 truncate font-mono text-[11px] text-muted-foreground"><slot name="title">{{ title }}</slot></span>
-      <span class="flex shrink-0 gap-2 font-mono text-[11px] tabular-nums">
+      <span class="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground"><slot name="title">{{ title }}</slot></span>
+      <span class="flex shrink-0 gap-2 font-mono text-xs tabular-nums">
         <span class="text-jade-ink" :aria-label="labels.added?.(added) ?? `${added} added`">+{{ added }}</span>
         <span class="text-crimson-ink" :aria-label="labels.removed?.(removed) ?? `${removed} removed`">−{{ removed }}</span>
       </span>
@@ -172,7 +172,7 @@ const regionLabel = computed(() => (props.title ? `Diff of ${props.title}` : "Di
       tabindex="0"
       role="region"
       :aria-label="regionLabel"
-      class="overflow-auto py-1 font-mono text-[12px] leading-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset"
+      class="overflow-auto py-1 font-mono text-xs leading-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset"
       :style="maxHeight ? { maxHeight } : undefined"
     >
       <div
@@ -188,7 +188,7 @@ const regionLabel = computed(() => (props.title ? `Diff of ${props.title}` : "Di
             type="button"
             :class="
               cn(
-                'flex w-full items-center gap-2 bg-muted/60 px-3 py-1 text-start text-[11px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:bg-muted',
+                'flex w-full items-center gap-2 bg-muted/60 px-3 py-1 text-start text-xs text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:bg-muted',
                 entry.span,
               )
             "

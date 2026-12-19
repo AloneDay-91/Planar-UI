@@ -43,7 +43,7 @@ function ComparisonSlider({
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute top-3 rounded-2xl bg-background/85 px-2 py-0.5 text-[11px] font-medium text-foreground ring-1 ring-foreground/5 backdrop-blur-sm",
+          "pointer-events-none absolute top-3 rounded-2xl bg-background/85 px-2 py-0.5 text-xs font-medium text-foreground ring-1 ring-foreground/5 backdrop-blur-sm",
           side === "start" ? "start-3" : "end-3"
         )}
       >

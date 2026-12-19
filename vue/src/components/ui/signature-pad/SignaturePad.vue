@@ -208,7 +208,7 @@ const canvasLabel = computed(() =>
 )
 
 const inputClassName =
-  "absolute inset-0 size-full bg-transparent px-6 text-center font-serif text-[2rem] italic outline-none placeholder:font-sans placeholder:text-sm placeholder:not-italic placeholder:text-muted-foreground"
+  "absolute inset-0 size-full bg-transparent px-6 text-center font-serif text-3xl italic outline-none placeholder:font-sans placeholder:text-sm placeholder:not-italic placeholder:text-muted-foreground"
 </script>
 
 <template>
@@ -244,7 +244,7 @@ const inputClassName =
       <span
         v-if="mode === 'draw' && count === 0"
         aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 bottom-2.5 text-center text-[11px] text-muted-foreground"
+        class="pointer-events-none absolute inset-x-0 bottom-2.5 text-center text-xs text-muted-foreground"
       >
         {{ labels.placeholder ?? "Sign above the line" }}
       </span>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { ThemePreview } from "@/components/theme/ThemePreview"
+import { CustomizePreview } from "@/components/theme/CustomizePreview"
 
 export const metadata: Metadata = {
   title: "Customize",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 }
 
 export default function CustomizePage() {
-  return <ThemePreview />
+  return <CustomizePreview />
 }

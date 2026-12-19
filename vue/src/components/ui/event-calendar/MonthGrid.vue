@@ -50,7 +50,7 @@ function onCellClick(event: MouseEvent, day: Date) {
     <div
       v-for="day in days.slice(0, 7)"
       :key="+day"
-      class="border-b border-border px-2 py-1.5 text-center text-[11px] text-muted-foreground"
+      class="border-b border-border px-2 py-1.5 text-center text-xs text-muted-foreground"
     >
       <template v-if="hydrated">{{ format({ weekday: "short" }, day) }}</template>
     </div>
@@ -71,7 +71,7 @@ function onCellClick(event: MouseEvent, day: Date) {
       <span
         :class="
           cn(
-            'mb-0.5 inline-flex size-6 items-center justify-center self-end rounded-full text-[11px] tabular-nums',
+            'mb-0.5 inline-flex size-6 items-center justify-center self-end rounded-full text-xs tabular-nums',
             cell.outside && 'text-muted-foreground',
             cell.today && 'bg-primary font-medium text-primary-foreground',
           )
@@ -86,7 +86,7 @@ function onCellClick(event: MouseEvent, day: Date) {
         :label="eventLabel(event)"
         @click="emit('eventClick', $event)"
       />
-      <span v-if="cell.events.length > 3" class="px-1.5 text-[10px] text-muted-foreground">
+      <span v-if="cell.events.length > 3" class="px-1.5 text-xs text-muted-foreground">
         {{ more?.(cell.events.length - 3) ?? `${cell.events.length - 3} more` }}
       </span>
     </div>

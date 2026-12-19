@@ -110,7 +110,7 @@ const hasLabel = computed(() => !!props.label || !!slots.label)
       <span
         v-if="hasLabel"
         class="text-muted-foreground"
-        :style="{ fontSize: `${Math.max(11, size * 0.075)}px` }"
+        :style="{ fontSize: `${Math.max(12, size * 0.075)}px` }"
       >
         <slot name="label">{{ label }}</slot>
       </span>

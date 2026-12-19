@@ -58,7 +58,7 @@ export function SelectionBarDemo() {
               onCheckedChange={(on) => toggle(file.id, on)}
             />
             {file.name}
-            <span className="ms-auto font-mono text-[11px] text-muted-foreground">{file.size}</span>
+            <span className="ms-auto font-mono text-xs text-muted-foreground">{file.size}</span>
           </li>
         ))}
       </ul>
@@ -160,7 +160,7 @@ export function KanbanDemo() {
             <Badge color={task.tag.color}>{task.tag.label}</Badge>
             <p className="m-0 text-xs leading-snug font-medium">{task.title}</p>
           </div>
-          <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
             <span className="flex items-center gap-1">
               <CalendarIcon className="size-3" aria-hidden />
               {task.due}
@@ -172,7 +172,7 @@ export function KanbanDemo() {
               </span>
             ) : null}
             <Avatar className="ms-auto size-5" title={task.owner}>
-              <AvatarFallback className="text-[9px]">{getInitials(task.owner)}</AvatarFallback>
+              <AvatarFallback className="text-xs">{getInitials(task.owner)}</AvatarFallback>
             </Avatar>
           </div>
         </div>
@@ -198,7 +198,7 @@ export function PhoneInputDemo() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
       <PhoneInput aria-label="Phone number" value={value} onValueChange={(next) => setValue(next)} />
-      <p className="m-0 font-mono text-[11px] text-muted-foreground">{value || "—"}</p>
+      <p className="m-0 font-mono text-xs text-muted-foreground">{value || "—"}</p>
     </div>
   )
 }
@@ -217,7 +217,7 @@ export function CurrencyInputDemo() {
         onCurrencyChange={setCurrency}
         currencies={["EUR", "USD", "GBP", "CHF", "JPY", "CAD"]}
       />
-      <p className="m-0 font-mono text-[11px] text-muted-foreground">
+      <p className="m-0 font-mono text-xs text-muted-foreground">
         {amount ?? "null"} {currency}
       </p>
     </div>

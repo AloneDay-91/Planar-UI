@@ -413,8 +413,9 @@ function SidebarPanel({ className, ...props }: React.ComponentProps<"div">) {
       className={cn(
         // Children keep their height and the panel scrolls, instead of squeezing them.
         "flex min-h-0 flex-1 flex-col overflow-y-auto *:shrink-0",
-        // Matched on the wrapper, since the panel is not a sibling of the sidebar.
-        "md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:mb-2 md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:rounded-[min(var(--radius-4xl),24px)] md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:bg-background md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:ring-1 md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:ring-border",
+        // Matched on the wrapper, since the panel is not a sibling of the sidebar. A border, not a
+        // ring: a ring sits outside the box and an overflow-hidden SidebarInset clips its left edge.
+        "md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:mb-2 md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:rounded-[min(var(--radius-4xl),24px)] md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:bg-background md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:border md:group-has-[[data-slot=sidebar][data-variant=inset-panel]]/sidebar-wrapper:border-border",
         // Gap on the outer edge; on the sidebar edge only once it slides away.
         "md:group-has-[[data-slot=sidebar][data-variant=inset-panel][data-side=left]]/sidebar-wrapper:me-2",
         "md:group-has-[[data-slot=sidebar][data-variant=inset-panel][data-side=right]]/sidebar-wrapper:ms-2",
@@ -497,7 +498,7 @@ function SidebarGroupLabel({
         className: cn(
           // Keeps its height and fades, so the rows below do not move.
           "flex h-8 shrink-0 items-center gap-2 rounded-4xl px-3 text-xs font-medium whitespace-nowrap text-muted-foreground outline-none transition-opacity duration-200 focus-visible:ring-3 focus-visible:ring-ring/30 group-data-[collapsible=icon]/sidebar:pointer-events-none group-data-[collapsible=icon]/sidebar:opacity-0 [&_svg]:size-4",
-          "group-data-[variant=inset-panel]/sidebar:text-[11px] group-data-[variant=inset-panel]/sidebar:tracking-wide group-data-[variant=inset-panel]/sidebar:uppercase",
+          "group-data-[variant=inset-panel]/sidebar:text-xs group-data-[variant=inset-panel]/sidebar:tracking-wide group-data-[variant=inset-panel]/sidebar:uppercase",
           className
         ),
       },
@@ -560,14 +561,14 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 const sidebarMenuButtonVariants = cva(
   // Collapsed to icons, the row keeps its box: only the first child (icon or
   // avatar) stays visible, the rest fades while the rail narrows.
-  "peer/menu-button flex w-full items-center justify-start gap-2 overflow-hidden rounded-4xl text-left font-normal text-muted-foreground outline-none hover:text-foreground data-active:bg-muted data-active:font-medium data-active:text-foreground group-data-[variant=inset-panel]/sidebar:data-active:bg-background group-data-[variant=inset-panel]/sidebar:data-active:ring-1 group-data-[variant=inset-panel]/sidebar:data-active:ring-border [&>:not(:first-child)]:transition-opacity [&>:not(:first-child)]:duration-200 group-data-[collapsible=icon]/sidebar:[&>:not(:first-child)]:opacity-0 group-has-[[data-slot=sidebar-menu-badge]]/menu-item:pr-9 [&>span:last-child]:truncate",
+  "peer/menu-button flex w-full items-center justify-start gap-2 overflow-hidden rounded-4xl text-left font-normal text-muted-foreground outline-none hover:text-foreground data-active:bg-muted data-active:font-medium data-active:text-foreground dark:data-active:bg-muted/50 [&>:not(:first-child)]:transition-opacity [&>:not(:first-child)]:duration-200 group-data-[collapsible=icon]/sidebar:[&>:not(:first-child)]:opacity-0 group-has-[[data-slot=sidebar-menu-badge]]/menu-item:pr-9 [&>span:last-child]:truncate",
   {
     variants: {
       size: {
-        default: "h-8 px-3 text-[13px]",
+        default: "h-8 px-3 text-sm",
         sm: "h-7 px-3 text-xs",
         // An 8-size avatar centres in the 3.5rem rail with px-1.
-        lg: "h-12 gap-2.5 px-2 text-[13px] group-data-[collapsible=icon]/sidebar:px-1",
+        lg: "h-12 gap-2.5 px-2 text-sm group-data-[collapsible=icon]/sidebar:px-1",
       },
     },
     defaultVariants: {

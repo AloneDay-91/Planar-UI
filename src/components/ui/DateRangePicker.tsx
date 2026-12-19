@@ -253,7 +253,7 @@ function DateRangePicker({
                 data-slot="date-range-picker-presets"
                 className="flex flex-row flex-wrap gap-1 border-b border-border p-2.5 sm:w-36 sm:flex-col sm:border-r sm:border-b-0"
               >
-                <span className="hidden px-2 pb-1 text-[11px] font-medium text-muted-foreground sm:block">
+                <span className="hidden px-2 pb-1 text-xs font-medium text-muted-foreground sm:block">
                   Presets
                 </span>
                 {resolvedPresets.map((preset) => {
@@ -333,7 +333,7 @@ function DateRangePicker({
                         {WEEKDAYS.map((day) => (
                           <span
                             key={day}
-                            className="py-1 text-[11px] font-medium text-muted-foreground"
+                            className="py-1 text-xs font-medium text-muted-foreground"
                           >
                             {day}
                           </span>

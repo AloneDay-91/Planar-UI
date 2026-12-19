@@ -13,7 +13,7 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>()
     data-slot="task-file"
     :class="
       cn(
-        'inline-flex h-5 w-fit items-center gap-1 rounded-md bg-muted px-1.5 font-mono text-[11px] text-foreground',
+        'inline-flex h-5 w-fit items-center gap-1 rounded-md bg-muted px-1.5 font-mono text-xs text-foreground',
         props.class,
       )
     "

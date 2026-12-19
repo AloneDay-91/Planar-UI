@@ -12,7 +12,7 @@ const location = computed(() =>
 </script>
 
 <template>
-  <li :class="cn('flex flex-col gap-0.5 rounded-lg px-1.5 py-1 font-mono text-[11px] hover:bg-muted/60')">
+  <li :class="cn('flex flex-col gap-0.5 rounded-lg px-1.5 py-1 font-mono text-xs hover:bg-muted/60')">
     <span class="text-foreground">{{ frame.fn ?? "<anonymous>" }}</span>
     <span class="truncate text-muted-foreground" :title="location">{{ location }}</span>
   </li>

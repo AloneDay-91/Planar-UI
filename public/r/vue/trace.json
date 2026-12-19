@@ -22,7 +22,7 @@
     },
     {
       "name": "trace/TraceSection.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** A labelled block inside a card trace: Input, Output, Error. */\nconst props = defineProps<{ label?: string; class?: HTMLAttributes[\"class\"] }>()\n</script>\n\n<template>\n  <div\n    data-slot=\"trace-section\"\n    :class=\"cn('space-y-1.5 px-3 py-2.5 [&+&]:border-t [&+&]:border-border', props.class)\"\n  >\n    <div v-if=\"$slots.label || label\" class=\"text-[11px] font-medium tracking-wide text-muted-foreground uppercase\">\n      <slot name=\"label\">{{ label }}</slot>\n    </div>\n    <slot />\n  </div>\n</template>\n"
+      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from \"vue\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** A labelled block inside a card trace: Input, Output, Error. */\nconst props = defineProps<{ label?: string; class?: HTMLAttributes[\"class\"] }>()\n</script>\n\n<template>\n  <div\n    data-slot=\"trace-section\"\n    :class=\"cn('space-y-1.5 px-3 py-2.5 [&+&]:border-t [&+&]:border-border', props.class)\"\n  >\n    <div v-if=\"$slots.label || label\" class=\"text-xs font-medium tracking-wide text-muted-foreground uppercase\">\n      <slot name=\"label\">{{ label }}</slot>\n    </div>\n    <slot />\n  </div>\n</template>\n"
     },
     {
       "name": "trace/TraceStatusIcon.vue",

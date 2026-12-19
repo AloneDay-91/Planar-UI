@@ -85,7 +85,7 @@ function onFieldInput(field: Field, event: Event) {
         <div class="flex items-center gap-1.5">
           <span
             v-if="luhnOk"
-            class="inline-flex items-center gap-1 text-[11px] font-medium text-jade-ink"
+            class="inline-flex items-center gap-1 text-xs font-medium text-jade-ink"
             data-slot="credit-card-luhn"
           >
             <CheckCircle2 class="size-3.5" />
@@ -93,7 +93,7 @@ function onFieldInput(field: Field, event: Event) {
           </span>
           <span
             v-else-if="luhnInvalid"
-            class="inline-flex items-center gap-1 text-[11px] font-medium text-crimson-ink"
+            class="inline-flex items-center gap-1 text-xs font-medium text-crimson-ink"
             data-slot="credit-card-luhn"
           >
             <AlertCircle class="size-3.5" />

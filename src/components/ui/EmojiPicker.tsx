@@ -606,7 +606,7 @@ function EmojiPicker({
               aria-label={category.label}
               className="scroll-mt-1"
             >
-              <h3 className="sticky top-0 z-10 m-0 bg-popover pt-2 pb-1 text-[11px] font-medium text-muted-foreground">
+              <h3 className="sticky top-0 z-10 m-0 bg-popover pt-2 pb-1 text-xs font-medium text-muted-foreground">
                 {category.label}
               </h3>
               <div role="row" className="grid grid-cols-8">

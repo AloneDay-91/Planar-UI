@@ -85,7 +85,7 @@ function Toaster() {
               >
                 <XIcon className="size-3.5" />
               </ToastPrimitive.Close>
-              <ToastPrimitive.Description className="col-span-2 m-0 text-[13px] leading-5 text-pretty text-muted-foreground" />
+              <ToastPrimitive.Description className="col-span-2 m-0 text-sm leading-5 text-pretty text-muted-foreground" />
               <ToastPrimitive.Action
                 className={cn(
                   buttonVariants({ size: "lg", variant: "outline" }),

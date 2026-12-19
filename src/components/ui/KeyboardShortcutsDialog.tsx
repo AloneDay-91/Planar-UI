@@ -201,7 +201,7 @@ function KeyboardShortcutsDialog({
                 className="flex flex-col gap-2"
               >
                 {groupIndex > 0 ? <Separator className="mb-1" /> : null}
-                <h3 className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+                <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
                   {group.title}
                 </h3>
                 <ul className="flex flex-col gap-1">
@@ -216,7 +216,7 @@ function KeyboardShortcutsDialog({
                           {shortcut.label}
                         </span>
                         {shortcut.description ? (
-                          <span className="text-[11px] text-muted-foreground">
+                          <span className="text-xs text-muted-foreground">
                             {shortcut.description}
                           </span>
                         ) : null}
@@ -225,7 +225,7 @@ function KeyboardShortcutsDialog({
                         {shortcut.keys.map((key, keyIndex) => (
                           <React.Fragment key={`${key}-${keyIndex}`}>
                             {keyIndex > 0 && shortcut.separator ? (
-                              <span className="text-[10px] text-muted-foreground">
+                              <span className="text-xs text-muted-foreground">
                                 {shortcut.separator}
                               </span>
                             ) : null}
@@ -244,7 +244,7 @@ function KeyboardShortcutsDialog({
         {enableHotkey ? (
           <div
             data-slot="keyboard-shortcuts-footer"
-            className="flex items-center justify-between border-t border-border pt-2.5 text-[11px] text-muted-foreground"
+            className="flex items-center justify-between border-t border-border pt-2.5 text-xs text-muted-foreground"
           >
             <span className="inline-flex items-center gap-1.5">
               Press <Kbd size="sm">?</Kbd> anytime to toggle

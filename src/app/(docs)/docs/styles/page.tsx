@@ -90,7 +90,7 @@ export default function StylesPage() {
         <PageIntro
           eyebrow="Foundations"
           title="Styles"
-          description="White paper, near-black text, and a monochrome black/white primary. Customize also offers Cobalt (the blue palette), Paper (the warm theme), Medusa, and Polar. Hue is optional: gray, indigo, cyan, orange, crimson, and jade."
+          description="White paper, near-black text, and a monochrome black/white primary. Customize also offers Planar Pill (Planar with pill buttons and badges), Cobalt (the blue palette), Paper (the warm theme), Medusa, and Polar. Hue is optional: gray, indigo, cyan, orange, crimson, and jade."
         />
 
         <section className="space-y-4">

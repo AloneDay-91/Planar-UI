@@ -87,7 +87,7 @@ const people = [
   ...person,
   icon: (
     <Avatar className="size-5">
-      <AvatarFallback className="text-[9px]">
+      <AvatarFallback className="text-xs">
         {person.label
           .split(" ")
           .map((part) => part[0])
@@ -118,7 +118,7 @@ export function MentionInputDemo() {
         ]}
         onValueChange={(_, next) => setMentions(next)}
       />
-      <p className="m-0 min-h-4 font-mono text-[11px] text-muted-foreground">
+      <p className="m-0 min-h-4 font-mono text-xs text-muted-foreground">
         {mentions.length ? mentions.map((m) => `${m.trigger}${m.id}`).join(" · ") : "No mentions yet"}
       </p>
     </div>
@@ -333,7 +333,7 @@ export function ImageCropperDemo() {
         >
           Crop
         </Button>
-        <span className="font-mono text-[11px] text-muted-foreground">
+        <span className="font-mono text-xs text-muted-foreground">
           {area ? `${area.width}×${area.height} at ${area.x},${area.y}` : "…"}
         </span>
         {preview ? (

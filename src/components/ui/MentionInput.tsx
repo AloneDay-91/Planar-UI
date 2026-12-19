@@ -281,7 +281,7 @@ function MentionInput({
           style={{ top: caret.top, left: Math.max(caret.left, 4) }}
         >
           {active?.trigger.label ? (
-            <p className="m-0 px-2 pt-1.5 pb-1 text-[11px] font-medium text-muted-foreground">{active.trigger.label}</p>
+            <p className="m-0 px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground">{active.trigger.label}</p>
           ) : null}
           <ul id={listId} role="listbox" aria-label={active?.trigger.label ?? "Suggestions"} className="m-0 max-h-60 list-none overflow-y-auto p-0">
             {options.length ? (
@@ -303,7 +303,7 @@ function MentionInput({
                   <span className="min-w-0 flex-1">
                     <span className="block truncate">{item.label}</span>
                     {item.description ? (
-                      <span className="block truncate text-[11px] text-muted-foreground">{item.description}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{item.description}</span>
                     ) : null}
                   </span>
                 </li>

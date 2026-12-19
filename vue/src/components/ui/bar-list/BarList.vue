@@ -147,7 +147,7 @@ function onKeydown(e: KeyboardEvent, item: BarListItem, idx: number) {
           <slot name="name" :item="row.item" :index="row.idx">{{ row.item.name }}</slot>
         </span>
 
-        <span v-if="row.item.meta || $slots.meta" class="shrink-0 text-[11px] text-muted-foreground">
+        <span v-if="row.item.meta || $slots.meta" class="shrink-0 text-xs text-muted-foreground">
           <slot name="meta" :item="row.item" :index="row.idx">{{ row.item.meta }}</slot>
         </span>
       </div>

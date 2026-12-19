@@ -215,7 +215,7 @@ function DiffViewer({
       type="button"
       onClick={() => setExpanded((set) => new Set(set).add(row.id))}
       className={cn(
-        "flex w-full items-center gap-2 bg-muted/60 px-3 py-1 text-start text-[11px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:bg-muted",
+        "flex w-full items-center gap-2 bg-muted/60 px-3 py-1 text-start text-xs text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:bg-muted",
         span
       )}
     >
@@ -297,8 +297,8 @@ function DiffViewer({
       className={cn("overflow-hidden rounded-2xl border border-border bg-muted/40 text-xs", className)}
     >
       <div className="flex h-9 items-center gap-3 border-b border-border ps-3 pe-1.5">
-        <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-muted-foreground">{title}</span>
-        <span className="flex shrink-0 gap-2 font-mono text-[11px] tabular-nums">
+        <span className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">{title}</span>
+        <span className="flex shrink-0 gap-2 font-mono text-xs tabular-nums">
           <span className="text-jade-ink" aria-label={labels.added?.(added) ?? `${added} added`}>+{added}</span>
           <span className="text-crimson-ink" aria-label={labels.removed?.(removed) ?? `${removed} removed`}>
             −{removed}
@@ -310,7 +310,7 @@ function DiffViewer({
         tabIndex={0}
         role="region"
         aria-label={typeof title === "string" ? `Diff of ${title}` : "Diff"}
-        className="overflow-auto py-1 font-mono text-[12px] leading-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset"
+        className="overflow-auto py-1 font-mono text-xs leading-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset"
         style={maxHeight ? { maxHeight } : undefined}
       >
         {view === "split" ? (

@@ -92,7 +92,7 @@ function OnboardingChecklist({
         <div className="flex min-w-0 flex-1 flex-col gap-2.5">
           <div className="flex items-baseline justify-between gap-3">
             <h3 className="m-0 truncate text-sm font-medium">{title}</h3>
-            <span className="shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums">
+            <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
               {done}/{steps.length}
             </span>
           </div>

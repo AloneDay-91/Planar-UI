@@ -276,7 +276,7 @@ function CreditCardInput({
           <div className="flex items-center gap-1.5">
             {luhnOk ? (
               <span
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-jade-ink"
+                className="inline-flex items-center gap-1 text-xs font-medium text-jade-ink"
                 data-slot="credit-card-luhn"
               >
                 <CheckCircle2Icon className="size-3.5" />
@@ -284,7 +284,7 @@ function CreditCardInput({
               </span>
             ) : luhnInvalid ? (
               <span
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-crimson-ink"
+                className="inline-flex items-center gap-1 text-xs font-medium text-crimson-ink"
                 data-slot="credit-card-luhn"
               >
                 <AlertCircleIcon className="size-3.5" />

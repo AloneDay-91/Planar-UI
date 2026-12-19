@@ -13,7 +13,7 @@
   "files": [
     {
       "name": "sources/SiteMark.vue",
-      "content": "<script setup lang=\"ts\">\nimport { computed } from \"vue\"\n\nimport { hostOf } from \"./utils\"\n\n/** A letter tile for a site, so the list needs no favicon requests. */\nconst props = defineProps<{ href: string }>()\nconst host = computed(() => hostOf(props.href))\n</script>\n\n<template>\n  <span\n    aria-hidden=\"true\"\n    class=\"flex size-4 shrink-0 items-center justify-center rounded-[5px] bg-secondary font-mono text-[9px] font-medium text-secondary-foreground uppercase\"\n  >\n    {{ host[0] }}\n  </span>\n</template>\n"
+      "content": "<script setup lang=\"ts\">\nimport { computed } from \"vue\"\n\nimport { hostOf } from \"./utils\"\n\n/** A letter tile for a site, so the list needs no favicon requests. */\nconst props = defineProps<{ href: string }>()\nconst host = computed(() => hostOf(props.href))\n</script>\n\n<template>\n  <span\n    aria-hidden=\"true\"\n    class=\"flex size-4 shrink-0 items-center justify-center rounded-[5px] bg-secondary font-mono text-xs font-medium text-secondary-foreground uppercase\"\n  >\n    {{ host[0] }}\n  </span>\n</template>\n"
     },
     {
       "name": "sources/Sources.vue",

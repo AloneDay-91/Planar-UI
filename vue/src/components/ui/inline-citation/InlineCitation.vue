@@ -26,7 +26,7 @@ defineSlots<{
 const host = computed(() => hostOf(props.href))
 
 const triggerClassName =
-  "mx-0.5 inline-flex h-[1.125rem] translate-y-[-1px] items-center rounded-full bg-secondary px-1.5 align-middle font-mono text-[10px] font-medium text-secondary-foreground no-underline outline-none hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_6%)] focus-visible:ring-3 focus-visible:ring-ring/30"
+  "mx-0.5 inline-flex h-[1.125rem] translate-y-[-1px] items-center rounded-full bg-secondary px-1.5 align-middle font-mono text-xs font-medium text-secondary-foreground no-underline outline-none hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_6%)] focus-visible:ring-3 focus-visible:ring-ring/30"
 </script>
 
 <template>

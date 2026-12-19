@@ -40,7 +40,7 @@ const triggerLabel = computed(
 )
 
 const badgeClass =
-  "absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-crimson-solid px-1 font-mono text-[10px] leading-none font-medium text-crimson-on-solid tabular-nums ring-2 ring-background"
+  "absolute end-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-crimson-solid px-1 font-mono text-xs leading-none font-medium text-crimson-on-solid tabular-nums ring-2 ring-background"
 const iconClass =
   "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground [&_svg]:size-3.5"
 const titleClass =
@@ -102,7 +102,7 @@ const titleClass =
               <RelativeTime
                 v-if="item.date !== undefined"
                 :date="item.date"
-                class="text-[11px] text-muted-foreground"
+                class="text-xs text-muted-foreground"
               />
             </span>
             <span v-if="!item.read" class="mt-1.5 size-2 shrink-0 rounded-full bg-indigo-solid">

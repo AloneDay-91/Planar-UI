@@ -98,7 +98,7 @@ function StackTrace({
 function FrameRow({ frame }: { frame: StackFrame }) {
   const location = [frame.file, frame.line, frame.column].filter((part) => part !== undefined).join(":")
   return (
-    <li className={cn("flex flex-col gap-0.5 rounded-lg px-1.5 py-1 font-mono text-[11px] hover:bg-muted/60")}>
+    <li className={cn("flex flex-col gap-0.5 rounded-lg px-1.5 py-1 font-mono text-xs hover:bg-muted/60")}>
       <span className="text-foreground">{frame.fn ?? "<anonymous>"}</span>
       <span className="truncate text-muted-foreground" title={location}>
         {location}

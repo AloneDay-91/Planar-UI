@@ -175,7 +175,7 @@ function handleBulkImport() {
     >
       <textarea v-model="bulkText" :rows="4" :placeholder="bulkPlaceholder" :class="textareaClassName" />
       <div class="flex items-center justify-between gap-2">
-        <span class="text-[11px] text-muted-foreground">
+        <span class="text-xs text-muted-foreground">
           Supports <code>KEY=VALUE</code> lines, quotes, and <code>#</code> comments.
         </span>
         <Button type="button" size="xs" :disabled="!bulkText.trim()" @click="handleBulkImport">Import lines</Button>
@@ -188,7 +188,7 @@ function handleBulkImport() {
         class="flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border py-6 text-center"
       >
         <p class="text-xs text-muted-foreground">No entries yet.</p>
-        <p class="text-[11px] text-muted-foreground">Add a variable or paste a <code>.env</code> block.</p>
+        <p class="text-xs text-muted-foreground">Add a variable or paste a <code>.env</code> block.</p>
       </div>
       <template v-else>
         <div

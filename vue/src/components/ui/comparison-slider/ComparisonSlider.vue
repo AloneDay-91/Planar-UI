@@ -51,7 +51,7 @@ const frameClass = cn(
   "[&_img]:pointer-events-none [&_img]:block [&_img]:size-full [&_img]:object-cover [&_video]:block [&_video]:size-full [&_video]:object-cover"
 )
 const labelClass =
-  "pointer-events-none absolute top-3 rounded-2xl bg-background/85 px-2 py-0.5 text-[11px] font-medium text-foreground ring-1 ring-foreground/5 backdrop-blur-sm"
+  "pointer-events-none absolute top-3 rounded-2xl bg-background/85 px-2 py-0.5 text-xs font-medium text-foreground ring-1 ring-foreground/5 backdrop-blur-sm"
 const lineClass =
   "absolute inset-y-0 w-0.5 bg-background shadow-[0_0_0_1px_color-mix(in_oklch,var(--foreground)_10%,transparent)]"
 const knobClass =

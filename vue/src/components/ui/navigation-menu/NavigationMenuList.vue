@@ -3,8 +3,11 @@ import { computed, type HTMLAttributes } from "vue"
 import { NavigationMenuList, type NavigationMenuListProps } from "reka-ui"
 
 import { cn } from "@/lib/utils"
+import { useNavigationMenuVariant, variantClass } from "./context"
 
 const props = defineProps<NavigationMenuListProps & { class?: HTMLAttributes["class"] }>()
+
+const variant = useNavigationMenuVariant()
 
 const delegated = computed(() => {
   const { class: _class, ...rest } = props
@@ -16,7 +19,7 @@ const delegated = computed(() => {
   <NavigationMenuList
     data-slot="navigation-menu-list"
     v-bind="delegated"
-    :class="cn('flex items-center gap-8', props.class)"
+    :class="cn('flex items-center', variantClass(variant, 'gap-8', 'gap-0.5'), props.class)"
   >
     <slot />
   </NavigationMenuList>

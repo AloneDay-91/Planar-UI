@@ -184,7 +184,7 @@ function Tour({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">
-            <p className="m-0 font-mono text-[11px] text-muted-foreground tabular-nums">
+            <p className="m-0 font-mono text-xs text-muted-foreground tabular-nums">
               {labels.progress?.(index + 1, steps.length) ?? `${index + 1} of ${steps.length}`}
             </p>
             <h2 id={titleId} className="m-0 text-sm font-medium">

@@ -300,7 +300,7 @@ const selectContentClass = "max-h-56"
         class="flex flex-col gap-0.5 rounded-xl bg-muted/40 px-2 py-1.5"
       >
         <span class="font-mono text-xs font-medium text-foreground">{{ exprFields[idx] ?? "—" }}</span>
-        <span class="text-[10px] text-muted-foreground">{{ label }}</span>
+        <span class="text-xs text-muted-foreground">{{ label }}</span>
       </div>
     </div>
 

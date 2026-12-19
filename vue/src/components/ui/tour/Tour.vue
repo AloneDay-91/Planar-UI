@@ -199,7 +199,7 @@ function onKeydown(event: KeyboardEvent) {
       >
         <div class="flex items-start justify-between gap-3">
           <div class="space-y-1">
-            <p class="m-0 font-mono text-[11px] text-muted-foreground tabular-nums">
+            <p class="m-0 font-mono text-xs text-muted-foreground tabular-nums">
               {{ progress }}
             </p>
             <h2 :id="titleId" class="m-0 text-sm font-medium">

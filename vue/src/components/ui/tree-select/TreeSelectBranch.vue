@@ -69,7 +69,7 @@ const ctx = inject(TREE_SELECT_CONTEXT)!
           <Check v-if="ctx.isSelected(node.id)" class="size-2.5" />
         </span>
         <span class="truncate">{{ node.label }}</span>
-        <span v-if="node.meta" class="ml-auto shrink-0 text-[11px] text-muted-foreground">
+        <span v-if="node.meta" class="ml-auto shrink-0 text-xs text-muted-foreground">
           {{ node.meta }}
         </span>
         <Check v-if="!ctx.multiple.value && ctx.isSelected(node.id)" class="ml-auto size-3.5 shrink-0 text-primary" />

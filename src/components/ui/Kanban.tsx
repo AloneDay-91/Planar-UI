@@ -242,7 +242,7 @@ function Kanban<T>({
             >
               <header className="flex items-center justify-between gap-2 px-1.5 pt-1">
                 <h3 className="m-0 truncate text-xs font-medium">{column.title}</h3>
-                <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{items.length}</span>
+                <span className="font-mono text-xs text-muted-foreground tabular-nums">{items.length}</span>
               </header>
               <ul className="m-0 flex min-h-12 list-none flex-col gap-1.5 p-0">
                 {items.map((item) => {

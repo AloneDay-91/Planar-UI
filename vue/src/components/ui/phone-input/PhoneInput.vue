@@ -154,7 +154,7 @@ const itemClassName =
         class="flex h-full shrink-0 items-center gap-1 rounded-s-2xl ps-3 pe-2 text-xs outline-none hover:bg-muted/60 focus-visible:bg-muted"
       >
         <span aria-hidden="true" class="text-sm leading-none">{{ flag(country.code) }}</span>
-        <span class="font-mono text-[11px] text-muted-foreground tabular-nums">+{{ country.dial }}</span>
+        <span class="font-mono text-xs text-muted-foreground tabular-nums">+{{ country.dial }}</span>
         <ChevronDown aria-hidden="true" class="size-3.5 text-muted-foreground" />
       </SelectTrigger>
       <SelectPortal>
@@ -169,7 +169,7 @@ const itemClassName =
             >
               <span aria-hidden="true" class="text-sm leading-none">{{ flag(c.code) }}</span>
               <SelectItemText class="flex-1 truncate">{{ countryName(c.code) }}</SelectItemText>
-              <span class="font-mono text-[11px] text-muted-foreground tabular-nums">+{{ c.dial }}</span>
+              <span class="font-mono text-xs text-muted-foreground tabular-nums">+{{ c.dial }}</span>
               <SelectItemIndicator class="absolute end-2 flex size-4 items-center justify-center">
                 <Check class="size-3.5" />
               </SelectItemIndicator>

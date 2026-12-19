@@ -41,7 +41,7 @@ export function VersionMenu({ className }: { className?: string }) {
       <SelectTrigger
         size="sm"
         aria-label="Docs version"
-        className={cn("gap-1 text-[11px]", className)}
+        className={cn("gap-1 text-xs", className)}
       >
         <SelectValue>
           {(value: string) => (
@@ -60,7 +60,7 @@ export function VersionMenu({ className }: { className?: string }) {
                 {index > 0 && <Separator className="my-1" />}
                 <SelectItem value={entry.minor} className="font-mono">
                   <span className="flex-1">{entry.minor}</span>
-                  <span className="font-sans text-[11px] text-muted-foreground">
+                  <span className="font-sans text-xs text-muted-foreground">
                     {entry.latest ? "Latest" : entry.archived ? "Docs" : "Source"}
                   </span>
                 </SelectItem>

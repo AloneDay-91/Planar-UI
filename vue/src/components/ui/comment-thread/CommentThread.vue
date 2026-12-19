@@ -210,7 +210,7 @@ function onRootKeydown(event: KeyboardEvent) {
             @keydown="onRootKeydown"
           />
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] text-muted-foreground">Press ⌘Enter to send</span>
+            <span class="text-xs text-muted-foreground">Press ⌘Enter to send</span>
             <Button type="submit" size="xs" :disabled="!rootDraft.trim()">
               <Send data-icon="inline-start" />
               Comment

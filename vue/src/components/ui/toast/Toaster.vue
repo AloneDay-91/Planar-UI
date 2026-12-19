@@ -94,7 +94,7 @@ const actionClassName = cn(buttonVariants({ size: "lg", variant: "outline" }), "
           </ToastClose>
           <ToastDescription
             v-if="toast.description"
-            class="col-span-2 m-0 text-[13px] leading-5 text-pretty text-muted-foreground"
+            class="col-span-2 m-0 text-sm leading-5 text-pretty text-muted-foreground"
           />
           <ToastAction v-if="toast.actionProps" :class="actionClassName" />
         </div>

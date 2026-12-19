@@ -331,7 +331,7 @@ function Sparkline({
         <div
           data-slot="sparkline-readout"
           aria-live="polite"
-          className="pointer-events-none absolute -top-8 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-md border border-border bg-popover px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-popover-foreground shadow-sm tabular-nums"
+          className="pointer-events-none absolute -top-8 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-md border border-border bg-popover px-2 py-0.5 text-xs font-medium whitespace-nowrap text-popover-foreground shadow-sm tabular-nums"
           style={{
             left: `${Math.max(12, Math.min(88, (activePoint.x / vbWidth) * 100))}%`,
           }}

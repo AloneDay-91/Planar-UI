@@ -9,11 +9,14 @@ export { default as NavigationMenuPortal } from "./NavigationMenuPortal.vue"
 export { default as NavigationMenuBackdrop } from "./NavigationMenuBackdrop.vue"
 export { default as NavigationMenuPositioner } from "./NavigationMenuPositioner.vue"
 export { default as NavigationMenuPopup } from "./NavigationMenuPopup.vue"
+export { default as NavigationMenuArrow } from "./NavigationMenuArrow.vue"
 export { default as NavigationMenuViewport } from "./NavigationMenuViewport.vue"
 export { default as NavigationMenuPanel } from "./NavigationMenuPanel.vue"
 export { default as NavigationMenuGroup } from "./NavigationMenuGroup.vue"
 export {
   navigationMenuTriggerStyle,
+  navigationMenuPanelTriggerStyle,
   navigationMenuLinkVariants,
   type NavigationMenuLinkVariantProps,
 } from "./variants"
+export { useNavigationMenuVariant, type NavigationMenuVariant } from "./context"

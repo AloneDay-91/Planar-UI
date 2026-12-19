@@ -54,7 +54,7 @@ export function CodeBlock({ code, language = "tsx", filename }: CodeBlockProps) 
               language={language}
               lineNumbers
               maxHeight="min(80dvh, 48rem)"
-              className="rounded-[inherit] border-0 [&_[data-slot=code-block-body]]:text-[13px]"
+              className="rounded-[inherit] border-0 [&_[data-slot=code-block-body]]:text-sm"
             />
           </DialogContent>
         </Dialog>

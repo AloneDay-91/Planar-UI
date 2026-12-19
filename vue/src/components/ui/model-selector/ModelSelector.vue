@@ -55,7 +55,7 @@ function onEffort(value: AcceptableValue) {
         <SelectItem v-for="option in models" :key="option.value" :value="option.value">
           <span class="flex flex-col gap-0.5">
             <span>{{ option.label }}</span>
-            <span v-if="option.description" class="text-[11px] whitespace-normal text-muted-foreground">
+            <span v-if="option.description" class="text-xs whitespace-normal text-muted-foreground">
               {{ option.description }}
             </span>
           </span>

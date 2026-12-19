@@ -78,8 +78,8 @@ function normalizeThreshold(value: number): number {
 
 function defaultFormat(value: number, unit?: string): string {
   const formatted = Number.isInteger(value)
-    ? value.toLocaleString()
-    : value.toLocaleString(undefined, { maximumFractionDigits: 1 })
+    ? value.toLocaleString("en-US")
+    : value.toLocaleString("en-US", { maximumFractionDigits: 1 })
   return unit ? `${formatted} ${unit}` : formatted
 }
 

@@ -243,7 +243,7 @@ function SignaturePad({
             }}
             placeholder={labels.namePlaceholder ?? "Type your full name"}
             aria-label={`${ariaLabel}: typed name`}
-            className="absolute inset-0 size-full bg-transparent px-6 text-center font-serif text-[2rem] italic outline-none placeholder:font-sans placeholder:text-sm placeholder:not-italic placeholder:text-muted-foreground"
+            className="absolute inset-0 size-full bg-transparent px-6 text-center font-serif text-3xl italic outline-none placeholder:font-sans placeholder:text-sm placeholder:not-italic placeholder:text-muted-foreground"
           />
         )}
         {/* The signing line. */}
@@ -251,7 +251,7 @@ function SignaturePad({
         {mode === "draw" && count === 0 ? (
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-2.5 text-center text-[11px] text-muted-foreground"
+            className="pointer-events-none absolute inset-x-0 bottom-2.5 text-center text-xs text-muted-foreground"
           >
             {labels.placeholder ?? "Sign above the line"}
           </span>

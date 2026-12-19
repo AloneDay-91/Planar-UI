@@ -45,7 +45,7 @@ function iconFor(isFolder: boolean, change?: FileChange): FunctionalComponent {
           "span",
           {
             "data-change": change,
-            class: cn("absolute end-2 top-1/2 -translate-y-1/2 font-mono text-[10px] font-medium", mark.className),
+            class: cn("absolute end-2 top-1/2 -translate-y-1/2 font-mono text-xs font-medium", mark.className),
           },
           mark.letter,
         )

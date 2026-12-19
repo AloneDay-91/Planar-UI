@@ -71,7 +71,7 @@ const tooltipClass = computed(() =>
     "absolute left-1/2 -translate-x-1/2 font-medium whitespace-nowrap tabular-nums transition-[opacity,scale] duration-100",
     block.value
       ? // Badge shape (h-5 pill), one step under text-xs.
-        "top-full mt-1.5 flex h-5 items-center rounded-2xl bg-primary px-1.5 text-[11px] text-primary-foreground"
+        "top-full mt-1.5 flex h-5 items-center rounded-2xl bg-primary px-1.5 text-xs text-primary-foreground"
       : "bottom-full mb-2 rounded-xl bg-popover px-2 py-1 text-xs text-popover-foreground shadow-lg ring-1 ring-foreground/5 dark:ring-foreground/10",
     // Beside the thumb on a vertical slider.
     "group-data-[orientation=vertical]/thumb:top-1/2 group-data-[orientation=vertical]/thumb:bottom-auto group-data-[orientation=vertical]/thumb:left-full group-data-[orientation=vertical]/thumb:my-0 group-data-[orientation=vertical]/thumb:ms-2 group-data-[orientation=vertical]/thumb:translate-x-0 group-data-[orientation=vertical]/thumb:-translate-y-1/2",
@@ -156,7 +156,7 @@ function leanClass(index: number, count: number) {
         v-if="limits"
         aria-hidden="true"
         data-slot="slider-limits"
-        class="flex h-5 items-center justify-between text-[11px] text-muted-foreground tabular-nums"
+        class="flex h-5 items-center justify-between text-xs text-muted-foreground tabular-nums"
       >
         <span
           :class="

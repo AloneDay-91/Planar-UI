@@ -179,7 +179,7 @@ const groupClassName = [
         >
           <SelectTrigger
             :aria-label="labels.currency ?? `Currency: ${names?.of(currency) ?? currency}`"
-            class="flex h-full shrink-0 items-center gap-1 rounded-e-2xl ps-2 pe-2.5 font-mono text-[11px] text-muted-foreground outline-none hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted"
+            class="flex h-full shrink-0 items-center gap-1 rounded-e-2xl ps-2 pe-2.5 font-mono text-xs text-muted-foreground outline-none hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted"
           >
             {{ currency }}
             <ChevronDown aria-hidden="true" class="size-3.5" />
@@ -201,7 +201,7 @@ const groupClassName = [
                 >
                   <span class="w-6 shrink-0 text-center text-muted-foreground">{{ symbol(code) }}</span>
                   <SelectItemText class="flex-1 truncate">{{ names?.of(code) ?? code }}</SelectItemText>
-                  <span class="font-mono text-[11px] text-muted-foreground">{{ code }}</span>
+                  <span class="font-mono text-xs text-muted-foreground">{{ code }}</span>
                   <SelectItemIndicator class="absolute end-2 flex size-4 items-center justify-center">
                     <Check class="size-3.5" />
                   </SelectItemIndicator>

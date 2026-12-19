@@ -108,7 +108,7 @@ const items = computed(() =>
       </div>
       <div class="flex items-center gap-2 text-muted-foreground tabular-nums">
         <span class="font-medium text-foreground">{{ formattedPct }} uptime</span>
-        <span v-if="hasTitle" :class="cn('text-[11px]', latestMeta.text)">{{ latestMeta.label }}</span>
+        <span v-if="hasTitle" :class="cn('text-xs', latestMeta.text)">{{ latestMeta.label }}</span>
       </div>
     </div>
 
@@ -131,7 +131,7 @@ const items = computed(() =>
           <TooltipContent side="top" :side-offset="8" class="space-y-1">
             <div class="flex items-center justify-between gap-4">
               <span class="font-medium text-popover-foreground">{{ item.dateStr }}</span>
-              <span v-if="typeof item.day.uptime === 'number'" class="text-[11px] text-muted-foreground tabular-nums">
+              <span v-if="typeof item.day.uptime === 'number'" class="text-xs text-muted-foreground tabular-nums">
                 {{ item.day.uptime.toFixed(2) }}%
               </span>
             </div>
@@ -143,7 +143,7 @@ const items = computed(() =>
             <p
               v-if="item.day.note"
               data-slot="uptime-bar-note"
-              class="max-w-[220px] text-[11px] leading-snug text-muted-foreground"
+              class="max-w-[220px] text-xs leading-snug text-muted-foreground"
             >
               {{ item.day.note }}
             </p>
@@ -155,7 +155,7 @@ const items = computed(() =>
     <div
       v-if="showFooter"
       data-slot="uptime-bar-footer"
-      class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground"
+      class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground"
     >
       <span>{{ days.length > 0 ? `${days.length} days ago (${startLabel})` : "" }}</span>
       <div v-if="showLegend" class="flex flex-wrap items-center gap-3">

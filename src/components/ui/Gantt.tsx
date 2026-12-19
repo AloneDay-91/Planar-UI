@@ -324,7 +324,7 @@ function Gantt({
           <span className="font-medium text-foreground tabular-nums">
             {format(rangeStart, "MMM d")} – {format(rangeEnd, "MMM d, yyyy")}
           </span>
-          <span className="text-[11px] text-muted-foreground tabular-nums">
+          <span className="text-xs text-muted-foreground tabular-nums">
             ({tasks.length} {tasks.length === 1 ? "task" : "tasks"})
           </span>
         </div>
@@ -342,7 +342,7 @@ function Gantt({
                 onClick={() => setZoom(level)}
                 aria-pressed={zoom === level}
                 className={cn(
-                  "rounded-md px-2 py-0.5 text-[11px] font-medium capitalize transition-colors",
+                  "rounded-md px-2 py-0.5 text-xs font-medium capitalize transition-colors",
                   zoom === level
                     ? "bg-muted text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -373,7 +373,7 @@ function Gantt({
                 {monthSpans.map((span) => (
                   <div
                     key={span.key}
-                    className="truncate border-r border-border/60 px-2 py-1 text-[11px] font-medium text-muted-foreground last:border-r-0"
+                    className="truncate border-r border-border/60 px-2 py-1 text-xs font-medium text-muted-foreground last:border-r-0"
                     style={{ width: span.width }}
                   >
                     {span.label}
@@ -396,7 +396,7 @@ function Gantt({
                     <div
                       key={day.toISOString()}
                       className={cn(
-                        "flex h-6 shrink-0 items-center justify-center border-r border-border/40 text-[10px] tabular-nums last:border-r-0",
+                        "flex h-6 shrink-0 items-center justify-center border-r border-border/40 text-xs tabular-nums last:border-r-0",
                         isWeekend && "bg-muted/40",
                         isToday
                           ? "font-semibold text-primary"
@@ -471,7 +471,7 @@ function Gantt({
                         <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
                       )}
                       <span className="truncate">{row.group.label}</span>
-                      <span className="ml-auto text-[10px] font-normal text-muted-foreground tabular-nums">
+                      <span className="ml-auto text-xs font-normal text-muted-foreground tabular-nums">
                         {row.count}
                       </span>
                     </button>
@@ -509,7 +509,7 @@ function Gantt({
                       {task.label}
                     </span>
                     {task.assignee ? (
-                      <span className="shrink-0 text-[10px] text-muted-foreground">
+                      <span className="shrink-0 text-xs text-muted-foreground">
                         {task.assignee}
                       </span>
                     ) : null}
@@ -552,14 +552,14 @@ function Gantt({
                       />
                       <span
                         className={cn(
-                          "relative z-10 truncate pl-2.5 pr-2 text-[11px] font-medium",
+                          "relative z-10 truncate pl-2.5 pr-2 text-xs font-medium",
                           tone.text
                         )}
                       >
                         {widthPx >= 72 ? task.label : ""}
                       </span>
                       {widthPx >= 115 && task.progress !== undefined ? (
-                        <span className="relative z-10 ml-auto pr-2 text-[10px] text-muted-foreground tabular-nums">
+                        <span className="relative z-10 ml-auto pr-2 text-xs text-muted-foreground tabular-nums">
                           {progress}%
                         </span>
                       ) : null}

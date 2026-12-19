@@ -251,7 +251,7 @@ function ApiKeyField({
       {lastUsed || expiresAt ? (
         <div
           data-slot="api-key-meta"
-          className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground"
+          className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground"
         >
           {lastUsed ? (
             <span className="inline-flex items-center gap-1.5">

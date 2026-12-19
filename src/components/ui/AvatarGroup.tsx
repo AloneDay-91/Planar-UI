@@ -31,7 +31,7 @@ function AvatarGroupCount({
       data-slot="avatar-group-count"
       aria-label={label}
       className={cn(
-        "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary font-mono text-[11px] font-medium text-secondary-foreground ring-2 ring-background tabular-nums",
+        "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary font-mono text-xs font-medium text-secondary-foreground ring-2 ring-background tabular-nums",
         className
       )}
       {...props}

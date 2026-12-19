@@ -280,7 +280,7 @@ function clearQuery() {
               </span>
               <span class="flex min-w-0 flex-1 flex-col">
                 <span class="truncate font-medium">{{ opt.label }}</span>
-                <span v-if="opt.description" class="truncate text-[11px] text-muted-foreground">
+                <span v-if="opt.description" class="truncate text-xs text-muted-foreground">
                   {{ opt.description }}
                 </span>
               </span>

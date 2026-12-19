@@ -53,7 +53,7 @@ function TestResults({
         label={title}
         showStatus={false}
         meta={
-          <span className="flex items-center gap-2 font-mono text-[11px]">
+          <span className="flex items-center gap-2 font-mono text-xs">
             <span className="text-jade-ink">{passed} passed</span>
             {failed > 0 ? <span className="text-crimson-ink">{failed} failed</span> : null}
             {skipped > 0 ? <span>{skipped} skipped</span> : null}
@@ -82,7 +82,7 @@ function SuiteRow({ suite }: { suite: TestSuite }) {
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 outline-none select-none hover:bg-muted/50 focus-visible:bg-muted/50 [&::-webkit-details-marker]:hidden">
         <TraceStatusIcon status={failed ? "error" : "done"} />
         <span className="min-w-0 flex-1 truncate font-mono">{suite.name}</span>
-        <span className="font-mono text-[11px] text-muted-foreground">{suite.tests.length}</span>
+        <span className="font-mono text-xs text-muted-foreground">{suite.tests.length}</span>
       </summary>
       <ul className="m-0 flex list-none flex-col gap-1 px-3 pb-2.5 ps-8">
         {suite.tests.map((test) => (
@@ -97,12 +97,12 @@ function SuiteRow({ suite }: { suite: TestSuite }) {
                 {test.name}
               </span>
               {test.duration !== undefined ? (
-                <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{test.duration}ms</span>
+                <span className="font-mono text-xs text-muted-foreground tabular-nums">{test.duration}ms</span>
               ) : null}
               <span className="sr-only">{test.status}</span>
             </span>
             {test.error ? (
-              <pre className="m-0 ms-5.5 overflow-x-auto rounded-lg bg-crimson-wash px-2.5 py-1.5 font-mono text-[11px] leading-4 whitespace-pre-wrap text-crimson-ink">
+              <pre className="m-0 ms-5.5 overflow-x-auto rounded-lg bg-crimson-wash px-2.5 py-1.5 font-mono text-xs leading-4 whitespace-pre-wrap text-crimson-ink">
                 {test.error}
               </pre>
             ) : null}

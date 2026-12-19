@@ -186,7 +186,7 @@ function TraceSection({
       {...props}
     >
       {label ? (
-        <div className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+        <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
           {label}
         </div>
       ) : null}

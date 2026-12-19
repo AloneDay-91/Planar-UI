@@ -157,7 +157,7 @@ export function DocsContents({
                       onClick={onNavigate}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "relative flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                        "relative flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
                         active && "bg-muted font-medium text-foreground"
                       )}
                     >

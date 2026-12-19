@@ -96,7 +96,7 @@ const digits = computed(() => String(plainLines.value.length).length)
         <span
           v-if="resolved && resolved !== 'plaintext'"
           data-slot="code-block-language"
-          class="px-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase"
+          class="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase"
         >{{ languageName }}</span>
         <slot name="actions" />
         <CopyButton v-if="copyable" :value="code" size="icon-xs" label="Copy code" />
@@ -109,7 +109,7 @@ const digits = computed(() => String(plainLines.value.length).length)
       tabindex="0"
       :class="
         cn(
-          'm-0 min-h-0 overflow-auto rounded-xl bg-background py-3 font-mono text-[12px] leading-5 text-foreground ring-1 ring-border outline-none [tab-size:2] focus-visible:ring-3 focus-visible:ring-ring/30',
+          'm-0 min-h-0 overflow-auto rounded-xl bg-background py-3 font-mono text-xs leading-5 text-foreground ring-1 ring-border outline-none [tab-size:2] focus-visible:ring-3 focus-visible:ring-ring/30',
           wrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre',
           collapsed && 'overflow-hidden',
         )

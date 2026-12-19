@@ -384,7 +384,7 @@ function TransferPanel({
                         {item.label}
                       </span>
                       {item.description ? (
-                        <span className="block truncate text-[11px] text-muted-foreground">
+                        <span className="block truncate text-xs text-muted-foreground">
                           {item.description}
                         </span>
                       ) : null}

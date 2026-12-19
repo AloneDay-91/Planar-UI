@@ -36,7 +36,7 @@ function toItems(nodes: FileNode[], parent = ""): TreeItem[] {
             {node.name}
           </span>
           {mark ? (
-            <span className={cn("ms-auto font-mono text-[10px] font-medium", mark.className)}>
+            <span className={cn("ms-auto font-mono text-xs font-medium", mark.className)}>
               <span aria-hidden>{mark.letter}</span>
               <span className="sr-only">, {mark.label}</span>
             </span>

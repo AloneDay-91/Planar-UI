@@ -11,7 +11,7 @@ const host = computed(() => hostOf(props.href))
 <template>
   <span
     aria-hidden="true"
-    class="flex size-4 shrink-0 items-center justify-center rounded-[5px] bg-secondary font-mono text-[9px] font-medium text-secondary-foreground uppercase"
+    class="flex size-4 shrink-0 items-center justify-center rounded-[5px] bg-secondary font-mono text-xs font-medium text-secondary-foreground uppercase"
   >
     {{ host[0] }}
   </span>

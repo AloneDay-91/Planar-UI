@@ -357,7 +357,7 @@ const ACTIVITY_EVENTS: ActivityEvent[] = [
     tone: "jade",
     icon: <RocketIcon />,
     metadata: (
-      <span className="font-mono text-[11px]">
+      <span className="font-mono text-xs">
         commit 8f2a9c1 · production · 38s build
       </span>
     ),

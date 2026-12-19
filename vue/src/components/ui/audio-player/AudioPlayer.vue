@@ -244,7 +244,7 @@ defineExpose({ audio: audioRef })
         </div>
       </SliderRoot>
 
-      <span class="shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums">
+      <span class="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
         {{ formatTime(time) }} / {{ formatTime(duration) }}
       </span>
 

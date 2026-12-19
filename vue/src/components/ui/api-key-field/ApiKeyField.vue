@@ -170,7 +170,7 @@ async function handleConfirmRotate() {
     <div
       v-if="lastUsed || expiresAt"
       data-slot="api-key-meta"
-      class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground"
+      class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground"
     >
       <span v-if="lastUsed" class="inline-flex items-center gap-1.5">
         <Clock aria-hidden="true" class="size-3 shrink-0" />

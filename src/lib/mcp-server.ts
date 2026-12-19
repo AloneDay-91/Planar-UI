@@ -301,7 +301,7 @@ export const MCP_TOOLS = [
     name: "get_theme_preset",
     title: "Get theme preset CSS",
     description:
-      "Inspect Planar UI built-in theme presets (planar, paper, medusa, polar) and retrieve the full generated Tailwind v4 CSS tokens.",
+      "Inspect Planar UI built-in theme presets (planar, pill, cobalt, paper, medusa, polar) and retrieve the full generated Tailwind v4 CSS tokens.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

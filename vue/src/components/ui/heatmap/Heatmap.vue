@@ -130,7 +130,7 @@ watch(
 </script>
 
 <template>
-  <div data-slot="heatmap" :class="cn('flex w-full flex-col gap-2 text-[10px] text-muted-foreground', props.class)">
+  <div data-slot="heatmap" :class="cn('flex w-full flex-col gap-2 text-xs text-muted-foreground', props.class)">
     <div class="flex min-w-0">
       <!-- Weekday labels stay put while the weeks scroll. -->
       <div aria-hidden="true" class="grid shrink-0 gap-[3px] pe-1.5" :style="rowsStyle">

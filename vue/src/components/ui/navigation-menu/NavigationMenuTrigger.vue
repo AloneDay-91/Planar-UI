@@ -3,9 +3,12 @@ import { computed, type HTMLAttributes } from "vue"
 import { NavigationMenuTrigger, type NavigationMenuTriggerProps } from "reka-ui"
 
 import { cn } from "@/lib/utils"
-import { navigationMenuTriggerStyle } from "./variants"
+import { useNavigationMenuVariant, variantClass } from "./context"
+import { navigationMenuPanelTriggerStyle, navigationMenuTriggerStyle } from "./variants"
 
 const props = defineProps<NavigationMenuTriggerProps & { class?: HTMLAttributes["class"] }>()
+
+const variant = useNavigationMenuVariant()
 
 const delegated = computed(() => {
   const { class: _class, ...rest } = props
@@ -17,7 +20,7 @@ const delegated = computed(() => {
   <NavigationMenuTrigger
     data-slot="navigation-menu-trigger"
     v-bind="delegated"
-    :class="cn(navigationMenuTriggerStyle(), props.class)"
+    :class="cn(variantClass(variant, navigationMenuTriggerStyle(), navigationMenuPanelTriggerStyle()), props.class)"
   >
     <slot />
   </NavigationMenuTrigger>

@@ -279,7 +279,7 @@ function KeyValueEditor({
             className="w-full resize-y rounded-xl border border-border bg-background px-3 py-2 font-mono text-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
           />
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] text-muted-foreground">
+            <span className="text-xs text-muted-foreground">
               Supports <code>KEY=VALUE</code> lines, quotes, and <code>#</code> comments.
             </span>
             <Button
@@ -298,7 +298,7 @@ function KeyValueEditor({
         {pairs.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border py-6 text-center">
             <p className="text-xs text-muted-foreground">No entries yet.</p>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Add a variable or paste a <code>.env</code> block.
             </p>
           </div>

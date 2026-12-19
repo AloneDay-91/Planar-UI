@@ -187,7 +187,7 @@ watch(
 const rootClassName =
   "flex w-full flex-col overflow-hidden rounded-[min(var(--radius-4xl),24px)] bg-card text-card-foreground ring-1 ring-foreground/5 dark:ring-foreground/10"
 const eventClassName =
-  "absolute flex flex-col overflow-hidden rounded-lg border-s-2 px-1.5 py-1 text-start text-[11px] leading-tight outline-none transition-[filter] hover:brightness-95 focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-ring/40 dark:hover:brightness-110"
+  "absolute flex flex-col overflow-hidden rounded-lg border-s-2 px-1.5 py-1 text-start text-xs leading-tight outline-none transition-[filter] hover:brightness-95 focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-ring/40 dark:hover:brightness-110"
 const nowClassName =
   "pointer-events-none absolute inset-x-0 z-10 h-px bg-crimson-solid before:absolute before:-top-1 before:-start-1 before:size-2 before:rounded-full before:bg-crimson-solid"
 const gridBackground = `repeating-linear-gradient(to bottom, transparent 0 ${HOUR - 1}px, var(--color-border) ${HOUR - 1}px ${HOUR}px)`
@@ -252,7 +252,7 @@ const gridBackground = `repeating-linear-gradient(to bottom, transparent 0 ${HOU
 
         <!-- All-day row -->
         <template v-if="showAllDay">
-          <div class="border-b border-border px-1 py-1.5 text-end text-[10px] text-muted-foreground">
+          <div class="border-b border-border px-1 py-1.5 text-end text-xs text-muted-foreground">
             {{ labels.allDay ?? "All day" }}
           </div>
           <div v-for="day in days" :key="+day" class="flex flex-col gap-0.5 border-b border-s border-border p-0.5">
@@ -272,7 +272,7 @@ const gridBackground = `repeating-linear-gradient(to bottom, transparent 0 ${HOU
             <span
               v-for="(hour, i) in hours"
               :key="hour"
-              class="absolute end-2 -translate-y-1/2 text-[10px] text-muted-foreground tabular-nums"
+              class="absolute end-2 -translate-y-1/2 text-xs text-muted-foreground tabular-nums"
               :style="{ top: `${i * HOUR}px` }"
             >
               {{ i === 0 ? "" : time(new Date(2000, 0, 1, hour)) }}

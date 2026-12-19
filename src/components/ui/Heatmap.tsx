@@ -94,7 +94,7 @@ function Heatmap({
   }, [hydrated])
 
   return (
-    <div data-slot="heatmap" className={cn("flex w-full flex-col gap-2 text-[10px] text-muted-foreground", className)}>
+    <div data-slot="heatmap" className={cn("flex w-full flex-col gap-2 text-xs text-muted-foreground", className)}>
       <div className="flex min-w-0">
       {/* Weekday labels stay put while the weeks scroll. */}
       <div aria-hidden className="grid shrink-0 gap-[3px] pe-1.5" style={{ gridTemplateRows: "0.875rem repeat(7, 11px)" }}>

@@ -1,4 +1,5 @@
 export { default as Chart } from "./Chart.vue"
+export { default as ChartGradient } from "./ChartGradient.vue"
 export { default as ChartGrid } from "./ChartGrid.vue"
 export { default as ChartLegend } from "./ChartLegend.vue"
 export { default as ChartLegendContent } from "./ChartLegendContent.vue"

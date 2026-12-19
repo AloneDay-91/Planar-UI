@@ -150,7 +150,7 @@ function CommentNode({
               {item.author.name}
             </span>
             {item.author.role ? (
-              <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
+              <Badge variant="secondary" className="h-4 px-1.5 text-xs">
                 {item.author.role}
               </Badge>
             ) : null}
@@ -501,7 +501,7 @@ function CommentThread({
                   className="min-h-14 bg-background"
                 />
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-xs text-muted-foreground">
                     Press ⌘Enter to send
                   </span>
                   <Button

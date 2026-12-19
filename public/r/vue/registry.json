@@ -976,6 +976,7 @@
       "name": "navigation-menu",
       "title": "Navigation Menu",
       "dependencies": [
+        "@vueuse/core",
         "class-variance-authority",
         "reka-ui"
       ],

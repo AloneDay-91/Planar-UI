@@ -244,7 +244,7 @@ const lineClassName =
         <h3 class="m-0 truncate text-xs font-medium">
           <slot name="column-title" :column="entry.column">{{ entry.column.title }}</slot>
         </h3>
-        <span class="font-mono text-[11px] text-muted-foreground tabular-nums">{{ entry.items.length }}</span>
+        <span class="font-mono text-xs text-muted-foreground tabular-nums">{{ entry.items.length }}</span>
       </header>
       <ul class="m-0 flex min-h-12 list-none flex-col gap-1.5 p-0">
         <li

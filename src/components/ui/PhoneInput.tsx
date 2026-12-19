@@ -237,7 +237,7 @@ function PhoneInput({
           className="flex h-full shrink-0 items-center gap-1 rounded-s-2xl ps-3 pe-2 text-xs outline-none hover:bg-muted/60 focus-visible:bg-muted"
         >
           <span aria-hidden className="text-sm leading-none">{flag(country.code)}</span>
-          <span className="font-mono text-[11px] text-muted-foreground tabular-nums">+{country.dial}</span>
+          <span className="font-mono text-xs text-muted-foreground tabular-nums">+{country.dial}</span>
           <ChevronDownIcon aria-hidden className="size-3.5 text-muted-foreground" />
         </SelectPrimitive.Trigger>
         <SelectPrimitive.Portal>
@@ -258,7 +258,7 @@ function PhoneInput({
                   >
                     <span aria-hidden className="text-sm leading-none">{flag(c.code)}</span>
                     <SelectPrimitive.ItemText className="flex-1 truncate">{countryName(c.code)}</SelectPrimitive.ItemText>
-                    <span className="font-mono text-[11px] text-muted-foreground tabular-nums">+{c.dial}</span>
+                    <span className="font-mono text-xs text-muted-foreground tabular-nums">+{c.dial}</span>
                     <SelectPrimitive.ItemIndicator className="absolute end-2 flex size-4 items-center justify-center">
                       <CheckIcon className="size-3.5" />
                     </SelectPrimitive.ItemIndicator>

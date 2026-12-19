@@ -292,7 +292,7 @@ function selectTask(task: GanttTask) {
         <span class="font-medium text-foreground tabular-nums">
           {{ format(range.rangeStart, "MMM d") }} – {{ format(range.rangeEnd, "MMM d, yyyy") }}
         </span>
-        <span class="text-[11px] text-muted-foreground tabular-nums">
+        <span class="text-xs text-muted-foreground tabular-nums">
           ({{ tasks.length }} {{ tasks.length === 1 ? "task" : "tasks" }})
         </span>
       </div>
@@ -310,7 +310,7 @@ function selectTask(task: GanttTask) {
           :aria-pressed="zoom === level"
           :class="
             cn(
-              'rounded-md px-2 py-0.5 text-[11px] font-medium capitalize transition-colors',
+              'rounded-md px-2 py-0.5 text-xs font-medium capitalize transition-colors',
               zoom === level
                 ? 'bg-muted text-foreground shadow-xs'
                 : 'text-muted-foreground hover:text-foreground'
@@ -341,7 +341,7 @@ function selectTask(task: GanttTask) {
               <div
                 v-for="span in monthSpans"
                 :key="span.key"
-                class="truncate border-r border-border/60 px-2 py-1 text-[11px] font-medium text-muted-foreground last:border-r-0"
+                class="truncate border-r border-border/60 px-2 py-1 text-xs font-medium text-muted-foreground last:border-r-0"
                 :style="{ width: `${span.width}px` }"
               >
                 {{ span.label }}
@@ -355,7 +355,7 @@ function selectTask(task: GanttTask) {
                 :key="tick.key"
                 :class="
                   cn(
-                    'flex h-6 shrink-0 items-center justify-center border-r border-border/40 text-[10px] tabular-nums last:border-r-0',
+                    'flex h-6 shrink-0 items-center justify-center border-r border-border/40 text-xs tabular-nums last:border-r-0',
                     tick.weekend && 'bg-muted/40',
                     tick.isToday ? 'font-semibold text-primary' : 'text-muted-foreground'
                   )
@@ -420,7 +420,7 @@ function selectTask(task: GanttTask) {
                 />
                 <ChevronDown v-else class="size-3.5 shrink-0 text-muted-foreground" />
                 <span class="truncate">{{ row.group.label }}</span>
-                <span class="ml-auto text-[10px] font-normal text-muted-foreground tabular-nums">
+                <span class="ml-auto text-xs font-normal text-muted-foreground tabular-nums">
                   {{ row.count }}
                 </span>
               </button>
@@ -442,7 +442,7 @@ function selectTask(task: GanttTask) {
                 :style="{ width: `${sidebarWidth}px` }"
               >
                 <span class="truncate font-medium text-foreground">{{ row.task.label }}</span>
-                <span v-if="row.task.assignee" class="shrink-0 text-[10px] text-muted-foreground">
+                <span v-if="row.task.assignee" class="shrink-0 text-xs text-muted-foreground">
                   {{ row.task.assignee }}
                 </span>
               </div>
@@ -483,14 +483,14 @@ function selectTask(task: GanttTask) {
                     />
                     <span
                       :class="
-                        cn('relative z-10 truncate pl-2.5 pr-2 text-[11px] font-medium', bar.tone.text)
+                        cn('relative z-10 truncate pl-2.5 pr-2 text-xs font-medium', bar.tone.text)
                       "
                     >
                       {{ bar.widthPx >= 72 ? row.task.label : "" }}
                     </span>
                     <span
                       v-if="bar.widthPx >= 115 && row.task.progress !== undefined"
-                      class="relative z-10 ml-auto pr-2 text-[10px] text-muted-foreground tabular-nums"
+                      class="relative z-10 ml-auto pr-2 text-xs text-muted-foreground tabular-nums"
                     >
                       {{ bar.progress }}%
                     </span>

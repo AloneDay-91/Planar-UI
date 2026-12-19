@@ -311,7 +311,7 @@ function BotBubble({
               {reply.keywords.slice(0, 4).map((keyword) => (
                 <span
                   key={keyword}
-                  className="rounded-full bg-background/70 px-2 py-0.5 text-[10px] text-muted-foreground"
+                  className="rounded-full bg-background/70 px-2 py-0.5 text-xs text-muted-foreground"
                 >
                   {keyword}
                 </span>
@@ -336,7 +336,7 @@ function BotBubble({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-7 rounded-full px-2.5 text-[11px]"
+                className="h-7 rounded-full px-2.5 text-xs"
                 disabled={disabled}
                 onClick={() => onSuggest(suggestion)}
               >
@@ -355,7 +355,7 @@ function BotAvatar({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-foreground text-[10px] font-medium tracking-tight text-background",
+        "inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-foreground text-xs font-medium tracking-tight text-background",
         className,
       )}
     >

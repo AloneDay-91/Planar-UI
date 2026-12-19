@@ -461,7 +461,7 @@ function ColorPickerPanel({
               setInvalid(false)
             }
           }}
-          className={cn(inputClassName, "min-w-0 flex-1 px-2.5 font-mono text-[11px]")}
+          className={cn(inputClassName, "min-w-0 flex-1 px-2.5 font-mono text-xs")}
         />
         <CopyButton value={outputValue} size="icon-sm" label={`Copy ${outputValue}`} />
       </div>
@@ -474,7 +474,7 @@ function ColorPickerPanel({
           className="w-full"
         >
           {formats.map((f) => (
-            <Toggle key={f} value={f} className="flex-1 px-2 font-mono text-[11px] uppercase">
+            <Toggle key={f} value={f} className="flex-1 px-2 font-mono text-xs uppercase">
               {f}
             </Toggle>
           ))}
@@ -574,7 +574,7 @@ function ColorPicker({
         {showValue ? (
           <>
             <span className="size-5 shrink-0 overflow-hidden rounded-full ring-1 ring-foreground/10">{swatch}</span>
-            <span className={cn("min-w-0 flex-1 truncate font-mono text-[11px]", !written && "text-muted-foreground")}>
+            <span className={cn("min-w-0 flex-1 truncate font-mono text-xs", !written && "text-muted-foreground")}>
               {written || placeholder}
             </span>
           </>

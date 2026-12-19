@@ -589,7 +589,7 @@ function VoiceInput({
           )}
 
           {state === "recorded" ? (
-            <span className="text-[11px] text-muted-foreground tabular-nums">
+            <span className="text-xs text-muted-foreground tabular-nums">
               Captured {formatDuration(elapsed)}
             </span>
           ) : null}

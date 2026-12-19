@@ -452,7 +452,7 @@ function Video({
               <PlayIcon className="translate-x-px fill-current" />
             )}
           </Button>
-          <span className="shrink-0 px-1.5 font-mono text-[11px] text-white/90 tabular-nums @md:text-xs">
+          <span className="shrink-0 px-1.5 font-mono text-xs text-white/90 tabular-nums @md:text-xs">
             {formatTime(time)} / {formatTime(duration)}
           </span>
 

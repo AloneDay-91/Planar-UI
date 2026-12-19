@@ -65,7 +65,7 @@ watch(
     <TraceTrigger>
       <template #icon><SquareTerminal /></template>
       <template v-if="exitCode !== undefined" #meta>
-        <span class="font-mono text-[11px]">exit {{ exitCode }}</span>
+        <span class="font-mono text-xs">exit {{ exitCode }}</span>
       </template>
       <span class="font-mono">{{ command }}</span>
     </TraceTrigger>
@@ -81,7 +81,7 @@ watch(
           ref="body"
           tabindex="0"
           :aria-live="resolved === 'running' ? 'polite' : undefined"
-          class="m-0 overflow-auto p-3 pe-10 font-mono text-[12px] leading-5 whitespace-pre-wrap outline-none focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:ring-inset"
+          class="m-0 overflow-auto p-3 pe-10 font-mono text-xs leading-5 whitespace-pre-wrap outline-none focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:ring-inset"
           :style="{ maxHeight }"
         ><span class="text-neutral-500 select-none">{{ cwd ? `${cwd} ` : "" }}$ </span><span class="text-neutral-50">{{ command }}</span>{{ "\n" }}<span :class="cn(resolved === 'error' ? 'text-red-300' : 'text-neutral-300')">{{ output }}</span><span v-if="resolved === 'running'" aria-hidden="true" class="ms-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 animate-pulse bg-neutral-300" /></pre>
       </div>

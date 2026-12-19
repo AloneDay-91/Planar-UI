@@ -51,7 +51,7 @@ function Terminal({
     >
       <TraceTrigger
         icon={<SquareTerminalIcon />}
-        meta={exitCode !== undefined ? <span className="font-mono text-[11px]">exit {exitCode}</span> : undefined}
+        meta={exitCode !== undefined ? <span className="font-mono text-xs">exit {exitCode}</span> : undefined}
       >
         <span className="font-mono">{command}</span>
       </TraceTrigger>
@@ -67,7 +67,7 @@ function Terminal({
             ref={bodyRef}
             tabIndex={0}
             aria-live={resolved === "running" ? "polite" : undefined}
-            className="m-0 overflow-auto p-3 pe-10 font-mono text-[12px] leading-5 whitespace-pre-wrap outline-none focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:ring-inset"
+            className="m-0 overflow-auto p-3 pe-10 font-mono text-xs leading-5 whitespace-pre-wrap outline-none focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:ring-inset"
             style={{ maxHeight }}
           >
             <span className="text-neutral-500 select-none">{cwd ? `${cwd} ` : ""}$ </span>

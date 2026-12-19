@@ -7,7 +7,9 @@ import {
   decodePreset,
   defaultPreset,
   encodePreset,
+  isSamePreset,
   medusaPreset,
+  pillPreset,
   polarPreset,
 } from "./theme-preset.ts"
 
@@ -46,6 +48,17 @@ describe("theme preset links", () => {
     const defaultCss = buildPresetCss(defaultPreset)
     assert.match(defaultCss, /--primary: #111111;/)
     assert.match(defaultCss, /--primary: #ffffff;/)
+  })
+
+  test("round-trips the pill preset and rounds buttons and badges", () => {
+    assert.deepEqual(decodePreset(encodePreset(pillPreset)), pillPreset)
+    assert.equal(isSamePreset(pillPreset, defaultPreset), false)
+
+    const css = buildPresetCss(pillPreset)
+    assert.match(css, /--primary: #111111;/)
+    assert.match(css, /\.group\\\/button:not\(\.peer\\\/menu-button\)/)
+    assert.match(css, /\.group\\\/badge \{\n  border-radius: 9999px;/)
+    assert.doesNotMatch(buildPresetCss(defaultPreset), /9999px/)
   })
 
   test("round-trips the polar preset and emits its monochrome tokens", () => {

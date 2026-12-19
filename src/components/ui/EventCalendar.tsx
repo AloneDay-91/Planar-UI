@@ -267,7 +267,7 @@ function EventCalendar({
             {/* All-day row */}
             {hydrated && events.some((event) => event.allDay && days.some((day) => event.start <= addDays(day, 1) && event.end >= day)) ? (
               <>
-                <div className="border-b border-border px-1 py-1.5 text-end text-[10px] text-muted-foreground">
+                <div className="border-b border-border px-1 py-1.5 text-end text-xs text-muted-foreground">
                   {labels.allDay ?? "All day"}
                 </div>
                 {days.map((day) => (
@@ -288,7 +288,7 @@ function EventCalendar({
                 ? hours.map((hour, i) => (
                     <span
                       key={hour}
-                      className="absolute end-2 -translate-y-1/2 text-[10px] text-muted-foreground tabular-nums"
+                      className="absolute end-2 -translate-y-1/2 text-xs text-muted-foreground tabular-nums"
                       style={{ top: i * HOUR }}
                     >
                       {i === 0 ? "" : time(new Date(2000, 0, 1, hour))}
@@ -338,7 +338,7 @@ function EventCalendar({
                         aria-label={eventLabel(event)}
                         onClick={() => onEventClick?.(event)}
                         className={cn(
-                          "absolute flex flex-col overflow-hidden rounded-lg border-s-2 px-1.5 py-1 text-start text-[11px] leading-tight outline-none transition-[filter] hover:brightness-95 focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-ring/40 dark:hover:brightness-110",
+                          "absolute flex flex-col overflow-hidden rounded-lg border-s-2 px-1.5 py-1 text-start text-xs leading-tight outline-none transition-[filter] hover:brightness-95 focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-ring/40 dark:hover:brightness-110",
                           tones[event.color ?? "indigo"]
                         )}
                         style={{
@@ -392,7 +392,7 @@ function EventChip({
       aria-label={label}
       onClick={() => onClick?.(event)}
       className={cn(
-        "w-full truncate rounded-md border-s-2 px-1.5 py-0.5 text-start text-[11px] font-medium outline-none hover:brightness-95 focus-visible:ring-3 focus-visible:ring-ring/40 dark:hover:brightness-110",
+        "w-full truncate rounded-md border-s-2 px-1.5 py-0.5 text-start text-xs font-medium outline-none hover:brightness-95 focus-visible:ring-3 focus-visible:ring-ring/40 dark:hover:brightness-110",
         tones[event.color ?? "indigo"]
       )}
     >
@@ -432,7 +432,7 @@ function MonthGrid({
   return (
     <div className="grid grid-cols-7">
       {days.slice(0, 7).map((day) => (
-        <div key={+day} className="border-b border-border px-2 py-1.5 text-center text-[11px] text-muted-foreground">
+        <div key={+day} className="border-b border-border px-2 py-1.5 text-center text-xs text-muted-foreground">
           {hydrated ? format({ weekday: "short" }, day) : null}
         </div>
       ))}
@@ -460,7 +460,7 @@ function MonthGrid({
           >
             <span
               className={cn(
-                "mb-0.5 inline-flex size-6 items-center justify-center self-end rounded-full text-[11px] tabular-nums",
+                "mb-0.5 inline-flex size-6 items-center justify-center self-end rounded-full text-xs tabular-nums",
                 outside && "text-muted-foreground",
                 today && "bg-primary font-medium text-primary-foreground"
               )}
@@ -471,7 +471,7 @@ function MonthGrid({
               <EventChip key={event.id} event={event} label={eventLabel(event)} onClick={onEventClick} />
             ))}
             {dayEvents.length > 3 ? (
-              <span className="px-1.5 text-[10px] text-muted-foreground">
+              <span className="px-1.5 text-xs text-muted-foreground">
                 {more?.(dayEvents.length - 3) ?? `${dayEvents.length - 3} more`}
               </span>
             ) : null}

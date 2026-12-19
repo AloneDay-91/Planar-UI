@@ -52,7 +52,7 @@ const tone = computed(() =>
       :aria-label="`Context window, ${percent}% used`"
       :class="
         cn(
-          'inline-flex h-7 items-center gap-1.5 rounded-full px-2 font-mono text-[11px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30',
+          'inline-flex h-7 items-center gap-1.5 rounded-full px-2 font-mono text-xs text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30',
           props.class,
         )
       "
@@ -86,7 +86,7 @@ const tone = computed(() =>
             :style="{ width: `${Math.min(100, percent)}%` }"
           />
         </div>
-        <div class="font-mono text-[11px] text-muted-foreground">
+        <div class="font-mono text-xs text-muted-foreground">
           {{ compact.format(used) }} / {{ compact.format(max) }} tokens{{ model ? ` · ${model}` : "" }}
         </div>
       </div>

@@ -15,7 +15,7 @@
   "files": [
     {
       "name": "stack-trace/FrameRow.vue",
-      "content": "<script setup lang=\"ts\">\nimport { computed } from \"vue\"\n\nimport { cn } from \"@/lib/utils\"\nimport type { StackFrame } from \"./parse\"\n\nconst props = defineProps<{ frame: StackFrame }>()\n\nconst location = computed(() =>\n  [props.frame.file, props.frame.line, props.frame.column].filter((part) => part !== undefined).join(\":\"),\n)\n</script>\n\n<template>\n  <li :class=\"cn('flex flex-col gap-0.5 rounded-lg px-1.5 py-1 font-mono text-[11px] hover:bg-muted/60')\">\n    <span class=\"text-foreground\">{{ frame.fn ?? \"<anonymous>\" }}</span>\n    <span class=\"truncate text-muted-foreground\" :title=\"location\">{{ location }}</span>\n  </li>\n</template>\n"
+      "content": "<script setup lang=\"ts\">\nimport { computed } from \"vue\"\n\nimport { cn } from \"@/lib/utils\"\nimport type { StackFrame } from \"./parse\"\n\nconst props = defineProps<{ frame: StackFrame }>()\n\nconst location = computed(() =>\n  [props.frame.file, props.frame.line, props.frame.column].filter((part) => part !== undefined).join(\":\"),\n)\n</script>\n\n<template>\n  <li :class=\"cn('flex flex-col gap-0.5 rounded-lg px-1.5 py-1 font-mono text-xs hover:bg-muted/60')\">\n    <span class=\"text-foreground\">{{ frame.fn ?? \"<anonymous>\" }}</span>\n    <span class=\"truncate text-muted-foreground\" :title=\"location\">{{ location }}</span>\n  </li>\n</template>\n"
     },
     {
       "name": "stack-trace/StackTrace.vue",

@@ -44,7 +44,7 @@ function Queue({
         icon={<ListTodoIcon />}
         label={title}
         showStatus={false}
-        meta={<span className="font-mono text-[11px]">{left.length} left</span>}
+        meta={<span className="font-mono text-xs">{left.length} left</span>}
       />
       <TraceContent>
         <ul className="m-0 flex list-none flex-col gap-1.5 p-3">

@@ -156,7 +156,7 @@ function ActivityFeed({
             )}
           >
             All
-            <span className="text-[11px] opacity-75 tabular-nums">
+            <span className="text-xs opacity-75 tabular-nums">
               {events.length}
             </span>
           </button>
@@ -179,7 +179,7 @@ function ActivityFeed({
                 )}
               >
                 {category}
-                <span className="text-[11px] opacity-75 tabular-nums">
+                <span className="text-xs opacity-75 tabular-nums">
                   {count}
                 </span>
               </button>
@@ -204,7 +204,7 @@ function ActivityFeed({
               className="flex flex-col gap-3"
             >
               <div className="flex items-center gap-3">
-                <h3 className="shrink-0 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+                <h3 className="shrink-0 text-xs font-medium tracking-wide text-muted-foreground uppercase">
                   {dateGroup}
                 </h3>
                 <div className="h-px flex-1 bg-border" aria-hidden />
@@ -282,7 +282,7 @@ function ActivityFeed({
                                 {event.category}
                               </Badge>
                             ) : null}
-                            <span className="text-[11px] text-muted-foreground tabular-nums">
+                            <span className="text-xs text-muted-foreground tabular-nums">
                               {event.timestamp}
                             </span>
                           </div>

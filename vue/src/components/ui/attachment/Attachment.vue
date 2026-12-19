@@ -135,12 +135,12 @@ const revealOnHover =
     </div>
 
     <div class="flex flex-col gap-0.5 border-t border-border/60 px-2 py-1.5">
-      <span class="truncate text-[11px] font-medium text-foreground">{{ name }}</span>
+      <span class="truncate text-xs font-medium text-foreground">{{ name }}</span>
       <div class="flex items-center justify-between gap-1">
         <span
           :class="
             cn(
-              'truncate font-mono text-[10px] tabular-nums',
+              'truncate font-mono text-xs tabular-nums',
               status === 'error' ? 'text-destructive' : 'text-muted-foreground',
             )
           "
@@ -205,7 +205,7 @@ const revealOnHover =
 
     <span
       v-if="size !== undefined && status !== 'error'"
-      class="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums"
+      class="shrink-0 font-mono text-xs text-muted-foreground tabular-nums"
     >
       {{ formatBytes(size) }}
     </span>
@@ -294,7 +294,7 @@ const revealOnHover =
         v-if="metaText"
         :class="
           cn(
-            'truncate font-mono text-[10px] tabular-nums',
+            'truncate font-mono text-xs tabular-nums',
             status === 'error' ? 'text-destructive' : 'text-muted-foreground',
           )
         "

@@ -57,7 +57,7 @@ function Plan({
                 style={{ width: `${percent}%` }}
               />
             </span>
-            <span className="font-mono text-[11px]">
+            <span className="font-mono text-xs">
               {done}/{steps.length}
             </span>
           </span>

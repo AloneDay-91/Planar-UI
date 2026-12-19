@@ -154,7 +154,7 @@ const swatchClassName =
         autocomplete="off"
         :aria-label="`${ariaLabel}, ${shown}`"
         :aria-invalid="invalid || undefined"
-        :class="cn(inputClassName, 'min-w-0 flex-1 px-2.5 font-mono text-[11px]')"
+        :class="cn(inputClassName, 'min-w-0 flex-1 px-2.5 font-mono text-xs')"
         @focus="draft = text"
         @input="onInput"
         @blur="onBlur"
@@ -170,7 +170,7 @@ const swatchClassName =
       class="w-full"
       @update:model-value="onFormatChange"
     >
-      <ToggleGroupItem v-for="f in formats" :key="f" :value="f" class="flex-1 px-2 font-mono text-[11px] uppercase">
+      <ToggleGroupItem v-for="f in formats" :key="f" :value="f" class="flex-1 px-2 font-mono text-xs uppercase">
         {{ f }}
       </ToggleGroupItem>
     </ToggleGroup>

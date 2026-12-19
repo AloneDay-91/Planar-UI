@@ -48,7 +48,7 @@ const status = computed<TraceStatus>(() =>
   <Trace data-slot="queue" variant="card" :status="status" v-bind="forwarded" :class="props.class">
     <TraceTrigger :show-status="false">
       <template #icon><ListTodo /></template>
-      <template #meta><span class="font-mono text-[11px]">{{ left.length }} left</span></template>
+      <template #meta><span class="font-mono text-xs">{{ left.length }} left</span></template>
       <slot name="title">{{ title }}</slot>
     </TraceTrigger>
     <TraceContent>

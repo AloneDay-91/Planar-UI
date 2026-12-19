@@ -280,7 +280,7 @@ defineExpose({ textarea: textareaRef })
       class="absolute z-50 w-56 overflow-hidden rounded-2xl bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/5 dark:ring-foreground/10"
       :style="{ top: `${caret.top}px`, left: `${Math.max(caret.left, 4)}px` }"
     >
-      <p v-if="active?.trigger.label" class="m-0 px-2 pt-1.5 pb-1 text-[11px] font-medium text-muted-foreground">
+      <p v-if="active?.trigger.label" class="m-0 px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground">
         {{ active.trigger.label }}
       </p>
       <ul
@@ -304,7 +304,7 @@ defineExpose({ textarea: textareaRef })
             <component :is="item.icon" v-if="item.icon" />
             <span class="min-w-0 flex-1">
               <span class="block truncate">{{ item.label }}</span>
-              <span v-if="item.description" class="block truncate text-[11px] text-muted-foreground">
+              <span v-if="item.description" class="block truncate text-xs text-muted-foreground">
                 {{ item.description }}
               </span>
             </span>
