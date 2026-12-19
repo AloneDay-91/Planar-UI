@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.6.2](https://github.com/AloneDay-91/LumenUI/compare/v1.6.1...v1.6.2) (2026-12-19)
+
+
+### Added
+
+* **customize:** redesigned theme studio: an inset-panel sidebar with presets, colors, typography and shape, a toolbar with an Export dialog, and every component in a balanced masonry of inset cards that link to their docs
+* **theme:** Planar Pill preset, Planar with pill buttons and badges (dialog buttons included)
+* **back-to-top:** new `BackToTop` component (React and Vue), a floating button that shows after a scroll; mounted site-wide
+* **vue:** `NavigationMenu variant="panel"` with `NavigationMenuArrow`, and `ChartGradient`, matching React
+
+
+### Fixed
+
+* **banner:** the close button of the bar Banner and of the site update banner no longer slips out from under the pointer on press, so one click dismisses it
+* **vue:** Button reads the `--shadow-button` tokens, so the Customize shadow presets apply to Vue buttons
+* **gauge:** the caption never goes below 12px
+
+
+### Changed
+
+* **typography:** component text sizes follow the Tailwind scale (9 to 12px are now `text-xs`, 13px is `text-sm`) in React and Vue
+* **sidebar:** the active item uses the hover color in every variant, and `SidebarPanel` draws a border instead of a ring clipped on the left
+* **site:** blocks moved to their own site at blocks.planarui.dev; `/blocks` and `/pro` redirect there
+
 ## [1.6.1](https://github.com/AloneDay-91/LumenUI/compare/v1.6.0...v1.6.1) (2026-12-16)
 
 

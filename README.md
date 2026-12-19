@@ -125,15 +125,15 @@ Releases are handled by [release-please](https://github.com/googleapis/release-p
 | `/docs/frameworks` | Setup for Next.js, Vite, React Router, Astro, TanStack Start, Nuxt, Laravel |
 | `/docs/components` | All 157 React / 158 Vue components with live previews and `add` commands |
 | `/docs/extended` | Extended SaaS, forms, and data visualization components |
-| `/blocks` | Free MIT and Pro production blocks catalog |
+| [blocks.planarui.dev](https://blocks.planarui.dev) | Free MIT and Pro production blocks (separate site) |
 | `/shaders` | Real-time WebGL shaders gallery & studio |
-| `/customize` | Interactive theme customizer & presets |
+| `/customize` | Theme studio: presets (Planar Pill included), tokens, and every component previewed |
 | `/docs/mcp` | Local & remote MCP server setup |
 | `/docs/changelog` | Release notes |
 
 ## Changelog
 
-Current version: **v1.6.1** — a rebuilt landing (dashboard hero, animated AI dashboard, Customize shot), new mega menu cards and pricing FAQ, the `NEXT_PUBLIC_SOON_MODE` switch and the move to [planarui.dev](https://planarui.dev). v1.6.0 added the inset Card and Sidebar variants, StatBar, a highlighted CodeBlock, richer charts and a reactive voice orb.
+Current version: **v1.6.2** — a rebuilt Customize theme studio (inset-panel sidebar, every component in a masonry), the Planar Pill preset, a new `BackToTop` component, component text sizes on the Tailwind scale, a Banner close fix, and Vue parity (NavigationMenu panel variant, `ChartGradient`, Button shadow tokens). v1.6.1 rebuilt the landing and moved the site to [planarui.dev](https://planarui.dev).
 
 See [`CHANGELOG.md`](CHANGELOG.md) and [`src/lib/changelog.ts`](src/lib/changelog.ts).
 

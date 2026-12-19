@@ -220,6 +220,90 @@ const expandedReactComponents: ChangelogLink[] = [
 
 export const changelog: ChangelogRelease[] = [
   {
+    version: "1.6.2",
+    title: "A new theme studio",
+    date: "2026-12-19",
+    summary:
+      "Customize is rebuilt around the inset-panel Sidebar with every component in a masonry, the Planar Pill preset rounds buttons and badges, text sizes follow the Tailwind scale, and the Vue port catches up with React.",
+    highlights: [
+      {
+        icon: "palette",
+        title: "Theme studio",
+        description:
+          "Presets, colors, typography and shape in the sidebar, and every component previewed in inset cards that link to their docs.",
+      },
+      {
+        icon: "layers",
+        title: "One type scale",
+        description:
+          "Component text sizes now follow the Tailwind scale, so your typography settings reach every component.",
+      },
+      {
+        icon: "zap",
+        title: "Vue parity",
+        description:
+          "The Vue NavigationMenu gains the panel variant and its arrow, Chart gains ChartGradient, and Button reads the shadow tokens.",
+      },
+    ],
+    items: [
+      {
+        kind: "added",
+        text: "Rebuilt Customize: an inset-panel sidebar with presets, colors, typography and shape, an Export dialog, and every component in a masonry of inset cards.",
+        href: "/customize",
+        new: true,
+      },
+      {
+        kind: "changed",
+        text: "Added the Planar Pill preset: Planar with pill buttons and badges, dialog buttons included.",
+        href: "/docs/styles",
+      },
+      {
+        kind: "added",
+        text: "Added BackToTop, a floating button that shows after a scroll and returns to the top, in React and Vue. The site now uses it.",
+        href: "/docs/components/back-to-top",
+        new: true,
+      },
+      {
+        kind: "changed",
+        text: "Added variant=\"panel\" and NavigationMenuArrow to the Vue NavigationMenu.",
+        href: "/docs/components/navigation-menu",
+      },
+      {
+        kind: "changed",
+        text: "Added ChartGradient to the Vue Chart.",
+        href: "/docs/components/chart",
+      },
+      {
+        kind: "changed",
+        text: "Moved component text sizes to the Tailwind scale: 9 to 12px are now text-xs, 13px is text-sm, in React and Vue.",
+      },
+      {
+        kind: "changed",
+        text: "The active Sidebar item now uses the hover color, and SidebarPanel draws a border instead of a ring clipped on the left.",
+        href: "/docs/components/sidebar",
+      },
+      {
+        kind: "fixed",
+        text: "Fixed the close button of the bar Banner, which slipped out from under the pointer on press and needed a second click.",
+        href: "/docs/components/banner",
+      },
+      {
+        kind: "fixed",
+        text: "Fixed the Vue Button ignoring the shadow tokens, so the Customize shadow presets now reach it.",
+        href: "/docs/components/button",
+      },
+      {
+        kind: "fixed",
+        text: "Fixed the Gauge caption going below 12px.",
+        href: "/docs/components/gauge",
+      },
+      {
+        kind: "changed",
+        text: "Moved blocks to their own site at blocks.planarui.dev; /blocks and /pro redirect there.",
+      },
+    ],
+  },
+  {
     version: "1.6.1",
     title: "A rebuilt landing",
     date: "2026-12-16",
