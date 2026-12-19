@@ -18,10 +18,6 @@ export function DocsShell({ children }: { children: ReactNode }) {
     return <CustomizeShell>{children}</CustomizeShell>
   }
 
-  if (pathname === "/blocks") {
-    return children
-  }
-
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <DocsHeader />

@@ -28,12 +28,7 @@ import {
   extendedComponentGroups,
 } from "@/lib/docs-nav";
 import { MCP_TOOLS } from "@/lib/mcp-server";
-import {
-  FRAMEWORKS,
-  HERO_BACKGROUND,
-  LANDING_MAX_WIDTH,
-  STACK,
-} from "@/lib/site";
+import { BLOCKS_URL, FRAMEWORKS, HERO_BACKGROUND, LANDING_MAX_WIDTH, STACK } from "@/lib/site";
 import { IS_DEV_MODE } from "@/lib/site-mode";
 import { cn } from "@/lib/utils";
 
@@ -183,7 +178,7 @@ export default function Home() {
       <section className={cn(container, "py-12 md:py-16")}>
         <Chapter
           title="Whole screens, ready to copy"
-          link={{ href: "/blocks", label: "Browse the blocks" }}
+          link={{ href: BLOCKS_URL, label: "Browse the blocks" }}
         >
           Blocks stack the catalog into pages: dashboards, settings, sign-in,
           billing. The free ones are MIT; the Pro blocks install through the

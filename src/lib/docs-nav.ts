@@ -1,5 +1,3 @@
-import { IS_DEV_MODE } from "@/lib/site-mode";
-
 export type DocsNavItem = {
   name: string;
   href: string;
@@ -387,18 +385,6 @@ export const docsSections: DocsNavSection[] = [
         name: "Settings",
         href: "/docs/recipes/settings",
         keywords: "recipe settings card data list switch badge",
-      },
-    ],
-  },
-  {
-    title: "Pro",
-    items: [
-      {
-        name: IS_DEV_MODE ? "Blocks" : "Pro blocks",
-        href: "/blocks",
-        keywords: IS_DEV_MODE
-          ? "blocks sections free mit"
-          : "pro blocks commercial license pricing premium",
       },
     ],
   },

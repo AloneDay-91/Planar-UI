@@ -15,7 +15,7 @@ import {
   Text,
 } from "@react-email/components"
 
-import { SITE_NAME, SITE_URL } from "@/lib/site"
+import { BLOCKS_URL, SITE_NAME, SITE_URL } from "@/lib/site"
 
 /**
  * Exact Planar UI light theme tokens from src/app/globals.css (:root / .light).
@@ -147,7 +147,7 @@ export function EmailLayout({
                   </Link>
                   {" · "}
                   <Link
-                    href={`${SITE_URL}/blocks`}
+                    href={BLOCKS_URL}
                     style={{
                       color: emailTokens.mutedForeground,
                       textDecoration: "none",

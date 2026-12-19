@@ -138,7 +138,7 @@ async function add(cwd, registry, names, flags, framework) {
     for (const fullName of proRequests) {
       const slug = fullName.slice("pro/".length)
       if (!slug) {
-        throw new Error('Specify a Pro block name. Example: planarui add pro/pricing-section')
+        throw new Error('Specify a Pro block name. Example: planarui add pro/dashboard-page')
       }
       const item = await fetchProItem(slug, flags)
       extraItems[item.name] = item

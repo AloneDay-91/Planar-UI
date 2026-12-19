@@ -133,7 +133,6 @@ export function SiteNavMenu() {
           </DropdownMenuSub>
         ))}
         <DropdownMenuSeparator />
-        <DropdownMenuLinkItem href="/blocks">Blocks</DropdownMenuLinkItem>
         <DropdownMenuLinkItem href="/shaders">Shaders</DropdownMenuLinkItem>
         <DropdownMenuLinkItem href="/customize">Customize</DropdownMenuLinkItem>
         {!IS_DEV_MODE ? (

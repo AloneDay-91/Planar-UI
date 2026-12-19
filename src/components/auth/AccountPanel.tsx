@@ -67,7 +67,7 @@ import {
 import { Separator } from "@/components/ui/Separator"
 import { Terminal } from "@/components/ui/Terminal"
 import { authClient } from "@/lib/auth-client"
-import { LANDING_MAX_WIDTH, SITE_NAME } from "@/lib/site"
+import { BLOCKS_URL, LANDING_MAX_WIDTH, SITE_NAME } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const container = cn("mx-auto w-full px-6 md:px-12", LANDING_MAX_WIDTH)
@@ -501,13 +501,13 @@ export function AccountPanel({
               <div className="flex flex-wrap items-center gap-2.5">
                 {entitlement.active ? (
                   <>
-                    <Link
-                      href="/blocks"
+                    <a
+                      href={BLOCKS_URL}
                       className={cn(buttonVariants({ size: "lg" }))}
                     >
                       Blocks
                       <ArrowRightIcon data-icon="inline-end" />
-                    </Link>
+                    </a>
                     <Button
                       type="button"
                       variant="secondary"
@@ -1029,7 +1029,7 @@ export function AccountPanel({
                   ) : null}
                   <Terminal
                     command="npx @aloneday/planarui login"
-                    output={`Authenticated with ${SITE_NAME} Pro.\n$ npx @aloneday/planarui add pro/pricing-section\nadd src/components/ui/pro/PricingSection.tsx`}
+                    output={`Authenticated with ${SITE_NAME} Pro.\n$ npx @aloneday/planarui add pro/dashboard-page\nadd src/components/ui/pro/DashboardPage.tsx`}
                     exitCode={0}
                   />
                 </>
@@ -1094,7 +1094,7 @@ export function AccountPanel({
 
             <Card className="p-2">
               <ItemGroup>
-                <Item render={<Link href="/blocks" />}>
+                <Item render={<a href={BLOCKS_URL} />}>
                   <ItemMedia variant="icon">
                     <BlocksIcon />
                   </ItemMedia>

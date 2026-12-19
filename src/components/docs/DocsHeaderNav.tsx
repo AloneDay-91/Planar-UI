@@ -65,11 +65,6 @@ export function DocsHeaderLinks() {
         </NavigationMenuItem>
       ))}
       <NavigationMenuItem>
-        <NavigationMenuLink render={<Link href="/blocks" />} variant="pill">
-          Blocks
-        </NavigationMenuLink>
-      </NavigationMenuItem>
-      <NavigationMenuItem>
         <NavigationMenuLink render={<Link href="/shaders" />} variant="pill">
           Shaders
         </NavigationMenuLink>

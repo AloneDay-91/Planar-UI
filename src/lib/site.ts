@@ -3,6 +3,9 @@ import packageJson from "../../package.json"
 export const SITE_NAME = "Planar UI"
 export const SITE_VERSION = packageJson.version
 export const SITE_URL = "https://planarui.dev"
+/** Blocks live on their own site, sharing this site's accounts and Pro license. */
+export const BLOCKS_URL =
+  process.env.NEXT_PUBLIC_BLOCKS_URL?.trim() || "https://blocks.planarui.dev"
 export const GITHUB_REPO = "AloneDay-91/LumenUI"
 export const GITHUB_URL = "https://github.com/AloneDay-91/LumenUI"
 /** The branch the published docs are built from. */

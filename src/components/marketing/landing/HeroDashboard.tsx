@@ -648,7 +648,7 @@ export function AnalyticsDashboard({ className }: { className?: string }) {
         </Sidebar>
 
         <SidebarInset className="@container/main">
-          <header className="flex shrink-0 items-center justify-between gap-3 px-4 py-2.5 md:px-2">
+          <header className="flex shrink-0 items-center justify-between gap-3 px-4 py-2.5 @3xl/main:px-2">
             <div className="flex min-w-0 items-center gap-2">
               <SidebarTrigger size="icon-sm" />
               <Separator orientation="vertical" className="h-4" />
@@ -678,7 +678,7 @@ export function AnalyticsDashboard({ className }: { className?: string }) {
             </div>
           </header>
 
-          <SidebarPanel className="gap-5 p-5 sm:p-6">
+          <SidebarPanel className="gap-5 p-4 @xl/main:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1">
                 <h1 className="m-0 font-heading text-xl font-medium tracking-tight">Analytics</h1>

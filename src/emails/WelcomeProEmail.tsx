@@ -102,7 +102,7 @@ export function WelcomeProEmail({ name, plan }: WelcomeProEmailProps) {
         <EmailCodeBox>
           npx @aloneday/planarui@latest login
           <br />
-          npx @aloneday/planarui@latest add pro/pricing-section
+          npx @aloneday/planarui@latest add pro/dashboard-page
         </EmailCodeBox>
       </Section>
     </EmailLayout>

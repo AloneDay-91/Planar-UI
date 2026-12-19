@@ -30,7 +30,6 @@ const mobileSections: Array<{
     items: [
       { title: "Documentation", href: "/docs" },
       { title: "Components", href: "/docs/components" },
-      { title: "Blocks", href: "/blocks" },
       { title: "Shaders", href: "/shaders" },
       { title: "Customize", href: "/customize" },
       { title: "MCP", href: "/docs/mcp" },

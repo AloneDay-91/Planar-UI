@@ -8,6 +8,9 @@ const docsSources = [
   "./src/lib/utils.ts",
 ]
 
+const BLOCKS_URL =
+  process.env.NEXT_PUBLIC_BLOCKS_URL?.trim() || "https://blocks.planarui.dev"
+
 const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
@@ -16,8 +19,6 @@ const nextConfig: NextConfig = {
     "/llms.txt": docsSources,
     "/llms-full.txt": docsSources,
     "/md/**": docsSources,
-    "/blocks": ["./src/components/pro/**/*"],
-    "/api/registry/pro/**": ["./src/components/pro/**/*"],
   },
   async redirects() {
     return [
@@ -46,9 +47,20 @@ const nextConfig: NextConfig = {
         destination: "/docs/styles",
         permanent: false,
       },
+      // Blocks moved to their own site.
       {
         source: "/pro",
-        destination: "/blocks",
+        destination: BLOCKS_URL,
+        permanent: false,
+      },
+      {
+        source: "/blocks",
+        destination: BLOCKS_URL,
+        permanent: false,
+      },
+      {
+        source: "/blocks/:path*",
+        destination: `${BLOCKS_URL}/:path*`,
         permanent: false,
       },
     ]

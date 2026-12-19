@@ -8,7 +8,7 @@ import { PricingFaq } from "@/components/pricing/PricingFaq"
 import { buttonVariants } from "@/components/ui/button-variants"
 import { Separator } from "@/components/ui/Separator"
 import { getPricingState } from "@/lib/pricing-state"
-import { LANDING_MAX_WIDTH } from "@/lib/site"
+import { BLOCKS_URL, LANDING_MAX_WIDTH } from "@/lib/site"
 import { IS_DEV_MODE, IS_SOON_MODE } from "@/lib/site-mode"
 import { cn } from "@/lib/utils"
 
@@ -90,12 +90,12 @@ export default async function PricingPage() {
             Browse components
             <ArrowRightIcon data-icon="inline-end" />
           </Link>
-          <Link
-            href="/blocks"
+          <a
+            href={BLOCKS_URL}
             className={cn(buttonVariants({ size: "lg", variant: "secondary" }))}
           >
             Preview blocks
-          </Link>
+          </a>
         </div>
       </section>
     </main>

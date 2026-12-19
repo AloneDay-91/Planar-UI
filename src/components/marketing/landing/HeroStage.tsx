@@ -1,6 +1,6 @@
 import { delay } from "@/components/marketing/landing/motion";
 import { PaintBackdrop } from "@/components/marketing/PaintBackdrop";
-import { AnalyticsDashboard } from "@/components/pro/AnalyticsDashboard";
+import { AnalyticsDashboard } from "@/components/marketing/landing/HeroDashboard";
 
 /**
  * The hero picture: a whole dashboard, the real Analytics Dashboard block, on
