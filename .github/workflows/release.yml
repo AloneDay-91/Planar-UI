@@ -1,0 +1,80 @@
+name: Release
+
+# Each push to main reads the version in package.json. If tag vX.Y.Z does
+# not exist yet, it tags the pushed commit and publishes the GitHub Release
+# with that version's section of CHANGELOG.md. The release starts cli.yml,
+# which publishes the CLI at the same version.
+#
+# To ship: bump package.json (npm version also syncs cli/package.json), add
+# the "## [X.Y.Z]" section to CHANGELOG.md, commit "chore(release): X.Y.Z"
+# and push main. A push that keeps the version releases nothing.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write # tag and release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Read the version
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag="v${version}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
+            echo "${tag} already exists, nothing to release."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Write the release notes
+        if: steps.version.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # The section of CHANGELOG.md under "## [X.Y.Z]" (or "## X.Y.Z"),
+          # up to the next "## " heading, without the heading itself.
+          awk -v v="$VERSION" '
+            /^## / {
+              if (found) exit
+              if (index($0, "## [" v "]") == 1 || index($0, "## " v " ") == 1 || $0 == "## " v) { found = 1; next }
+            }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no section for ${VERSION}. Add \"## [${VERSION}]\" and push again, or run this workflow by hand."
+            exit 1
+          fi
+          cat notes.md
+
+      - name: Tag and publish the GitHub Release
+        if: steps.version.outputs.exists == 'false'
+        env:
+          # A release made with GITHUB_TOKEN does not start other workflows,
+          # so cli.yml (on: release) needs this token to publish the CLI.
+          # Without it, run "Publish CLI" by hand on the new tag.
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh release create "$TAG" \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --notes-file notes.md \
+            --latest
+          echo "Released ${TAG}. Merge main back into develop." >> "$GITHUB_STEP_SUMMARY"

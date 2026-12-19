@@ -3,7 +3,7 @@ name: Publish CLI
 on:
   release:
     types: [published]
-  # Fallback when the release was created without RELEASE_PLEASE_TOKEN:
+  # Fallback when release.yml ran without the RELEASE_PLEASE_TOKEN secret:
   # run it by hand and pick the new tag in "Use workflow from".
   workflow_dispatch:
 

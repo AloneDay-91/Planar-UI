@@ -1,4 +1,4 @@
-/** Conventional Commits, read by release-please to pick the next version. */
+/** Conventional Commits: feat → minor, fix → patch when picking the next version. */
 const config = {
   extends: ["@commitlint/config-conventional"],
   // Commits written before the switch ("Feat : …", "Fix : …") still pass in CI.
