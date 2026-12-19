@@ -3,8 +3,9 @@ name: Publish CLI
 on:
   release:
     types: [published]
-  # Fallback when the release was created without RELEASE_PLEASE_TOKEN:
-  # run it by hand and pick the new tag in "Use workflow from".
+  # release.yml starts it this way after it tags a version (a release made
+  # with GITHUB_TOKEN fires no "release" event). Also runs by hand: pick the
+  # tag in "Use workflow from".
   workflow_dispatch:
 
 jobs:

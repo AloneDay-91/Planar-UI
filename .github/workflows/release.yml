@@ -1,0 +1,85 @@
+name: Release
+
+# A release is a commit on main that raises the version in package.json
+# (with cli/package.json and a CHANGELOG.md entry). Once CI passes on that
+# commit, this tags vX.Y.Z, publishes the GitHub Release with that version's
+# CHANGELOG.md section as notes, and starts "Publish CLI" to put the CLI on
+# npm at the same version. A version that already has a tag is left alone.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write # tag and release
+  actions: write # start "Publish CLI"
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SHA }}
+          fetch-depth: 0
+
+      - name: Read the version
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          cli=$(node -p "require('./cli/package.json').version")
+          if [ "$version" != "$cli" ]; then
+            echo "::error::package.json is $version but cli/package.json is $cli. Run npm run version."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Skip a version already released
+        id: exists
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/${{ steps.version.outputs.tag }}" >/dev/null; then
+            echo "${{ steps.version.outputs.tag }} is already tagged: nothing to release." >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Write the release notes from CHANGELOG.md
+        if: steps.exists.outputs.skip != 'true'
+        run: |
+          # The lines between "## [X.Y.Z]" and the next "## [" heading.
+          awk -v v="${{ steps.version.outputs.version }}" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no \"## [${{ steps.version.outputs.version }}]\" section."
+            exit 1
+          fi
+
+      - name: Tag and publish the GitHub Release
+        if: steps.exists.outputs.skip != 'true'
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" \
+            --target "$SHA" \
+            --title "${{ steps.version.outputs.tag }}" \
+            --notes-file notes.md \
+            --latest
+          echo "Released ${{ steps.version.outputs.tag }} on $SHA." >> "$GITHUB_STEP_SUMMARY"
+
+      # A release made with GITHUB_TOKEN starts no "on: release" workflow,
+      # but a workflow_dispatch from it does run.
+      - name: Publish the CLI
+        if: steps.exists.outputs.skip != 'true'
+        run: gh workflow run cli.yml --ref "${{ steps.version.outputs.tag }}"
